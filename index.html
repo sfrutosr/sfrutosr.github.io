@@ -43,6 +43,11 @@
       --badge-border: rgba(52, 211, 153, 0.28);
       --toggle-bg: rgba(255, 255, 255, 0.07);
       --toggle-hover: rgba(255, 255, 255, 0.14);
+      --chip-bg: rgba(255, 255, 255, 0.06);
+      --chip-border: rgba(255, 255, 255, 0.12);
+      --kbd-bg: rgba(255, 255, 255, 0.12);
+      --kbd-border: rgba(255, 255, 255, 0.24);
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
     }
 
     body.light-theme {
@@ -64,6 +69,10 @@
       --badge-border: rgba(16, 185, 129, 0.26);
       --toggle-bg: rgba(17, 24, 39, 0.06);
       --toggle-hover: rgba(17, 24, 39, 0.12);
+      --chip-bg: rgba(17, 24, 39, 0.05);
+      --chip-border: rgba(17, 24, 39, 0.12);
+      --kbd-bg: rgba(17, 24, 39, 0.08);
+      --kbd-border: rgba(17, 24, 39, 0.18);
     }
 
     * {
@@ -77,7 +86,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 36px 24px;
+      padding: 32px 24px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: var(--text-primary);
       background-color: var(--bg-color);
@@ -110,12 +119,35 @@
       max-width: 960px;
     }
 
-    /* Barra superior con selector de tema */
+    /* Barra superior con pista de atajos y selector de tema */
     .top-bar {
       display: flex;
-      justify-content: flex-end;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       margin-bottom: 14px;
       animation: fadeSlideUp 0.45s ease both;
+    }
+
+    .shortcut-hint {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      background-color: var(--kbd-bg);
+      border: 1px solid var(--kbd-border);
+      color: var(--text-secondary);
     }
 
     .theme-toggle {
@@ -153,7 +185,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 28px;
-      margin-bottom: 36px;
+      margin-bottom: 32px;
       animation: fadeSlideUp 0.55s ease both;
     }
 
@@ -169,7 +201,27 @@
       font-size: 1rem;
       line-height: 1.55;
       color: var(--text-secondary);
-      max-width: 620px;
+      max-width: 630px;
+      margin-bottom: 14px;
+    }
+
+    /* Etiquetas técnicas / intereses */
+    .interest-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .interest-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background-color: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+      color: var(--text-secondary);
+      letter-spacing: -0.01em;
     }
 
     .avatar {
@@ -208,7 +260,7 @@
       margin-bottom: 14px;
     }
 
-    /* Columna izquierda: iconos con etiqueta inferior */
+    /* Columna izquierda: iconos con etiqueta inferior y tecla rápida */
     .grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -216,6 +268,7 @@
     }
 
     .tile {
+      position: relative;
       aspect-ratio: 1 / 1;
       border-radius: 20px;
       display: flex;
@@ -232,10 +285,32 @@
       box-shadow: var(--card-shadow);
     }
 
-    .tile:hover {
+    .tile:hover,
+    .tile.key-active {
       transform: translateY(-3px) scale(1.03);
-      filter: brightness(1.06);
+      filter: brightness(1.08);
       box-shadow: var(--card-shadow-hover);
+    }
+
+    .tile-key {
+      position: absolute;
+      top: 9px;
+      left: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 600;
+      line-height: 1;
+      padding: 3px 5px;
+      border-radius: 5px;
+      background-color: rgba(0, 0, 0, 0.26);
+      color: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .tile:hover .tile-key {
+      background-color: rgba(0, 0, 0, 0.42);
+      color: #ffffff;
     }
 
     .tile svg {
@@ -374,7 +449,7 @@
 
     /* Bloque inferior: En marcha (Now) */
     .now-section {
-      margin-top: 28px;
+      margin-top: 26px;
       animation: fadeSlideUp 0.85s ease both;
     }
 
@@ -383,7 +458,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 18px;
-      padding: 16px 22px;
+      padding: 15px 22px;
       border-radius: 20px;
       background-color: var(--card-bg);
       backdrop-filter: blur(10px);
@@ -432,6 +507,53 @@
       flex-shrink: 0;
     }
 
+    /* Pie de página técnico minimalista */
+    .tech-footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      animation: fadeSlideUp 0.95s ease both;
+    }
+
+    .tech-specs {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: -0.01em;
+    }
+
+    .copy-url-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+      background-color: var(--toggle-bg);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .copy-url-btn:hover {
+      background-color: var(--toggle-hover);
+      color: var(--text-primary);
+      border-color: var(--card-border-hover);
+    }
+
+    .copy-url-btn svg {
+      width: 13px;
+      height: 13px;
+      fill: currentColor;
+    }
+
     @media (max-width: 820px) {
       .content-columns {
         grid-template-columns: 1fr;
@@ -439,6 +561,10 @@
       }
       .grid {
         max-width: 420px;
+      }
+      .shortcut-hint,
+      .tile-key {
+        display: none;
       }
     }
 
@@ -449,7 +575,10 @@
       header {
         flex-direction: column-reverse;
         text-align: center;
-        margin-bottom: 32px;
+        margin-bottom: 28px;
+      }
+      .interest-tags {
+        justify-content: center;
       }
       .avatar {
         width: 104px;
@@ -476,12 +605,21 @@
         padding: 16px;
         border-radius: 18px;
       }
+      .tech-footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
     }
   </style>
 </head>
 <body>
   <main class="container">
     <div class="top-bar">
+      <span class="shortcut-hint" aria-hidden="true">
+        Atajos: <span class="kbd">1</span>–<span class="kbd">6</span> perfiles · <span class="kbd">T</span> tema
+      </span>
+
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar tema">
         <svg id="themeIcon" viewBox="0 0 24 24">
           <path d="M12 3a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1zm0 15a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1zm9-6a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zM5 12a1 1 0 0 1-1 1H3a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zm13.364-6.364a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zM7.757 16.243a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zm10.607 1.414a1 1 0 0 1-1.414 0l-.707-.707a1 1 0 1 1 1.414-1.414l.707.707a1 1 0 0 1 0 1.414zM7.757 7.757a1 1 0 0 1-1.414 0l-.707-.707A1 1 0 0 1 7.05 5.636l.707.707a1 1 0 0 1 0 1.414zM12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/>
@@ -494,6 +632,13 @@
       <div class="intro">
         <h1>Sergio Frutos</h1>
         <p>Graduado en Derecho y logístico de profesión en el sector farmacéutico. Corredor aficionado, interesado en el estoicismo y en la tecnología del día a día, desde Linux hasta el coche eléctrico.</p>
+        <div class="interest-tags" aria-label="Áreas de interés">
+          <span class="interest-tag">Movilidad Eléctrica</span>
+          <span class="interest-tag">Barefoot Running</span>
+          <span class="interest-tag">Ecosistema Apple</span>
+          <span class="interest-tag">Linux & Self-Hosting</span>
+          <span class="interest-tag">IA & Gemini</span>
+        </div>
       </div>
       <img class="avatar" src="avatar.jpeg" alt="Sergio Frutos">
     </header>
@@ -503,48 +648,54 @@
       <section class="col-profiles" aria-label="Redes sociales">
         <div class="section-label">Perfiles</div>
         <div class="grid">
-          <!-- X -->
-          <a class="tile tile-x" href="https://x.com/sfrutosr" rel="me noopener" target="_blank" aria-label="X">
+          <!-- 1. X -->
+          <a class="tile tile-x" data-key="1" href="https://x.com/sfrutosr" rel="me noopener" target="_blank" aria-label="X (atajo tecla 1)">
+            <span class="tile-key" aria-hidden="true">1</span>
             <svg viewBox="0 0 24 24">
               <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
             </svg>
             <span class="tile-label">X</span>
           </a>
 
-          <!-- Mastodon -->
-          <a class="tile tile-mastodon" href="https://mastodon.social/@sergiofrutos" rel="me noopener" target="_blank" aria-label="Mastodon">
+          <!-- 2. Mastodon -->
+          <a class="tile tile-mastodon" data-key="2" href="https://mastodon.social/@sergiofrutos" rel="me noopener" target="_blank" aria-label="Mastodon (atajo tecla 2)">
+            <span class="tile-key" aria-hidden="true">2</span>
             <svg viewBox="0 0 24 24">
               <path d="M21.327 8.566c0-4.339-2.843-5.61-2.843-5.61-1.433-.658-3.894-.935-6.451-.956h-.063c-2.557.021-5.016.298-6.45.956 0 0-2.843 1.272-2.843 5.61 0 .993-.019 2.181.012 3.441.103 4.243.778 8.425 4.701 9.463 1.809.479 3.362.579 4.612.51 2.268-.126 3.541-.809 3.541-.809l-.075-1.646s-1.621.511-3.441.449c-1.804-.062-3.707-.194-3.999-2.409a4.523 4.523 0 0 1-.04-.621s1.77.433 4.014.536c1.372.063 2.658-.08 3.965-.236 2.506-.299 4.688-1.843 4.962-3.254.434-2.223.398-5.424.398-5.424zm-3.353 5.59h-2.081V9.057c0-1.075-.452-1.62-1.357-1.62-1 0-1.501.647-1.501 1.927v2.791h-2.069V9.364c0-1.28-.501-1.927-1.502-1.927-.905 0-1.357.546-1.357 1.62v5.099H6.026V8.903c0-1.074.273-1.927.823-2.558.566-.631 1.307-.955 2.228-.955 1.065 0 1.872.409 2.405 1.228l.518.869.519-.869c.533-.819 1.34-1.228 2.405-1.228.92 0 1.662.324 2.228.955.55.631.822 1.484.822 2.558v5.253z"/>
             </svg>
             <span class="tile-label">Mastodon</span>
           </a>
 
-          <!-- Instagram -->
-          <a class="tile tile-instagram" href="https://www.instagram.com/sfrutosr" rel="me noopener" target="_blank" aria-label="Instagram">
+          <!-- 3. Instagram -->
+          <a class="tile tile-instagram" data-key="3" href="https://www.instagram.com/sfrutosr" rel="me noopener" target="_blank" aria-label="Instagram (atajo tecla 3)">
+            <span class="tile-key" aria-hidden="true">3</span>
             <svg viewBox="0 0 24 24">
               <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
             </svg>
             <span class="tile-label">Instagram</span>
           </a>
 
-          <!-- LinkedIn -->
-          <a class="tile tile-linkedin" href="https://www.linkedin.com/in/sergiofrutos" rel="me noopener" target="_blank" aria-label="LinkedIn">
+          <!-- 4. LinkedIn -->
+          <a class="tile tile-linkedin" data-key="4" href="https://www.linkedin.com/in/sergiofrutos" rel="me noopener" target="_blank" aria-label="LinkedIn (atajo tecla 4)">
+            <span class="tile-key" aria-hidden="true">4</span>
             <svg viewBox="0 0 24 24">
               <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
             </svg>
             <span class="tile-label">LinkedIn</span>
           </a>
 
-          <!-- Strava -->
-          <a class="tile tile-strava" href="https://www.strava.com/athletes/sergiofrutos" rel="me noopener" target="_blank" aria-label="Strava">
+          <!-- 5. Strava -->
+          <a class="tile tile-strava" data-key="5" href="https://www.strava.com/athletes/sergiofrutos" rel="me noopener" target="_blank" aria-label="Strava (atajo tecla 5)">
+            <span class="tile-key" aria-hidden="true">5</span>
             <svg viewBox="0 0 24 24">
               <path d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169"/>
             </svg>
             <span class="tile-label">Strava</span>
           </a>
 
-          <!-- Pixelfed -->
-          <a class="tile tile-pixelfed" href="https://pixelfed.social/@sergiofrutos" rel="me noopener" target="_blank" aria-label="Pixelfed">
+          <!-- 6. Pixelfed -->
+          <a class="tile tile-pixelfed" data-key="6" href="https://pixelfed.social/@sergiofrutos" rel="me noopener" target="_blank" aria-label="Pixelfed (atajo tecla 6)">
+            <span class="tile-key" aria-hidden="true">6</span>
             <svg viewBox="0 0 24 24">
               <path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-.5 13.5H9.2v2.3H7.5V8.2h4.2c2.1 0 3.6 1.3 3.6 3.6 0 2.3-1.5 3.7-3.8 3.7zm.1-5.6H9.2v3.9h2.4c1.2 0 2-.7 2-1.9 0-1.3-.8-2-2-2z"/>
             </svg>
@@ -622,9 +773,21 @@
         <span class="now-tag">25 abr 2027</span>
       </div>
     </section>
+
+    <!-- Pie de página técnico -->
+    <footer class="tech-footer">
+      <span class="tech-specs">HTML/CSS puro · 0 cookies · 0 trackers · GitHub Pages</span>
+      <button class="copy-url-btn" id="copyUrlBtn" type="button" aria-label="Copiar enlace de esta página">
+        <svg viewBox="0 0 24 24">
+          <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+        </svg>
+        <span id="copyUrlText">Copiar URL</span>
+      </button>
+    </footer>
   </main>
 
   <script>
+    // 1. Selector de tema Oscuro / Claro
     const toggleBtn = document.getElementById('themeToggle');
     const themeText = document.getElementById('themeText');
     const themeIcon = document.getElementById('themeIcon');
@@ -647,11 +810,64 @@
     const savedTheme = localStorage.getItem('theme') || 'dark';
     applyTheme(savedTheme);
 
-    toggleBtn.addEventListener('click', () => {
+    function toggleTheme() {
       const nextTheme = document.body.classList.contains('light-theme') ? 'dark' : 'light';
       localStorage.setItem('theme', nextTheme);
       applyTheme(nextTheme);
+    }
+
+    toggleBtn.addEventListener('click', toggleTheme);
+
+    // 2. Atajos de teclado (1-6 abren perfiles, T alterna tema)
+    document.addEventListener('keydown', (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.isContentEditable) return;
+
+      const key = e.key.toLowerCase();
+      if (key === 't') {
+        e.preventDefault();
+        toggleTheme();
+        return;
+      }
+
+      if (/^[1-6]$/.test(key)) {
+        const tile = document.querySelector(`.tile[data-key="${key}"]`);
+        if (tile) {
+          e.preventDefault();
+          tile.classList.add('key-active');
+          setTimeout(() => tile.classList.remove('key-active'), 180);
+          window.open(tile.href, '_blank', 'noopener,noreferrer');
+        }
+      }
     });
+
+    // 3. Botón copiar URL al portapapeles
+    const copyUrlBtn = document.getElementById('copyUrlBtn');
+    const copyUrlText = document.getElementById('copyUrlText');
+
+    copyUrlBtn.addEventListener('click', async () => {
+      const url = window.location.href;
+      try {
+        await navigator.clipboard.writeText(url);
+        copyUrlText.textContent = '¡URL copiada!';
+        setTimeout(() => {
+          copyUrlText.textContent = 'Copiar URL';
+        }, 2000);
+      } catch {
+        copyUrlText.textContent = url;
+      }
+    });
+
+    // 4. Easter egg en consola para curiosos (F12)
+    console.log(
+      '%c > Sergio Frutos // sfrutosr.github.io ',
+      'background:#10b981;color:#111827;font-weight:bold;padding:4px 8px;border-radius:4px;font-family:monospace;'
+    );
+    console.log(
+      '%cStack: HTML5 + CSS3 + Vanilla JS · 0 trackers · 0 cookies.\nAtajos activos: [1-6] Perfiles sociales | [T] Cambiar tema.',
+      'color:#9ca3af;font-family:monospace;font-size:12px;'
+    );
   </script>
 </body>
 </html>
