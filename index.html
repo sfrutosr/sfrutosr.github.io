@@ -17,7 +17,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 40px 24px;
+      padding: 48px 24px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: #ffffff;
       background-color: #262729;
@@ -107,6 +107,98 @@
     .tile-strava { background-color: #ea913b; }
     .tile-pixelfed { background-color: #d2575d; }
 
+    /* Sección de referidos */
+    .referrals {
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255, 255, 255, 0.55);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .referral-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .referral-card {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 18px 22px;
+      border-radius: 22px;
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      text-decoration: none;
+      color: #ffffff;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .referral-card:hover {
+      transform: translateY(-2px);
+      background-color: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.18);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
+    }
+
+    .referral-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .referral-icon svg {
+      width: 26px;
+      height: 26px;
+      fill: #ffffff;
+    }
+
+    .icon-tesla {
+      background-color: #e31937;
+    }
+
+    .referral-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .referral-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 3px;
+      color: #ffffff;
+    }
+
+    .referral-desc {
+      font-size: 0.9rem;
+      line-height: 1.4;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .referral-arrow {
+      font-size: 1.2rem;
+      color: rgba(255, 255, 255, 0.45);
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .referral-card:hover .referral-arrow {
+      transform: translateX(3px);
+      color: #ffffff;
+    }
+
     @media (max-width: 560px) {
       header {
         flex-direction: column-reverse;
@@ -124,6 +216,10 @@
       .tile {
         border-radius: 22px;
       }
+      .referral-card {
+        padding: 16px;
+        border-radius: 18px;
+      }
     }
   </style>
 </head>
@@ -134,7 +230,6 @@
         <h1>Sergio Frutos</h1>
         <p>Graduado en Derecho | Logístico de profesión | Padre de familia</p>
       </div>
-      <!-- Sube tu foto como avatar.jpg al repositorio o usa una URL directa -->
       <img class="avatar" src="avatar.jpeg" alt="Sergio Frutos">
     </header>
 
@@ -180,6 +275,25 @@
           <path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-.5 13.5H9.2v2.3H7.5V8.2h4.2c2.1 0 3.6 1.3 3.6 3.6 0 2.3-1.5 3.7-3.8 3.7zm.1-5.6H9.2v3.9h2.4c1.2 0 2-.7 2-1.9 0-1.3-.8-2-2-2z"/>
         </svg>
       </a>
+    </section>
+
+    <!-- Sección de Referidos y Recomendaciones -->
+    <section class="referrals" aria-label="Recomendaciones y referidos">
+      <div class="section-label">Recomendaciones y referidos</div>
+      <div class="referral-list">
+        <a class="referral-card" href="PON_AQUI_TU_ENLACE_DE_TESLA" rel="noopener sponsored" target="_blank">
+          <div class="referral-icon icon-tesla">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 5.362l2.475-3.026s4.245.09 8.471 2.054c-1.082 1.636-3.231 2.438-3.231 2.438-.146-1.439-1.154-1.79-4.354-1.79L12 24 8.619 5.034c-3.18 0-4.188.354-4.335 1.792 0 0-2.146-.795-3.229-2.43C5.28 2.431 9.525 2.34 9.525 2.34L12 5.362l-.004.002H12v-.002zm0-3.899c3.415-.03 7.326.528 11.328 2.28.535-.968.672-1.395.672-1.395C19.625.612 15.528.015 12 0 8.472.015 4.375.61 0 2.349c0 0 .195.525.672 1.396C4.674 1.989 8.585 1.435 12 1.46v.003z"/>
+            </svg>
+          </div>
+          <div class="referral-info">
+            <div class="referral-title">Tesla</div>
+            <div class="referral-desc">Obtenga Supercarga gratis para 1.000 kilómetros con mi enlace de recomendación.</div>
+          </div>
+          <span class="referral-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
     </section>
   </main>
 </body>
