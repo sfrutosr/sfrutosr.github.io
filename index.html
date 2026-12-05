@@ -17,7 +17,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 48px 24px;
+      padding: 36px 24px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: #ffffff;
       background-color: #262729;
@@ -35,7 +35,7 @@
 
     .container {
       width: 100%;
-      max-width: 680px;
+      max-width: 960px;
     }
 
     header {
@@ -43,27 +43,26 @@
       align-items: center;
       justify-content: space-between;
       gap: 24px;
-      margin-bottom: 48px;
+      margin-bottom: 36px;
     }
 
     .intro h1 {
-      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-size: clamp(2.1rem, 4.5vw, 3rem);
       font-weight: 700;
       letter-spacing: -0.025em;
       line-height: 1.1;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .intro p {
-      font-size: 1.05rem;
-      line-height: 1.55;
+      font-size: 1.02rem;
+      line-height: 1.5;
       color: rgba(255, 255, 255, 0.88);
-      max-width: 440px;
     }
 
     .avatar {
-      width: 136px;
-      height: 136px;
+      width: 112px;
+      height: 112px;
       border-radius: 50%;
       object-fit: cover;
       flex-shrink: 0;
@@ -71,27 +70,45 @@
       background-color: #3a3c40;
     }
 
+    /* Distribución principal en dos columnas */
+    .content-columns {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .section-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255, 255, 255, 0.55);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    /* Columna izquierda: iconos más compactos */
     .grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
+      gap: 16px;
     }
 
     .tile {
       aspect-ratio: 1 / 1;
-      border-radius: 26px;
+      border-radius: 20px;
       display: flex;
       align-items: center;
       justify-content: center;
       text-decoration: none;
       transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
     }
 
     .tile:hover {
-      transform: translateY(-4px) scale(1.02);
+      transform: translateY(-3px) scale(1.03);
       filter: brightness(1.06);
-      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 14px 26px rgba(0, 0, 0, 0.35);
     }
 
     .tile svg {
@@ -107,22 +124,7 @@
     .tile-strava { background-color: #ea913b; }
     .tile-pixelfed { background-color: #d2575d; }
 
-    /* Sección de referidos */
-    .referrals {
-      margin-top: 48px;
-      padding-top: 32px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .section-label {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: rgba(255, 255, 255, 0.55);
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
-
+    /* Columna derecha: referidos */
     .referral-list {
       display: flex;
       flex-direction: column;
@@ -132,9 +134,9 @@
     .referral-card {
       display: flex;
       align-items: center;
-      gap: 18px;
-      padding: 18px 22px;
-      border-radius: 22px;
+      gap: 16px;
+      padding: 18px 20px;
+      border-radius: 20px;
       background-color: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.09);
       text-decoration: none;
@@ -178,7 +180,7 @@
     .referral-title {
       font-size: 1rem;
       font-weight: 600;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
       color: #ffffff;
     }
 
@@ -199,22 +201,32 @@
       color: #ffffff;
     }
 
+    @media (max-width: 820px) {
+      .content-columns {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .grid {
+        max-width: 420px;
+      }
+    }
+
     @media (max-width: 560px) {
       header {
         flex-direction: column-reverse;
         text-align: center;
-        margin-bottom: 36px;
+        margin-bottom: 32px;
       }
       .avatar {
-        width: 112px;
-        height: 112px;
+        width: 104px;
+        height: 104px;
       }
       .grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 18px;
+        max-width: 100%;
+        gap: 14px;
       }
       .tile {
-        border-radius: 22px;
+        border-radius: 18px;
       }
       .referral-card {
         padding: 16px;
@@ -233,68 +245,74 @@
       <img class="avatar" src="avatar.jpeg" alt="Sergio Frutos">
     </header>
 
-    <section class="grid" aria-label="Redes sociales">
-      <!-- X -->
-      <a class="tile tile-x" href="https://x.com/sfrutosr" rel="me noopener" target="_blank" aria-label="X">
-        <svg viewBox="0 0 24 24">
-          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-        </svg>
-      </a>
-
-      <!-- Mastodon -->
-      <a class="tile tile-mastodon" href="https://mastodon.social/@sergiofrutos" rel="me noopener" target="_blank" aria-label="Mastodon">
-        <svg viewBox="0 0 24 24">
-          <path d="M21.327 8.566c0-4.339-2.843-5.61-2.843-5.61-1.433-.658-3.894-.935-6.451-.956h-.063c-2.557.021-5.016.298-6.45.956 0 0-2.843 1.272-2.843 5.61 0 .993-.019 2.181.012 3.441.103 4.243.778 8.425 4.701 9.463 1.809.479 3.362.579 4.612.51 2.268-.126 3.541-.809 3.541-.809l-.075-1.646s-1.621.511-3.441.449c-1.804-.062-3.707-.194-3.999-2.409a4.523 4.523 0 0 1-.04-.621s1.77.433 4.014.536c1.372.063 2.658-.08 3.965-.236 2.506-.299 4.688-1.843 4.962-3.254.434-2.223.398-5.424.398-5.424zm-3.353 5.59h-2.081V9.057c0-1.075-.452-1.62-1.357-1.62-1 0-1.501.647-1.501 1.927v2.791h-2.069V9.364c0-1.28-.501-1.927-1.502-1.927-.905 0-1.357.546-1.357 1.62v5.099H6.026V8.903c0-1.074.273-1.927.823-2.558.566-.631 1.307-.955 2.228-.955 1.065 0 1.872.409 2.405 1.228l.518.869.519-.869c.533-.819 1.34-1.228 2.405-1.228.92 0 1.662.324 2.228.955.55.631.822 1.484.822 2.558v5.253z"/>
-        </svg>
-      </a>
-
-      <!-- Instagram -->
-      <a class="tile tile-instagram" href="https://www.instagram.com/sfrutosr" rel="me noopener" target="_blank" aria-label="Instagram">
-        <svg viewBox="0 0 24 24">
-          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-        </svg>
-      </a>
-
-      <!-- LinkedIn -->
-      <a class="tile tile-linkedin" href="https://www.linkedin.com/in/sergiofrutos" rel="me noopener" target="_blank" aria-label="LinkedIn">
-        <svg viewBox="0 0 24 24">
-          <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
-        </svg>
-      </a>
-
-      <!-- Strava -->
-      <a class="tile tile-strava" href="https://www.strava.com/athletes/sergiofrutos" rel="me noopener" target="_blank" aria-label="Strava">
-        <svg viewBox="0 0 24 24">
-          <path d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169"/>
-        </svg>
-      </a>
-
-      <!-- Pixelfed -->
-      <a class="tile tile-pixelfed" href="https://pixelfed.social/@sergiofrutos" rel="me noopener" target="_blank" aria-label="Pixelfed">
-        <svg viewBox="0 0 24 24">
-          <path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-.5 13.5H9.2v2.3H7.5V8.2h4.2c2.1 0 3.6 1.3 3.6 3.6 0 2.3-1.5 3.7-3.8 3.7zm.1-5.6H9.2v3.9h2.4c1.2 0 2-.7 2-1.9 0-1.3-.8-2-2-2z"/>
-        </svg>
-      </a>
-    </section>
-
-    <!-- Sección de Referidos y Recomendaciones -->
-    <section class="referrals" aria-label="Recomendaciones y referidos">
-      <div class="section-label">Recomendaciones y referidos</div>
-      <div class="referral-list">
-        <a class="referral-card" href="PON_AQUI_TU_ENLACE_DE_TESLA" rel="noopener sponsored" target="_blank">
-          <div class="referral-icon icon-tesla">
+    <div class="content-columns">
+      <!-- Columna izquierda: Redes sociales -->
+      <section aria-label="Redes sociales">
+        <div class="section-label">Perfiles</div>
+        <div class="grid">
+          <!-- X -->
+          <a class="tile tile-x" href="https://x.com/sfrutosr" rel="me noopener" target="_blank" aria-label="X">
             <svg viewBox="0 0 24 24">
-              <path d="M12 5.362l2.475-3.026s4.245.09 8.471 2.054c-1.082 1.636-3.231 2.438-3.231 2.438-.146-1.439-1.154-1.79-4.354-1.79L12 24 8.619 5.034c-3.18 0-4.188.354-4.335 1.792 0 0-2.146-.795-3.229-2.43C5.28 2.431 9.525 2.34 9.525 2.34L12 5.362l-.004.002H12v-.002zm0-3.899c3.415-.03 7.326.528 11.328 2.28.535-.968.672-1.395.672-1.395C19.625.612 15.528.015 12 0 8.472.015 4.375.61 0 2.349c0 0 .195.525.672 1.396C4.674 1.989 8.585 1.435 12 1.46v.003z"/>
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
             </svg>
-          </div>
-          <div class="referral-info">
-            <div class="referral-title">Tesla</div>
-            <div class="referral-desc">Obtenga Supercarga gratis para 1.000 kilómetros con mi enlace de recomendación.</div>
-          </div>
-          <span class="referral-arrow" aria-hidden="true">→</span>
-        </a>
-      </div>
-    </section>
+          </a>
+
+          <!-- Mastodon -->
+          <a class="tile tile-mastodon" href="https://mastodon.social/@sergiofrutos" rel="me noopener" target="_blank" aria-label="Mastodon">
+            <svg viewBox="0 0 24 24">
+              <path d="M21.327 8.566c0-4.339-2.843-5.61-2.843-5.61-1.433-.658-3.894-.935-6.451-.956h-.063c-2.557.021-5.016.298-6.45.956 0 0-2.843 1.272-2.843 5.61 0 .993-.019 2.181.012 3.441.103 4.243.778 8.425 4.701 9.463 1.809.479 3.362.579 4.612.51 2.268-.126 3.541-.809 3.541-.809l-.075-1.646s-1.621.511-3.441.449c-1.804-.062-3.707-.194-3.999-2.409a4.523 4.523 0 0 1-.04-.621s1.77.433 4.014.536c1.372.063 2.658-.08 3.965-.236 2.506-.299 4.688-1.843 4.962-3.254.434-2.223.398-5.424.398-5.424zm-3.353 5.59h-2.081V9.057c0-1.075-.452-1.62-1.357-1.62-1 0-1.501.647-1.501 1.927v2.791h-2.069V9.364c0-1.28-.501-1.927-1.502-1.927-.905 0-1.357.546-1.357 1.62v5.099H6.026V8.903c0-1.074.273-1.927.823-2.558.566-.631 1.307-.955 2.228-.955 1.065 0 1.872.409 2.405 1.228l.518.869.519-.869c.533-.819 1.34-1.228 2.405-1.228.92 0 1.662.324 2.228.955.55.631.822 1.484.822 2.558v5.253z"/>
+            </svg>
+          </a>
+
+          <!-- Instagram -->
+          <a class="tile tile-instagram" href="https://www.instagram.com/sfrutosr" rel="me noopener" target="_blank" aria-label="Instagram">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
+
+          <!-- LinkedIn -->
+          <a class="tile tile-linkedin" href="https://www.linkedin.com/in/sergiofrutos" rel="me noopener" target="_blank" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+            </svg>
+          </a>
+
+          <!-- Strava -->
+          <a class="tile tile-strava" href="https://www.strava.com/athletes/sergiofrutos" rel="me noopener" target="_blank" aria-label="Strava">
+            <svg viewBox="0 0 24 24">
+              <path d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169"/>
+            </svg>
+          </a>
+
+          <!-- Pixelfed -->
+          <a class="tile tile-pixelfed" href="https://pixelfed.social/@sergiofrutos" rel="me noopener" target="_blank" aria-label="Pixelfed">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-.5 13.5H9.2v2.3H7.5V8.2h4.2c2.1 0 3.6 1.3 3.6 3.6 0 2.3-1.5 3.7-3.8 3.7zm.1-5.6H9.2v3.9h2.4c1.2 0 2-.7 2-1.9 0-1.3-.8-2-2-2z"/>
+            </svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- Columna derecha: Referidos y Recomendaciones -->
+      <section aria-label="Recomendaciones y referidos">
+        <div class="section-label">Recomendaciones y referidos</div>
+        <div class="referral-list">
+          <a class="referral-card" href="https://www.tesla.com/es_es/referral/sergio247347" rel="noopener sponsored" target="_blank">
+            <div class="referral-icon icon-tesla">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 5.362l2.475-3.026s4.245.09 8.471 2.054c-1.082 1.636-3.231 2.438-3.231 2.438-.146-1.439-1.154-1.79-4.354-1.79L12 24 8.619 5.034c-3.18 0-4.188.354-4.335 1.792 0 0-2.146-.795-3.229-2.43C5.28 2.431 9.525 2.34 9.525 2.34L12 5.362l-.004.002H12v-.002zm0-3.899c3.415-.03 7.326.528 11.328 2.28.535-.968.672-1.395.672-1.395C19.625.612 15.528.015 12 0 8.472.015 4.375.61 0 2.349c0 0 .195.525.672 1.396C4.674 1.989 8.585 1.435 12 1.46v.003z"/>
+              </svg>
+            </div>
+            <div class="referral-info">
+              <div class="referral-title">Tesla</div>
+              <div class="referral-desc">Obtenga Supercarga gratis para 1.000 kilómetros con mi enlace de recomendación.</div>
+            </div>
+            <span class="referral-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+    </div>
   </main>
 </body>
 </html>
