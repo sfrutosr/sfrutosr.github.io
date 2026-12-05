@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sergio Frutos</title>
-  <meta name="description" content="Graduado en Derecho | Logístico de profesión | Padre de familia">
+  <meta name="description" content="Graduado en Derecho | Logístico de profesión">
   <style>
     * {
       box-sizing: border-box;
@@ -87,7 +87,7 @@
       margin-bottom: 14px;
     }
 
-    /* Columna izquierda: iconos más compactos */
+    /* Columna izquierda: iconos compactos */
     .grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -135,7 +135,7 @@
       display: flex;
       align-items: center;
       gap: 16px;
-      padding: 18px 20px;
+      padding: 16px 20px;
       border-radius: 20px;
       background-color: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.09);
@@ -172,6 +172,11 @@
       background-color: #e31937;
     }
 
+    .icon-traderepublic {
+      background-color: #111111;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
     .referral-info {
       flex: 1;
       min-width: 0;
@@ -180,12 +185,12 @@
     .referral-title {
       font-size: 1rem;
       font-weight: 600;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
       color: #ffffff;
     }
 
     .referral-desc {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       line-height: 1.4;
       color: rgba(255, 255, 255, 0.78);
     }
@@ -298,6 +303,7 @@
       <section aria-label="Recomendaciones y referidos">
         <div class="section-label">Recomendaciones y referidos</div>
         <div class="referral-list">
+          <!-- Tesla -->
           <a class="referral-card" href="https://www.tesla.com/es_es/referral/sergio247347" rel="noopener sponsored" target="_blank">
             <div class="referral-icon icon-tesla">
               <svg viewBox="0 0 24 24">
@@ -307,6 +313,20 @@
             <div class="referral-info">
               <div class="referral-title">Tesla</div>
               <div class="referral-desc">Obtenga Supercarga gratis para 1.000 kilómetros con mi enlace de recomendación.</div>
+            </div>
+            <span class="referral-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <!-- Trade Republic -->
+          <a class="referral-card" href="https://refnocode.trade.re/7hxws4q3" rel="noopener sponsored" target="_blank">
+            <div class="referral-icon icon-traderepublic">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 5h16v3.2h-6.3V19h-3.4V8.2H4V5z"/>
+              </svg>
+            </div>
+            <div class="referral-info">
+              <div class="referral-title">Trade Republic</div>
+              <div class="referral-desc">Únete a Trade Republic. La forma más inteligente de ahorrar, invertir y gastar. Acepta mi invitación a través del enlace para obtener una recompensa de bienvenida.</div>
             </div>
             <span class="referral-arrow" aria-hidden="true">→</span>
           </a>
