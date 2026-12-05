@@ -507,6 +507,97 @@
       flex-shrink: 0;
     }
 
+    /* Bloque inferior: Web amiga */
+    .friend-section {
+      margin-top: 22px;
+      animation: fadeSlideUp 0.92s ease both;
+    }
+
+    .friend-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 15px 22px;
+      border-radius: 20px;
+      background-color: var(--card-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--card-border);
+      border-top-color: var(--card-border-top);
+      box-shadow: var(--card-shadow);
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .friend-card:hover {
+      transform: translateY(-2px);
+      background-color: var(--card-bg-hover);
+      border-color: var(--card-border-hover);
+      box-shadow: var(--card-shadow-hover);
+    }
+
+    .friend-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .friend-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.24);
+    }
+
+    .friend-icon svg {
+      width: 20px;
+      height: 20px;
+      fill: #ffffff;
+    }
+
+    .friend-text {
+      font-size: 0.92rem;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .friend-text strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .friend-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .friend-domain {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid var(--badge-border);
+      white-space: nowrap;
+    }
+
+    .friend-card:hover .referral-arrow {
+      transform: translateX(3px);
+      color: var(--text-primary);
+    }
+
     /* Pie de página técnico minimalista */
     .tech-footer {
       margin-top: 24px;
@@ -517,7 +608,7 @@
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
-      animation: fadeSlideUp 0.95s ease both;
+      animation: fadeSlideUp 0.98s ease both;
     }
 
     .tech-specs {
@@ -599,11 +690,16 @@
         padding: 16px;
         border-radius: 18px;
       }
-      .now-card {
+      .now-card,
+      .friend-card {
         flex-direction: column;
         align-items: flex-start;
         padding: 16px;
         border-radius: 18px;
+      }
+      .friend-right {
+        width: 100%;
+        justify-content: space-between;
       }
       .tech-footer {
         flex-direction: column;
@@ -636,8 +732,6 @@
           <span class="interest-tag">Movilidad Eléctrica</span>
           <span class="interest-tag">Barefoot Running</span>
           <span class="interest-tag">Ecosistema Apple</span>
-          <span class="interest-tag">Linux & Self-Hosting</span>
-          <span class="interest-tag">IA & Gemini</span>
         </div>
       </div>
       <img class="avatar" src="avatar.jpeg" alt="Sergio Frutos">
@@ -772,6 +866,25 @@
         </div>
         <span class="now-tag">25 abr 2027</span>
       </div>
+    </section>
+
+    <!-- Bloque inferior: Web amiga -->
+    <section class="friend-section" aria-label="Web amiga">
+      <div class="section-label">Web amiga</div>
+      <a class="friend-card" href="https://www.dieticia.com" rel="noopener" target="_blank">
+        <div class="friend-left">
+          <div class="friend-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/>
+            </svg>
+          </div>
+          <p class="friend-text"><strong>Dieticia</strong> — Divulgación sobre alimentación saludable, nutrición práctica y bienestar.</p>
+        </div>
+        <div class="friend-right">
+          <span class="friend-domain">dieticia.com</span>
+          <span class="referral-arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
     </section>
 
     <!-- Pie de página técnico -->
