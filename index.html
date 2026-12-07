@@ -41,6 +41,9 @@
       --badge-bg: rgba(52, 211, 153, 0.14);
       --badge-text: #6ee7b7;
       --badge-border: rgba(52, 211, 153, 0.28);
+      --project-badge-bg: rgba(99, 102, 241, 0.16);
+      --project-badge-text: #a5b4fc;
+      --project-badge-border: rgba(129, 140, 248, 0.30);
       --toggle-bg: rgba(255, 255, 255, 0.07);
       --toggle-hover: rgba(255, 255, 255, 0.14);
       --chip-bg: rgba(255, 255, 255, 0.06);
@@ -67,6 +70,9 @@
       --badge-bg: rgba(16, 185, 129, 0.12);
       --badge-text: #047857;
       --badge-border: rgba(16, 185, 129, 0.26);
+      --project-badge-bg: rgba(65, 78, 198, 0.10);
+      --project-badge-text: #3730a3;
+      --project-badge-border: rgba(65, 78, 198, 0.24);
       --toggle-bg: rgba(17, 24, 39, 0.06);
       --toggle-hover: rgba(17, 24, 39, 0.12);
       --chip-bg: rgba(17, 24, 39, 0.05);
@@ -148,6 +154,46 @@
       background-color: var(--kbd-bg);
       border: 1px solid var(--kbd-border);
       color: var(--text-secondary);
+    }
+
+    .top-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pro-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      border-top-color: var(--card-border-top);
+      background-color: var(--toggle-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+    }
+
+    .pro-link:hover {
+      background-color: var(--toggle-hover);
+      color: var(--text-primary);
+      transform: translateY(-1px);
+    }
+
+    .pro-link-arrow {
+      color: var(--text-muted);
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .pro-link:hover .pro-link-arrow {
+      transform: translateX(2px);
+      color: var(--text-primary);
     }
 
     .theme-toggle {
@@ -507,18 +553,26 @@
       flex-shrink: 0;
     }
 
-    /* Bloque inferior: Web amiga */
-    .friend-section {
+    /* Bloque inferior en dos columnas: Proyecto propio y Web amiga */
+    .bottom-highlights {
       margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
       animation: fadeSlideUp 0.92s ease both;
     }
 
-    .friend-card {
+    .highlight-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .highlight-card {
+      flex: 1;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      padding: 15px 22px;
+      gap: 14px;
+      padding: 15px 18px;
       border-radius: 20px;
       background-color: var(--card-bg);
       backdrop-filter: blur(10px);
@@ -531,21 +585,14 @@
       transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
-    .friend-card:hover {
+    .highlight-card:hover {
       transform: translateY(-2px);
       background-color: var(--card-bg-hover);
       border-color: var(--card-border-hover);
       box-shadow: var(--card-shadow-hover);
     }
 
-    .friend-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      min-width: 0;
-    }
-
-    .friend-icon {
+    .highlight-icon {
       width: 40px;
       height: 40px;
       border-radius: 12px;
@@ -553,47 +600,72 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.24);
     }
 
-    .friend-icon svg {
+    .highlight-icon svg {
       width: 20px;
       height: 20px;
       fill: #ffffff;
     }
 
-    .friend-text {
-      font-size: 0.92rem;
-      line-height: 1.45;
-      color: var(--text-secondary);
+    .icon-project {
+      background: linear-gradient(135deg, #5260e0 0%, #3d48b8 100%);
+      box-shadow: 0 4px 12px rgba(65, 78, 198, 0.28);
     }
 
-    .friend-text strong {
-      color: var(--text-primary);
-      font-weight: 600;
+    .icon-friend {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.24);
     }
 
-    .friend-right {
-      display: inline-flex;
+    .highlight-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .highlight-header {
+      display: flex;
       align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+      flex-wrap: wrap;
     }
 
-    .friend-domain {
+    .highlight-title {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .highlight-badge {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.7rem;
       font-weight: 500;
-      padding: 4px 10px;
+      padding: 2px 9px;
       border-radius: 999px;
-      background-color: var(--badge-bg);
-      color: var(--badge-text);
-      border: 1px solid var(--badge-border);
       white-space: nowrap;
     }
 
-    .friend-card:hover .referral-arrow {
+    .badge-project {
+      background-color: var(--project-badge-bg);
+      color: var(--project-badge-text);
+      border: 1px solid var(--project-badge-border);
+    }
+
+    .badge-friend {
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid var(--badge-border);
+    }
+
+    .highlight-desc {
+      font-size: 0.84rem;
+      line-height: 1.42;
+      color: var(--text-secondary);
+    }
+
+    .highlight-card:hover .referral-arrow {
       transform: translateX(3px);
       color: var(--text-primary);
     }
@@ -646,9 +718,17 @@
     }
 
     @media (max-width: 820px) {
+      .top-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
       .content-columns {
         grid-template-columns: 1fr;
         gap: 36px;
+      }
+      .bottom-highlights {
+        grid-template-columns: 1fr;
+        gap: 18px;
       }
       .grid {
         max-width: 420px;
@@ -660,9 +740,6 @@
     }
 
     @media (max-width: 560px) {
-      .top-bar {
-        justify-content: center;
-      }
       header {
         flex-direction: column-reverse;
         text-align: center;
@@ -690,16 +767,15 @@
         padding: 16px;
         border-radius: 18px;
       }
-      .now-card,
-      .friend-card {
+      .now-card {
         flex-direction: column;
         align-items: flex-start;
         padding: 16px;
         border-radius: 18px;
       }
-      .friend-right {
-        width: 100%;
-        justify-content: space-between;
+      .highlight-card {
+        padding: 15px 16px;
+        border-radius: 18px;
       }
       .tech-footer {
         flex-direction: column;
@@ -716,12 +792,19 @@
         Atajos: <span class="kbd">1</span>–<span class="kbd">6</span> perfiles · <span class="kbd">T</span> tema
       </span>
 
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar tema">
-        <svg id="themeIcon" viewBox="0 0 24 24">
-          <path d="M12 3a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1zm0 15a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1zm9-6a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zM5 12a1 1 0 0 1-1 1H3a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zm13.364-6.364a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zM7.757 16.243a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zm10.607 1.414a1 1 0 0 1-1.414 0l-.707-.707a1 1 0 1 1 1.414-1.414l.707.707a1 1 0 0 1 0 1.414zM7.757 7.757a1 1 0 0 1-1.414 0l-.707-.707A1 1 0 0 1 7.05 5.636l.707.707a1 1 0 0 1 0 1.414zM12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/>
-        </svg>
-        <span id="themeText">Modo claro</span>
-      </button>
+      <div class="top-actions">
+        <a class="pro-link" href="pro/" aria-label="Ir a mi perfil profesional">
+          <span>Perfil pro</span>
+          <span class="pro-link-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar tema">
+          <svg id="themeIcon" viewBox="0 0 24 24">
+            <path d="M12 3a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1zm0 15a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1zm9-6a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zM5 12a1 1 0 0 1-1 1H3a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zm13.364-6.364a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zM7.757 16.243a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zm10.607 1.414a1 1 0 0 1-1.414 0l-.707-.707a1 1 0 1 1 1.414-1.414l.707.707a1 1 0 0 1 0 1.414zM7.757 7.757a1 1 0 0 1-1.414 0l-.707-.707A1 1 0 0 1 7.05 5.636l.707.707a1 1 0 0 1 0 1.414zM12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/>
+          </svg>
+          <span id="themeText">Modo claro</span>
+        </button>
+      </div>
     </div>
 
     <header>
@@ -868,24 +951,46 @@
       </div>
     </section>
 
-    <!-- Bloque inferior: Web amiga -->
-    <section class="friend-section" aria-label="Web amiga">
-      <div class="section-label">Web amiga</div>
-      <a class="friend-card" href="https://www.dieticia.com" rel="noopener" target="_blank">
-        <div class="friend-left">
-          <div class="friend-icon" aria-hidden="true">
+    <!-- Bloque inferior en dos columnas: Proyecto propio y Web amiga -->
+    <div class="bottom-highlights">
+      <section class="highlight-col" aria-label="Proyecto propio">
+        <div class="section-label">Proyecto propio</div>
+        <a class="highlight-card" href="https://sfrutosr.github.io/cryptocom-fiscal-es/" rel="noopener" target="_blank">
+          <div class="highlight-icon icon-project" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+            </svg>
+          </div>
+          <div class="highlight-info">
+            <div class="highlight-header">
+              <div class="highlight-title">Crypto.com Fiscal ES</div>
+              <span class="highlight-badge badge-project">Open Source</span>
+            </div>
+            <p class="highlight-desc">Herramienta gratuita y 100 % local para calcular el IRPF y casillas de la AEAT (FIFO).</p>
+          </div>
+          <span class="referral-arrow" aria-hidden="true">→</span>
+        </a>
+      </section>
+
+      <section class="highlight-col" aria-label="Web amiga">
+        <div class="section-label">Web amiga</div>
+        <a class="highlight-card" href="https://www.dieticia.com" rel="noopener" target="_blank">
+          <div class="highlight-icon icon-friend" aria-hidden="true">
             <svg viewBox="0 0 24 24">
               <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/>
             </svg>
           </div>
-          <p class="friend-text"><strong>Dieticia</strong> — Divulgación sobre alimentación saludable, nutrición práctica y bienestar.</p>
-        </div>
-        <div class="friend-right">
-          <span class="friend-domain">dieticia.com</span>
+          <div class="highlight-info">
+            <div class="highlight-header">
+              <div class="highlight-title">Dieticia</div>
+              <span class="highlight-badge badge-friend">dieticia.com</span>
+            </div>
+            <p class="highlight-desc">Divulgación sobre alimentación saludable, nutrición práctica y bienestar.</p>
+          </div>
           <span class="referral-arrow" aria-hidden="true">→</span>
-        </div>
-      </a>
-    </section>
+        </a>
+      </section>
+    </div>
 
     <!-- Pie de página técnico -->
     <footer class="tech-footer">
