@@ -1,0 +1,34 @@
+# Sergio Frutos
+
+> Graduado en Derecho y Responsable de Producción con más de 15 años de experiencia en logística farmacéutica (entornos GMP/GDP). Aficionado al running minimalista (barefoot), el estoicismo y la tecnología cotidiana (Linux, Apple y movilidad eléctrica).
+
+## Páginas y Proyectos Principales
+
+- [Web Personal](https://sfrutosr.github.io/): Tarjeta digital minimalista, enlaces verificados y recomendaciones.
+- [Perfil Profesional (/pro/)](https://sfrutosr.github.io/pro/): Trayectoria ejecutiva en operaciones, logística farmacéutica, mejora continua y cumplimiento normativo.
+- [Crypto.com Fiscal ES](https://sfrutosr.github.io/cryptocom-fiscal-es/): Herramienta web open source y 100 % client-side (solo en RAM, cero servidores) para calcular el IRPF en España (criterio FIFO, permutas, staking, cashback y casillas de Renta Web AEAT) a partir de extractos CSV de Crypto.com.
+
+## Perfiles Verificados
+
+- [LinkedIn](https://www.linkedin.com/in/sergiofrutos)
+- [GitHub](https://github.com/sfrutosr)
+- [Mastodon](https://mastodon.social/@sergiofrutos)
+- [X](https://x.com/sfrutosr)
+- [Pixelfed](https://pixelfed.social/@sergiofrutos)
+- [Strava](https://www.strava.com/athletes/sergiofrutos)
+- [Instagram](https://www.instagram.com/sfrutosr)
+
+## Referidos y Recomendaciones Activas
+
+Los siguientes son enlaces de referido personales de servicios que utilizo en el día a día:
+
+- [Tesla](https://www.tesla.com/es_es/referral/sergio247347): Enlace de referido personal para obtener 1.000 km de Supercarga gratuita.
+- [Trade Republic](https://refnocode.trade.re/7hxws4q3): Enlace de referido personal (código `7hxws4q3`) para obtener un bono de bienvenida en ahorro e inversión.
+- [Octopus Electroverse](https://electroverse.com/sign-up/magic?referralCode=flax-leaf-11169): Enlace de referido personal (código `flax-leaf-11169`) para obtener 10 € de saldo gratuito en recarga de coche eléctrico.
+
+## Arquitectura Técnica
+
+- Stack: HTML5, CSS3 y Vanilla JS puro, sin frameworks ni dependencias externas.
+- Alojamiento: GitHub Pages desde el repositorio público [sfrutosr/sfrutosr.github.io](https://github.com/sfrutosr/sfrutosr.github.io).
+- Privacidad: 0 cookies y 0 rastreadores (solo se guarda la preferencia de tema claro/oscuro en `localStorage`).
+- Accesibilidad y navegación por teclado: atajos `1`–`6` para abrir perfiles sociales, `T` para alternar tema claro/oscuro y `Cmd/Ctrl + K` para abrir la paleta de comandos flotante.

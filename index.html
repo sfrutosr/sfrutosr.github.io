@@ -8,6 +8,7 @@
   <link rel="icon" type="image/jpeg" href="avatar.jpeg">
   <link rel="apple-touch-icon" href="avatar.jpeg">
   <link rel="me" href="https://github.com/sfrutosr">
+  <link rel="alternate" type="text/plain" href="https://sfrutosr.github.io/llms.txt" title="LLMs.txt">
 
   <!-- Open Graph / WhatsApp / Mastodon / LinkedIn -->
   <meta property="og:type" content="website">
@@ -50,6 +51,10 @@
       --chip-border: rgba(255, 255, 255, 0.12);
       --kbd-bg: rgba(255, 255, 255, 0.12);
       --kbd-border: rgba(255, 255, 255, 0.24);
+      --palette-backdrop: rgba(12, 13, 15, 0.62);
+      --palette-surface: rgba(34, 35, 38, 0.90);
+      --palette-item-active: rgba(255, 255, 255, 0.10);
+      --palette-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
       --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
     }
 
@@ -79,6 +84,10 @@
       --chip-border: rgba(17, 24, 39, 0.12);
       --kbd-bg: rgba(17, 24, 39, 0.08);
       --kbd-border: rgba(17, 24, 39, 0.18);
+      --palette-backdrop: rgba(17, 24, 39, 0.34);
+      --palette-surface: rgba(255, 255, 255, 0.92);
+      --palette-item-active: rgba(17, 24, 39, 0.065);
+      --palette-shadow: 0 24px 60px rgba(17, 24, 39, 0.18);
     }
 
     * {
@@ -194,6 +203,42 @@
     .pro-link:hover .pro-link-arrow {
       transform: translateX(2px);
       color: var(--text-primary);
+    }
+
+    .cmd-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      border-top-color: var(--card-border-top);
+      background-color: var(--toggle-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+    }
+
+    .cmd-trigger:hover {
+      background-color: var(--toggle-hover);
+      color: var(--text-primary);
+      transform: translateY(-1px);
+    }
+
+    .cmd-trigger svg {
+      width: 13px;
+      height: 13px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0.85;
     }
 
     .theme-toggle {
@@ -717,10 +762,303 @@
       fill: currentColor;
     }
 
+    /* Paleta de comandos (Cmd + K / Ctrl + K) */
+    .cmd-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: min(14vh, 110px) 16px 24px;
+      background-color: var(--palette-backdrop);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.18s ease, visibility 0.18s ease;
+    }
+
+    .cmd-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .cmd-modal {
+      width: 100%;
+      max-width: 540px;
+      border-radius: 18px;
+      background-color: var(--palette-surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border);
+      border-top-color: var(--card-border-top);
+      box-shadow: var(--palette-shadow);
+      overflow: hidden;
+      transform: scale(0.98) translateY(-6px);
+      opacity: 0;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.18s ease;
+    }
+
+    .cmd-backdrop.is-open .cmd-modal {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+
+    .cmd-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .cmd-search-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      fill: none;
+      stroke: var(--text-muted);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .cmd-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.96rem;
+      line-height: 1.4;
+    }
+
+    .cmd-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .cmd-esc {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background-color: var(--kbd-bg);
+      border: 1px solid var(--kbd-border);
+      color: var(--text-muted);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .cmd-esc:hover {
+      color: var(--text-primary);
+      border-color: var(--card-border-hover);
+    }
+
+    .cmd-results {
+      max-height: min(56vh, 390px);
+      overflow-y: auto;
+      padding: 8px;
+      scroll-padding: 8px;
+    }
+
+    .cmd-group-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding: 10px 10px 6px;
+    }
+
+    .cmd-group-label:first-child {
+      padding-top: 4px;
+    }
+
+    .cmd-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-primary);
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .cmd-item.is-active {
+      background-color: var(--palette-item-active);
+      border-color: var(--card-border);
+    }
+
+    .cmd-item-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background-color: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+      color: var(--text-secondary);
+    }
+
+    .cmd-item.is-active .cmd-item-icon {
+      color: var(--text-primary);
+      border-color: var(--card-border-hover);
+    }
+
+    .cmd-item-icon svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    .cmd-item-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cmd-item-title {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cmd-item-subtitle {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    .cmd-item-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .cmd-item-tag {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      padding: 2px 6px;
+      border-radius: 5px;
+      background-color: var(--kbd-bg);
+      border: 1px solid var(--kbd-border);
+    }
+
+    .cmd-item-arrow {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      opacity: 0;
+      transform: translateX(-2px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+    }
+
+    .cmd-item.is-active .cmd-item-arrow {
+      opacity: 1;
+      transform: translateX(0);
+      color: var(--text-secondary);
+    }
+
+    .cmd-empty {
+      padding: 28px 16px;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .cmd-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 16px;
+      border-top: 1px solid var(--card-border);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .cmd-footer-hints {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Notificación Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 1100;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background-color: var(--palette-surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--badge-border);
+      box-shadow: var(--card-shadow-hover);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      max-width: calc(100vw - 32px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 14px);
+      transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .toast-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #10b981;
+      flex-shrink: 0;
+    }
+
     @media (max-width: 820px) {
       .top-actions {
         width: 100%;
         justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
       }
       .content-columns {
         grid-template-columns: 1fr;
@@ -740,6 +1078,21 @@
     }
 
     @media (max-width: 560px) {
+      .pro-link,
+      .cmd-trigger,
+      .theme-toggle {
+        padding: 6px 10px;
+        font-size: 0.72rem;
+      }
+      .cmd-backdrop {
+        padding: 16px 12px 20px;
+      }
+      .cmd-results {
+        max-height: 62vh;
+      }
+      .cmd-footer-hints {
+        display: none;
+      }
       header {
         flex-direction: column-reverse;
         text-align: center;
@@ -797,6 +1150,14 @@
           <span>Perfil pro</span>
           <span class="pro-link-arrow" aria-hidden="true">→</span>
         </a>
+
+        <button class="cmd-trigger" id="cmdTrigger" type="button" aria-label="Abrir paleta de comandos" aria-haspopup="dialog" aria-controls="cmdModal">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5"/>
+          </svg>
+          <span id="cmdTriggerLabel">Cmd + K</span>
+        </button>
 
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar tema">
           <svg id="themeIcon" viewBox="0 0 24 24">
@@ -1004,6 +1365,45 @@
     </footer>
   </main>
 
+  <!-- Paleta de comandos (Cmd + K / Ctrl + K) -->
+  <div class="cmd-backdrop" id="cmdBackdrop" aria-hidden="true">
+    <div class="cmd-modal" id="cmdModal" role="dialog" aria-modal="true" aria-label="Paleta de comandos">
+      <div class="cmd-header">
+        <svg class="cmd-search-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="M20 20l-3.5-3.5"/>
+        </svg>
+        <input
+          class="cmd-input"
+          id="cmdInput"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Escribe un comando o busca un enlace..."
+          aria-label="Buscar comando o enlace"
+          aria-autocomplete="list"
+          aria-controls="cmdResults"
+        >
+        <button class="cmd-esc" id="cmdEscBtn" type="button" aria-label="Cerrar paleta de comandos">ESC</button>
+      </div>
+      <div class="cmd-results" id="cmdResults" role="listbox" aria-label="Resultados de comandos"></div>
+      <div class="cmd-footer">
+        <span class="cmd-footer-hints" aria-hidden="true">
+          <span><span class="kbd">↑</span><span class="kbd">↓</span> navegar</span>
+          <span><span class="kbd">↵</span> ejecutar</span>
+          <span><span class="kbd">ESC</span> cerrar</span>
+        </span>
+        <span id="cmdCount"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificación Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toastText"></span>
+  </div>
+
   <script>
     // 1. Selector de tema Oscuro / Claro
     const toggleBtn = document.getElementById('themeToggle');
@@ -1038,6 +1438,7 @@
 
     // 2. Atajos de teclado (1-6 abren perfiles, T alterna tema)
     document.addEventListener('keydown', (e) => {
+      if (isPaletteOpen()) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const tag = document.activeElement?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.isContentEditable) return;
@@ -1077,13 +1478,459 @@
       }
     });
 
-    // 4. Easter egg en consola para curiosos (F12)
+    // 4. Paleta de comandos flotante (Cmd + K / Ctrl + K) y Toast
+    const cmdTrigger = document.getElementById('cmdTrigger');
+    const cmdTriggerLabel = document.getElementById('cmdTriggerLabel');
+    const cmdBackdrop = document.getElementById('cmdBackdrop');
+    const cmdInput = document.getElementById('cmdInput');
+    const cmdEscBtn = document.getElementById('cmdEscBtn');
+    const cmdResults = document.getElementById('cmdResults');
+    const cmdCount = document.getElementById('cmdCount');
+    const toastEl = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+
+    const isMac = /mac|iphone|ipad|ipod/i.test(
+      (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent
+    );
+    cmdTriggerLabel.textContent = isMac ? 'Cmd + K' : 'Ctrl + K';
+
+    let toastTimer = null;
+    function showToast(message) {
+      toastText.textContent = message;
+      toastEl.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('is-visible');
+      }, 2000);
+    }
+
+    async function copyTextWithFeedback(text, label) {
+      let copied = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        }
+      } catch {
+        copied = false;
+      }
+
+      if (!copied) {
+        const helper = document.createElement('textarea');
+        helper.value = text;
+        helper.setAttribute('readonly', '');
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        document.body.appendChild(helper);
+        helper.select();
+        try {
+          copied = document.execCommand('copy');
+        } catch {
+          copied = false;
+        }
+        document.body.removeChild(helper);
+      }
+
+      showToast(copied ? label : `Copia manual: ${text}`);
+    }
+
+    const cmdIcons = {
+      pro: '<svg viewBox="0 0 24 24"><path d="M10 4h4a2 2 0 0 1 2 2v1h4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h4V6a2 2 0 0 1 2-2zm4 3V6h-4v1h4z"/></svg>',
+      fiscal: '<svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>',
+      llms: '<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm1 7V3.5L19.5 9H15zM8 13h8v1.6H8V13zm0 3.2h8v1.6H8v-1.6zm0-6.4h4.5v1.6H8V9.8z"/></svg>',
+      x: '<svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',
+      mastodon: '<svg viewBox="0 0 24 24"><path d="M21.327 8.566c0-4.339-2.843-5.61-2.843-5.61-1.433-.658-3.894-.935-6.451-.956h-.063c-2.557.021-5.016.298-6.45.956 0 0-2.843 1.272-2.843 5.61 0 .993-.019 2.181.012 3.441.103 4.243.778 8.425 4.701 9.463 1.809.479 3.362.579 4.612.51 2.268-.126 3.541-.809 3.541-.809l-.075-1.646s-1.621.511-3.441.449c-1.804-.062-3.707-.194-3.999-2.409a4.523 4.523 0 0 1-.04-.621s1.77.433 4.014.536c1.372.063 2.658-.08 3.965-.236 2.506-.299 4.688-1.843 4.962-3.254.434-2.223.398-5.424.398-5.424zm-3.353 5.59h-2.081V9.057c0-1.075-.452-1.62-1.357-1.62-1 0-1.501.647-1.501 1.927v2.791h-2.069V9.364c0-1.28-.501-1.927-1.502-1.927-.905 0-1.357.546-1.357 1.62v5.099H6.026V8.903c0-1.074.273-1.927.823-2.558.566-.631 1.307-.955 2.228-.955 1.065 0 1.872.409 2.405 1.228l.518.869.519-.869c.533-.819 1.34-1.228 2.405-1.228.92 0 1.662.324 2.228.955.55.631.822 1.484.822 2.558v5.253z"/></svg>',
+      linkedin: '<svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>',
+      strava: '<svg viewBox="0 0 24 24"><path d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169"/></svg>',
+      instagram: '<svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>',
+      pixelfed: '<svg viewBox="0 0 24 24"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-.5 13.5H9.2v2.3H7.5V8.2h4.2c2.1 0 3.6 1.3 3.6 3.6 0 2.3-1.5 3.7-3.8 3.7zm.1-5.6H9.2v3.9h2.4c1.2 0 2-.7 2-1.9 0-1.3-.8-2-2-2z"/></svg>',
+      github: '<svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>',
+      theme: '<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>',
+      copy: '<svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>',
+      traderepublic: '<svg viewBox="0 0 24 24"><path d="M4 5h16v3.2h-6.3V19h-3.4V8.2H4V5z"/></svg>',
+      bolt: '<svg viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L10 22L19.5 10.5H13L13 2Z"/></svg>',
+      tesla: '<svg viewBox="0 0 24 24"><path d="M12 5.362l2.475-3.026s4.245.09 8.471 2.054c-1.082 1.636-3.231 2.438-3.231 2.438-.146-1.439-1.154-1.79-4.354-1.79L12 24 8.619 5.034c-3.18 0-4.188.354-4.335 1.792 0 0-2.146-.795-3.229-2.43C5.28 2.431 9.525 2.34 9.525 2.34L12 5.362l-.004.002H12v-.002zm0-3.899c3.415-.03 7.326.528 11.328 2.28.535-.968.672-1.395.672-1.395C19.625.612 15.528.015 12 0 8.472.015 4.375.61 0 2.349c0 0 .195.525.672 1.396C4.674 1.989 8.585 1.435 12 1.46v.003z"/></svg>'
+    };
+
+    const commands = [
+      // Navegación y Proyectos
+      {
+        id: 'pro',
+        category: 'Navegación y Proyectos',
+        title: 'Perfil Profesional (/pro/)',
+        subtitle: 'Responsable de Producción · Logística Farmacéutica',
+        icon: cmdIcons.pro,
+        tag: '/pro',
+        keywords: 'pro profesional cv curriculum trabajo empleo experiencia logistica farmaceutica produccion derecho gmp gdp linkedin',
+        action: () => window.open('https://sfrutosr.github.io/pro/', '_blank', 'noopener,noreferrer')
+      },
+      {
+        id: 'cryptocom-fiscal',
+        category: 'Navegación y Proyectos',
+        title: 'Crypto.com Fiscal ES',
+        subtitle: 'Calculadora IRPF FIFO Open Source',
+        icon: cmdIcons.fiscal,
+        tag: 'App',
+        keywords: 'crypto cryptocom irpf hacienda aeat renta fiscal impuestos cripto criptomonedas fifo open source calculadora proyecto',
+        action: () => window.open('https://sfrutosr.github.io/cryptocom-fiscal-es/', '_blank', 'noopener,noreferrer')
+      },
+      {
+        id: 'llms-txt',
+        category: 'Navegación y Proyectos',
+        title: 'Ver archivo llms.txt',
+        subtitle: 'Perfil y proyectos en Markdown para IA / LLMs',
+        icon: cmdIcons.llms,
+        tag: '.txt',
+        keywords: 'llms txt ia ai llm markdown bot agente crawler datos estructurados contexto',
+        action: () => window.open('https://sfrutosr.github.io/llms.txt', '_blank', 'noopener,noreferrer')
+      },
+
+      // Perfiles Social / Tech
+      {
+        id: 'x',
+        category: 'Perfiles Social / Tech',
+        title: 'X (@sfrutosr)',
+        subtitle: 'x.com/sfrutosr',
+        icon: cmdIcons.x,
+        tag: '1',
+        keywords: 'x twitter tweets microblogging social sfrutosr',
+        action: () => window.open('https://x.com/sfrutosr', '_blank', 'noopener,noreferrer')
+      },
+      {
+        id: 'mastodon',
+        category: 'Perfiles Social / Tech',
+        title: 'Mastodon (@sergiofrutos)',
+        subtitle: 'mastodon.social/@sergiofrutos',
+        icon: cmdIcons.mastodon,
+        tag: '2',
+        keywords: 'mastodon fediverso fediverse open source social sergiofrutos',
+        action: () => window.open('https://mastodon.social/@sergiofrutos', '_blank', 'noopener,noreferrer')
+      },
+      {
+        id: 'linkedin',
+        category: 'Perfiles Social / Tech',
+        title: 'LinkedIn (/in/sergiofrutos)',
+        subtitle: 'linkedin.com/in/sergiofrutos',
+        icon: cmdIcons.linkedin,
+        tag: '4',
+        keywords: 'linkedin trabajo cv empleo profesional contacto networking',
+        action: () => window.open('https://www.linkedin.com/in/sergiofrutos', '_blank', 'noopener,noreferrer')
+      },
+      {
+        id: 'strava',
+        category: 'Perfiles Social / Tech',
+        title: 'Strava (@sergiofrutos)',
+        subtitle: 'strava.com/athletes/sergiofrutos',
+        icon: cmdIcons.strava,
+        tag: '5',
+        keywords: 'strava correr running maraton deporte barefoot atletismo madrid',
+        action: () => window.open('https://www.strava.com/athletes/sergiofrutos', '_blank', 'noopener,noreferrer')
+      },
+      {
+        id: 'instagram',
+        category: 'Perfiles Social / Tech',
+        title: 'Instagram (@sfrutosr)',
+        subtitle: 'instagram.com/sfrutosr',
+        icon: cmdIcons.instagram,
+        tag: '3',
+        keywords: 'instagram ig fotos social sfrutosr',
+        action: () => window.open('https://www.instagram.com/sfrutosr', '_blank', 'noopener,noreferrer')
+      },
+      {
+        id: 'pixelfed',
+        category: 'Perfiles Social / Tech',
+        title: 'Pixelfed (@sergiofrutos)',
+        subtitle: 'pixelfed.social/@sergiofrutos',
+        icon: cmdIcons.pixelfed,
+        tag: '6',
+        keywords: 'pixelfed fotografia fotos fediverso open source',
+        action: () => window.open('https://pixelfed.social/@sergiofrutos', '_blank', 'noopener,noreferrer')
+      },
+      {
+        id: 'github',
+        category: 'Perfiles Social / Tech',
+        title: 'GitHub (@sfrutosr)',
+        subtitle: 'github.com/sfrutosr',
+        icon: cmdIcons.github,
+        tag: 'Git',
+        keywords: 'github codigo git repositorios open source dev desarrollo linux tech sfrutosr',
+        action: () => window.open('https://github.com/sfrutosr', '_blank', 'noopener,noreferrer')
+      },
+
+      // Acciones Rápidas y Referidos
+      {
+        id: 'theme',
+        category: 'Acciones Rápidas y Referidos',
+        title: 'Cambiar tema (Oscuro / Claro)',
+        subtitle: 'Alterna entre modo oscuro y modo claro',
+        icon: cmdIcons.theme,
+        tag: 'T',
+        keywords: 'tema oscuro claro dark light apariencia colores sol luna modo',
+        action: () => {
+          toggleTheme();
+          const isLight = document.body.classList.contains('light-theme');
+          showToast(isLight ? 'Modo claro activado' : 'Modo oscuro activado');
+        }
+      },
+      {
+        id: 'copy-url',
+        category: 'Acciones Rápidas y Referidos',
+        title: 'Copiar URL de esta web',
+        subtitle: 'https://sfrutosr.github.io/',
+        icon: cmdIcons.copy,
+        tag: 'Copiar',
+        keywords: 'copiar url enlace link compartir web direccion portapapeles',
+        action: () => copyTextWithFeedback('https://sfrutosr.github.io/', 'URL copiada: https://sfrutosr.github.io/')
+      },
+      {
+        id: 'copy-tr',
+        category: 'Acciones Rápidas y Referidos',
+        title: 'Copiar código referido Trade Republic (7hxws4q3)',
+        subtitle: 'Bono de bienvenida · Ahorro e inversión',
+        icon: cmdIcons.traderepublic,
+        tag: 'Copiar',
+        keywords: 'trade republic referido codigo invitacion ahorro invertir finanzas banco bono 7hxws4q3',
+        action: () => copyTextWithFeedback('7hxws4q3', 'Código Trade Republic copiado: 7hxws4q3')
+      },
+      {
+        id: 'copy-electroverse',
+        category: 'Acciones Rápidas y Referidos',
+        title: 'Copiar código referido Electroverse (flax-leaf-11169)',
+        subtitle: '10 € de saldo para recarga de coche eléctrico',
+        icon: cmdIcons.bolt,
+        tag: 'Copiar',
+        keywords: 'octopus electroverse coche electrico ev carga recarga referido codigo saldo movilidad flax-leaf-11169',
+        action: () => copyTextWithFeedback('flax-leaf-11169', 'Código Electroverse copiado: flax-leaf-11169')
+      },
+      {
+        id: 'open-tesla',
+        category: 'Acciones Rápidas y Referidos',
+        title: 'Abrir invitación Tesla (1.000 km Supercarga)',
+        subtitle: 'Supercarga gratis para 1.000 kilómetros',
+        icon: cmdIcons.tesla,
+        tag: 'Abrir',
+        keywords: 'tesla coche electrico ev carga supercharger supercarga referido invitacion kilometros movilidad',
+        action: () => window.open('https://www.tesla.com/es_es/referral/sergio247347', '_blank', 'noopener,noreferrer')
+      }
+    ];
+
+    let filteredCommands = [...commands];
+    let activeIndex = 0;
+    let lastFocusedElement = null;
+
+    function isPaletteOpen() {
+      return cmdBackdrop.classList.contains('is-open');
+    }
+
+    function normalizeText(str) {
+      return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    }
+
+    function filterCommands(query) {
+      const tokens = normalizeText(query).trim().split(/\s+/).filter(Boolean);
+      if (tokens.length === 0) return [...commands];
+
+      return commands.filter((cmd) => {
+        const haystack = normalizeText(`${cmd.title} ${cmd.subtitle} ${cmd.category} ${cmd.keywords}`);
+        return tokens.every((token) => haystack.includes(token));
+      });
+    }
+
+    function updateActiveItem(scrollIntoView = true) {
+      const items = cmdResults.querySelectorAll('.cmd-item');
+      items.forEach((item, idx) => {
+        const active = idx === activeIndex;
+        item.classList.toggle('is-active', active);
+        item.setAttribute('aria-selected', active ? 'true' : 'false');
+        if (active) {
+          cmdInput.setAttribute('aria-activedescendant', item.id);
+          if (scrollIntoView) {
+            item.scrollIntoView({ block: 'nearest' });
+          }
+        }
+      });
+
+      if (items.length === 0) {
+        cmdInput.removeAttribute('aria-activedescendant');
+      }
+    }
+
+    function renderCommands() {
+      cmdResults.innerHTML = '';
+
+      if (filteredCommands.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'cmd-empty';
+        empty.textContent = 'No se encontraron comandos para esa búsqueda.';
+        cmdResults.appendChild(empty);
+        cmdCount.textContent = '0 resultados';
+        cmdInput.removeAttribute('aria-activedescendant');
+        return;
+      }
+
+      const fragment = document.createDocumentFragment();
+      let currentCategory = null;
+
+      filteredCommands.forEach((cmd, index) => {
+        if (cmd.category !== currentCategory) {
+          currentCategory = cmd.category;
+          const label = document.createElement('div');
+          label.className = 'cmd-group-label';
+          label.textContent = currentCategory;
+          fragment.appendChild(label);
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cmd-item';
+        btn.id = `cmd-opt-${cmd.id}`;
+        btn.setAttribute('role', 'option');
+        btn.setAttribute('aria-selected', index === activeIndex ? 'true' : 'false');
+        btn.dataset.index = String(index);
+
+        btn.innerHTML = `
+          <span class="cmd-item-icon" aria-hidden="true">${cmd.icon}</span>
+          <span class="cmd-item-body">
+            <span class="cmd-item-title"></span>
+            <span class="cmd-item-subtitle"></span>
+          </span>
+          <span class="cmd-item-meta" aria-hidden="true">
+            ${cmd.tag ? `<span class="cmd-item-tag">${cmd.tag}</span>` : ''}
+            <span class="cmd-item-arrow">↵</span>
+          </span>
+        `;
+
+        btn.querySelector('.cmd-item-title').textContent = cmd.title;
+        btn.querySelector('.cmd-item-subtitle').textContent = cmd.subtitle;
+        fragment.appendChild(btn);
+      });
+
+      cmdResults.appendChild(fragment);
+      const count = filteredCommands.length;
+      cmdCount.textContent = count === 1 ? '1 resultado' : `${count} resultados`;
+      updateActiveItem(false);
+    }
+
+    function openPalette() {
+      if (isPaletteOpen()) return;
+      lastFocusedElement = document.activeElement;
+      cmdInput.value = '';
+      filteredCommands = [...commands];
+      activeIndex = 0;
+      renderCommands();
+
+      cmdBackdrop.classList.add('is-open');
+      cmdBackdrop.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+
+      requestAnimationFrame(() => {
+        cmdInput.focus();
+      });
+    }
+
+    function closePalette() {
+      if (!isPaletteOpen()) return;
+      cmdBackdrop.classList.remove('is-open');
+      cmdBackdrop.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+
+      if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+        lastFocusedElement.focus();
+      }
+    }
+
+    function togglePalette() {
+      if (isPaletteOpen()) {
+        closePalette();
+      } else {
+        openPalette();
+      }
+    }
+
+    function executeCommand(index) {
+      const cmd = filteredCommands[index];
+      if (!cmd) return;
+      closePalette();
+      cmd.action();
+    }
+
+    // Eventos de apertura, cierre y búsqueda
+    cmdTrigger.addEventListener('click', openPalette);
+    cmdEscBtn.addEventListener('click', closePalette);
+
+    cmdBackdrop.addEventListener('click', (e) => {
+      if (e.target === cmdBackdrop) {
+        closePalette();
+      }
+    });
+
+    cmdInput.addEventListener('input', () => {
+      filteredCommands = filterCommands(cmdInput.value);
+      activeIndex = 0;
+      renderCommands();
+    });
+
+    cmdResults.addEventListener('mousemove', (e) => {
+      const item = e.target.closest('.cmd-item');
+      if (!item) return;
+      const idx = Number(item.dataset.index);
+      if (!Number.isNaN(idx) && idx !== activeIndex) {
+        activeIndex = idx;
+        updateActiveItem(false);
+      }
+    });
+
+    cmdResults.addEventListener('click', (e) => {
+      const item = e.target.closest('.cmd-item');
+      if (!item) return;
+      const idx = Number(item.dataset.index);
+      if (!Number.isNaN(idx)) {
+        executeCommand(idx);
+      }
+    });
+
+    // Atajos globales de la paleta (Cmd/Ctrl + K, Escape, flechas y Enter)
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        togglePalette();
+        return;
+      }
+
+      if (!isPaletteOpen()) return;
+
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closePalette();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (filteredCommands.length > 0) {
+          activeIndex = (activeIndex + 1) % filteredCommands.length;
+          updateActiveItem(true);
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (filteredCommands.length > 0) {
+          activeIndex = (activeIndex - 1 + filteredCommands.length) % filteredCommands.length;
+          updateActiveItem(true);
+        }
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (document.activeElement === cmdEscBtn) {
+          closePalette();
+        } else {
+          executeCommand(activeIndex);
+        }
+      }
+    });
+
+    // 5. Easter egg en consola para curiosos (F12)
     console.log(
       '%c > Sergio Frutos // sfrutosr.github.io ',
       'background:#10b981;color:#111827;font-weight:bold;padding:4px 8px;border-radius:4px;font-family:monospace;'
     );
     console.log(
-      '%cStack: HTML5 + CSS3 + Vanilla JS · 0 trackers · 0 cookies.\nAtajos activos: [1-6] Perfiles sociales | [T] Cambiar tema.',
+      '%cStack: HTML5 + CSS3 + Vanilla JS · 0 trackers · 0 cookies.\nAtajos activos: [1-6] Perfiles sociales | [T] Cambiar tema | [Cmd/Ctrl+K] Paleta de comandos.',
       'color:#9ca3af;font-family:monospace;font-size:12px;'
     );
   </script>
