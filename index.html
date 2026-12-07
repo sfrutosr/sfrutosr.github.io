@@ -48,6 +48,9 @@
       --project-badge-bg: rgba(99, 102, 241, 0.16);
       --project-badge-text: #a5b4fc;
       --project-badge-border: rgba(129, 140, 248, 0.30);
+      --amber-bg: rgba(234, 145, 59, 0.16);
+      --amber-text: #f59e0b;
+      --amber-border: rgba(234, 145, 59, 0.30);
       --toggle-bg: rgba(255, 255, 255, 0.07);
       --toggle-hover: rgba(255, 255, 255, 0.14);
       --chip-bg: rgba(255, 255, 255, 0.06);
@@ -81,6 +84,9 @@
       --project-badge-bg: rgba(65, 78, 198, 0.10);
       --project-badge-text: #3730a3;
       --project-badge-border: rgba(65, 78, 198, 0.24);
+      --amber-bg: rgba(234, 145, 59, 0.14);
+      --amber-text: #b45309;
+      --amber-border: rgba(217, 119, 6, 0.28);
       --toggle-bg: rgba(17, 24, 39, 0.06);
       --toggle-hover: rgba(17, 24, 39, 0.12);
       --chip-bg: rgba(17, 24, 39, 0.05);
@@ -589,16 +595,80 @@
       font-weight: 600;
     }
 
+    .now-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
     .now-tag {
-      font-size: 0.74rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
       font-weight: 600;
-      padding: 4px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
-      background-color: rgba(234, 145, 59, 0.16);
-      color: #f59e0b;
-      border: 1px solid rgba(234, 145, 59, 0.3);
+      background-color: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid var(--amber-border);
       white-space: nowrap;
       flex-shrink: 0;
+    }
+
+    .now-countdown {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: var(--chip-bg);
+      color: var(--text-secondary);
+      border: 1px solid var(--chip-border);
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: help;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .now-countdown[hidden] {
+      display: none;
+    }
+
+    .now-countdown:hover {
+      border-color: var(--card-border-hover);
+      color: var(--text-primary);
+    }
+
+    .now-pulse {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: #f59e0b;
+      box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55);
+      animation: amberPulse 2.4s ease-out infinite;
+      flex-shrink: 0;
+    }
+
+    .now-countdown.is-completed .now-pulse {
+      background-color: #10b981;
+      animation: none;
+      box-shadow: 0 0 6px rgba(16, 185, 129, 0.65);
+    }
+
+    @keyframes amberPulse {
+      0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); }
+      70% { box-shadow: 0 0 0 5px rgba(245, 158, 11, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .now-pulse {
+        animation: none;
+      }
     }
 
     /* Bloque inferior en dos columnas: Proyecto propio y Web amiga */
@@ -736,10 +806,40 @@
       font-size: 0.72rem;
       color: var(--text-muted);
       letter-spacing: -0.01em;
+      line-height: 1.6;
+    }
+
+    .perf-telemetry {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: help;
+      border-bottom: 1px dotted transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .perf-telemetry[hidden] {
+      display: none;
+    }
+
+    .perf-telemetry:hover {
+      color: var(--text-secondary);
+      border-bottom-color: var(--card-border-hover);
+    }
+
+    .perf-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: #10b981;
+      box-shadow: 0 0 6px rgba(16, 185, 129, 0.75);
+      flex-shrink: 0;
     }
 
     .footer-link {
-      color: var(--text-muted);
+      color: var(--text-secondary);
+      font-weight: 500;
       text-decoration: none;
       border-bottom: 1px dotted var(--card-border-hover);
       transition: color 0.2s ease, border-color 0.2s ease;
@@ -1083,6 +1183,11 @@
         grid-template-columns: 1fr;
         gap: 18px;
       }
+      .now-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
       .grid {
         max-width: 420px;
       }
@@ -1107,6 +1212,12 @@
       }
       .cmd-footer-hints {
         display: none;
+      }
+      .toast {
+        white-space: normal;
+        text-align: center;
+        border-radius: 14px;
+        line-height: 1.4;
       }
       header {
         flex-direction: column-reverse;
@@ -1323,7 +1434,13 @@
           <span class="now-dot" aria-hidden="true"></span>
           <p class="now-text">Preparando mi próximo gran reto deportivo: el maratón en la <strong>Zurich Rock ’n’ Roll Running Series Madrid 2027</strong>.</p>
         </div>
-        <span class="now-tag">25 abr 2027</span>
+        <div class="now-meta">
+          <span class="now-tag">25 abr 2027</span>
+          <span class="now-countdown" id="marathonCountdown" hidden>
+            <span class="now-pulse" aria-hidden="true"></span>
+            <span id="marathonCountdownText"></span>
+          </span>
+        </div>
       </div>
     </section>
 
@@ -1370,7 +1487,7 @@
 
     <!-- Pie de página técnico -->
     <footer class="tech-footer">
-      <span class="tech-specs">HTML/CSS puro · 0 cookies · 0 trackers · GitHub Pages · <a class="footer-link" href="uses/">/uses</a></span>
+      <span class="tech-specs">HTML/CSS puro · 0 cookies · 0 trackers<span id="perfSep" hidden> · </span><span class="perf-telemetry" id="perfTelemetry" hidden><span class="perf-dot" aria-hidden="true"></span><span id="perfMetricsText"></span></span> · <a class="footer-link" href="uses/">/uses</a></span>
       <button class="copy-url-btn" id="copyUrlBtn" type="button" aria-label="Copiar enlace de esta página">
         <svg viewBox="0 0 24 24">
           <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
@@ -1510,13 +1627,13 @@
     cmdTriggerLabel.textContent = isMac ? 'Cmd + K' : 'Ctrl + K';
 
     let toastTimer = null;
-    function showToast(message) {
+    function showToast(message, duration = 2000) {
       toastText.textContent = message;
       toastEl.classList.add('is-visible');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         toastEl.classList.remove('is-visible');
-      }, 2000);
+      }, duration);
     }
 
     async function copyTextWithFeedback(text, label) {
@@ -1565,6 +1682,7 @@
       copy: '<svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>',
       traderepublic: '<svg viewBox="0 0 24 24"><path d="M4 5h16v3.2h-6.3V19h-3.4V8.2H4V5z"/></svg>',
       bolt: '<svg viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L10 22L19.5 10.5H13L13 2Z"/></svg>',
+      perf: '<svg viewBox="0 0 24 24"><path d="M12 4a9 9 0 0 0-9 9c0 2.5 1 4.8 2.7 6.4l1.4-1.4A7 7 0 1 1 19 13a6.9 6.9 0 0 1-2.1 5l1.4 1.4A9 9 0 0 0 12 4zm0 5a1 1 0 0 0-1 1v3.6l2.8 1.7a1 1 0 1 0 1-1.7L13 12.4V10a1 1 0 0 0-1-1z"/></svg>',
       tesla: '<svg viewBox="0 0 24 24"><path d="M12 5.362l2.475-3.026s4.245.09 8.471 2.054c-1.082 1.636-3.231 2.438-3.231 2.438-.146-1.439-1.154-1.79-4.354-1.79L12 24 8.619 5.034c-3.18 0-4.188.354-4.335 1.792 0 0-2.146-.795-3.229-2.43C5.28 2.431 9.525 2.34 9.525 2.34L12 5.362l-.004.002H12v-.002zm0-3.899c3.415-.03 7.326.528 11.328 2.28.535-.968.672-1.395.672-1.395C19.625.612 15.528.015 12 0 8.472.015 4.375.61 0 2.349c0 0 .195.525.672 1.396C4.674 1.989 8.585 1.435 12 1.46v.003z"/></svg>'
     };
 
@@ -1649,7 +1767,7 @@
         subtitle: 'strava.com/athletes/sergiofrutos',
         icon: cmdIcons.strava,
         tag: '5',
-        keywords: 'strava correr running maraton deporte barefoot atletismo madrid',
+        keywords: 'strava correr running maraton deporte barefoot atletismo madrid 2027 cuenta atras dias 42k objetivo',
         action: () => window.open('https://www.strava.com/athletes/sergiofrutos', '_blank', 'noopener,noreferrer')
       },
       {
@@ -1697,6 +1815,16 @@
           const isLight = document.body.classList.contains('light-theme');
           showToast(isLight ? 'Modo claro activado' : 'Modo oscuro activado');
         }
+      },
+      {
+        id: 'perf-metrics',
+        category: 'Acciones Rápidas y Referidos',
+        title: 'Ver métricas de rendimiento de esta carga',
+        subtitle: 'TTFB, DOM listo, peso transferido y protocolo',
+        icon: cmdIcons.perf,
+        tag: 'Perf',
+        keywords: 'ping speed rendimiento ms peso telemetria performance ttfb dom carga cache protocolo http',
+        action: () => showPerfToast()
       },
       {
         id: 'copy-url',
@@ -1950,7 +2078,129 @@
       }
     });
 
-    // 5. Easter egg en consola para curiosos (F12)
+    // 5. Telemetría pasiva de rendimiento en vivo (100 % client-side)
+    const perfSep = document.getElementById('perfSep');
+    const perfTelemetry = document.getElementById('perfTelemetry');
+    const perfMetricsText = document.getElementById('perfMetricsText');
+    let lastPerfMetrics = null;
+
+    function formatProtocol(raw, isCached) {
+      if (!raw) {
+        if (window.location.protocol === 'file:') return 'local';
+        return isCached ? 'caché' : 'HTTPS';
+      }
+      const p = raw.toLowerCase();
+      if (p.startsWith('h3')) return 'HTTP/3';
+      if (p === 'h2') return 'HTTP/2';
+      if (p.startsWith('http/')) return p.toUpperCase();
+      return raw.toUpperCase();
+    }
+
+    function collectPerfMetrics(fromBfcache = false) {
+      const entries = performance.getEntriesByType ? performance.getEntriesByType('navigation') : [];
+      const nav = entries && entries.length > 0 ? entries[0] : null;
+      const fallbackMs = Math.max(1, Math.round(performance.now()));
+
+      const ttfbMs = nav && nav.responseStart > nav.startTime
+        ? Math.max(0, Math.round(nav.responseStart - nav.startTime))
+        : 0;
+      const domMs = nav && nav.domContentLoadedEventEnd > nav.startTime
+        ? Math.max(1, Math.round(nav.domContentLoadedEventEnd - nav.startTime))
+        : fallbackMs;
+      const totalMs = nav && nav.loadEventEnd > nav.startTime
+        ? Math.max(1, Math.round(nav.loadEventEnd - nav.startTime))
+        : domMs;
+      const displayMs = fromBfcache ? fallbackMs : (nav && nav.loadEventEnd > nav.startTime ? totalMs : domMs);
+
+      const transferBytes = nav && typeof nav.transferSize === 'number' ? nav.transferSize : 0;
+      const isCached = fromBfcache || transferBytes === 0;
+      const sizeText = isCached ? '0 KB' : `${(transferBytes / 1024).toFixed(1)} KB`;
+      const source = isCached ? 'caché' : 'red';
+      const protocol = formatProtocol(nav && nav.nextHopProtocol, isCached);
+
+      return { ttfbMs, domMs, totalMs, displayMs, sizeText, source, protocol };
+    }
+
+    function updatePerfTelemetry(fromBfcache = false) {
+      const m = collectPerfMetrics(fromBfcache);
+      lastPerfMetrics = m;
+
+      perfMetricsText.textContent = `⚡ ${m.displayMs} ms · ${m.sizeText} (${m.source})`;
+      perfTelemetry.title = `TTFB: ${m.ttfbMs} ms · DOM listo: ${m.domMs} ms · Carga total: ${m.totalMs} ms · Peso: ${m.sizeText} (${m.source}) · Protocolo: ${m.protocol}`;
+      perfSep.hidden = false;
+      perfTelemetry.hidden = false;
+    }
+
+    function showPerfToast() {
+      const m = lastPerfMetrics || collectPerfMetrics(false);
+      showToast(`⚡ ${m.displayMs} ms · TTFB ${m.ttfbMs} ms · DOM ${m.domMs} ms · ${m.sizeText} (${m.source}) · ${m.protocol}`, 3800);
+    }
+
+    perfTelemetry.addEventListener('click', showPerfToast);
+
+    if (document.readyState === 'complete') {
+      setTimeout(() => updatePerfTelemetry(false), 0);
+    } else {
+      window.addEventListener('load', () => {
+        setTimeout(() => updatePerfTelemetry(false), 0);
+      });
+    }
+
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) {
+        updatePerfTelemetry(true);
+      }
+    });
+
+    // 6. Cuenta atrás dinámica Maratón Madrid 2027 (25 abr 2027)
+    (function initMarathonCountdown() {
+      const countdownEl = document.getElementById('marathonCountdown');
+      const countdownText = document.getElementById('marathonCountdownText');
+      if (!countdownEl || !countdownText) return;
+
+      const MS_PER_DAY = 1000 * 60 * 60 * 24;
+      // Salida oficial: 2027-04-25T09:00:00+02:00 (normalizado a medianoche local del visitante)
+      const targetMidnight = new Date(2027, 3, 25);
+      const cycleStartMidnight = new Date(2026, 3, 26); // Ciclo anual de preparación (26 abr 2026 -> 25 abr 2027)
+
+      const now = new Date();
+      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const days = Math.round((targetMidnight - todayMidnight) / MS_PER_DAY);
+      const weeks = Math.floor(days / 7);
+      const remDays = days % 7;
+
+      const totalCycleDays = Math.round((targetMidnight - cycleStartMidnight) / MS_PER_DAY);
+      const elapsedDays = Math.round((todayMidnight - cycleStartMidnight) / MS_PER_DAY);
+      const progress = Math.min(100, Math.max(0, Math.round((elapsedDays / totalCycleDays) * 100)));
+
+      let badgeLabel = '';
+      let detailTooltip = '';
+
+      if (days > 1) {
+        badgeLabel = weeks > 0 ? `Faltan ${days} días · ${weeks} sem` : `Faltan ${days} días`;
+        const parts = [];
+        if (weeks > 0) parts.push(`${weeks} ${weeks === 1 ? 'semana' : 'semanas'}`);
+        if (remDays > 0) parts.push(`${remDays} ${remDays === 1 ? 'día' : 'días'}`);
+        detailTooltip = `Objetivo: 42,195 km · ${parts.join(' y ')} restantes · Progreso anual: ${progress} %`;
+      } else if (days === 1) {
+        badgeLabel = '¡Mañana es el día!';
+        detailTooltip = 'Objetivo: 42,195 km · Salida mañana a las 09:00 · Progreso: 99 %';
+      } else if (days === 0) {
+        badgeLabel = '¡Hoy se corre! 🏃‍♂️';
+        detailTooltip = 'Objetivo: 42,195 km · Zurich Rock ’n’ Roll Running Series Madrid 2027 · ¡Día de carrera!';
+      } else {
+        badgeLabel = 'Completado · 42,195 km';
+        detailTooltip = 'Objetivo: 42,195 km · Zurich Rock ’n’ Roll Running Series Madrid 2027 · Completado (100 %)';
+        countdownEl.classList.add('is-completed');
+      }
+
+      countdownText.textContent = badgeLabel;
+      countdownEl.title = detailTooltip;
+      countdownEl.hidden = false;
+      countdownEl.addEventListener('click', () => showToast(detailTooltip, 3500));
+    })();
+
+    // 7. Easter egg en consola para curiosos (F12)
     console.log(
       '%c > Sergio Frutos // sfrutosr.github.io ',
       'background:#10b981;color:#111827;font-weight:bold;padding:4px 8px;border-radius:4px;font-family:monospace;'
