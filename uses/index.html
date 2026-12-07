@@ -424,6 +424,18 @@
       font-weight: 600;
     }
 
+    .uses-sublist {
+      margin-top: 4px;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .uses-sublist li::marker {
+      color: var(--text-muted);
+    }
+
     .inline-link {
       color: var(--text-primary);
       text-decoration: none;
@@ -894,12 +906,16 @@
 
         <ul class="uses-list">
           <li class="uses-item">
-            <span class="uses-item-label">MacBook Air</span>
+            <span class="uses-item-label">MacBook Air M1</span>
             Equipo principal para gestión, desarrollo web ligero, terminal y automatización.
           </li>
           <li class="uses-item">
             <span class="uses-item-label">iPhone 18 Pro &amp; Apple Watch Series 8</span>
             Centro de comunicación, autenticación 2FA (app Contraseñas) y registro de entrenamientos diarios.
+          </li>
+          <li class="uses-item">
+            <span class="uses-item-label">Audio</span>
+            AirPods 2, AirPods Pro 3 y Soundcore Life Q30.
           </li>
           <li class="uses-item">
             <span class="uses-item-label">Periféricos</span>
@@ -925,8 +941,8 @@
             macOS.
           </li>
           <li class="uses-item">
-            <span class="uses-item-label">Desarrollo y Despliegue</span>
-            HTML5, CSS3, Vanilla JS, GitHub Pages y Google Antigravity para prototipado e iteración rápida.
+            <span class="uses-item-label">Desarrollo, IA y Despliegue</span>
+            HTML5, CSS3, Vanilla JS y GitHub Pages, apoyándome en Gemini Pro y Google Antigravity para investigación, prototipado e iteración rápida.
           </li>
           <li class="uses-item">
             <span class="uses-item-label">Navegación y Correo</span>
@@ -934,7 +950,7 @@
           </li>
           <li class="uses-item">
             <span class="uses-item-label">Redes Sociales y Fediverso</span>
-            X (<a class="inline-handle" href="https://x.com/sfrutosr" rel="me noopener noreferrer" target="_blank">@sfrutosr</a>) y Mastodon (<a class="inline-handle" href="https://mastodon.social/@sergiofrutos" rel="me noopener noreferrer" target="_blank">@sergiofrutos@mastodon.social</a>).
+            X (<a class="inline-handle" href="https://x.com/sfrutosr" rel="me noopener noreferrer" target="_blank">@sfrutosr</a>) y Mastodon (<a class="inline-handle" href="https://mastodon.social/@sergiofrutos" rel="me noopener noreferrer" target="_blank">@sergiofrutos@mastodon.social</a>) a través de Ice Cubes.
           </li>
         </ul>
       </article>
@@ -953,11 +969,14 @@
         <ul class="uses-list">
           <li class="uses-item">
             <span class="uses-item-label">Vehículos</span>
-            Tesla Model 3 Standard y BYD Dolphin Comfort para desplazamientos diarios y viajes (con acceso a la red de Supercargadores Tesla).
+            <ul class="uses-sublist">
+              <li>Tesla Model 3 Standard</li>
+              <li>BYD Dolphin Comfort</li>
+            </ul>
           </li>
           <li class="uses-item">
             <span class="uses-item-label">Carga en ruta</span>
-            Octopus Electroverse como tarjeta y app unificada para puntos de recarga públicos.
+            Red de Supercargadores de Tesla, Zunder y Octopus Electroverse como tarjeta y app unificada para puntos de recarga públicos.
           </li>
         </ul>
       </article>
