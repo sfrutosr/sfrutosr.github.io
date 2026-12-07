@@ -7,7 +7,6 @@
 - [Web Personal](https://sfrutosr.github.io/): Tarjeta digital minimalista, enlaces verificados y recomendaciones.
 - [Perfil Profesional (/pro/)](https://sfrutosr.github.io/pro/): Trayectoria ejecutiva en operaciones, logística farmacéutica, mejora continua y cumplimiento normativo.
 - [Crypto.com Fiscal ES](https://sfrutosr.github.io/cryptocom-fiscal-es/): Herramienta web open source y 100 % client-side (solo en RAM, cero servidores) para calcular el IRPF en España (criterio FIFO, permutas, staking, cashback y casillas de Renta Web AEAT) a partir de extractos CSV de Crypto.com.
-- [Qué uso (/uses/)](https://sfrutosr.github.io/uses/): Inventario actualizado de hardware (ecosistema Apple), software y privacidad, movilidad eléctrica (Tesla y BYD) y equipamiento de running minimalista y drop cero.
 
 ## Perfiles Verificados
 
