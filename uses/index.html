@@ -29,62 +29,66 @@
 
   <style>
     :root {
-      --bg-color: #262729;
-      --dot-color-1: rgba(255, 255, 255, 0.28);
-      --dot-color-2: rgba(255, 255, 255, 0.20);
+      --bg-color: #0b0c0e;
+      --mesh-1: rgba(37, 99, 235, 0.14);
+      --mesh-2: rgba(99, 102, 241, 0.10);
+      --mesh-3: rgba(16, 185, 129, 0.06);
+      --mesh-4: rgba(56, 189, 248, 0.045);
       --text-primary: #ffffff;
       --text-secondary: rgba(255, 255, 255, 0.86);
       --text-muted: rgba(255, 255, 255, 0.55);
-      --card-bg: rgba(255, 255, 255, 0.055);
-      --card-bg-hover: rgba(255, 255, 255, 0.095);
-      --card-border: rgba(255, 255, 255, 0.09);
-      --card-border-top: rgba(255, 255, 255, 0.18);
-      --card-border-hover: rgba(255, 255, 255, 0.24);
-      --card-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
-      --card-shadow-hover: 0 16px 32px rgba(0, 0, 0, 0.34);
+      --card-bg: rgba(255, 255, 255, 0.045);
+      --card-bg-hover: rgba(255, 255, 255, 0.08);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-border-top: rgba(255, 255, 255, 0.14);
+      --card-border-hover: rgba(255, 255, 255, 0.20);
+      --card-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      --card-shadow-hover: 0 16px 32px rgba(0, 0, 0, 0.38);
       --badge-bg: rgba(52, 211, 153, 0.14);
       --badge-text: #6ee7b7;
       --badge-border: rgba(52, 211, 153, 0.28);
-      --toggle-bg: rgba(255, 255, 255, 0.07);
-      --toggle-hover: rgba(255, 255, 255, 0.14);
-      --chip-bg: rgba(255, 255, 255, 0.06);
-      --chip-border: rgba(255, 255, 255, 0.12);
-      --kbd-bg: rgba(255, 255, 255, 0.12);
-      --kbd-border: rgba(255, 255, 255, 0.24);
-      --palette-backdrop: rgba(12, 13, 15, 0.62);
-      --palette-surface: rgba(34, 35, 38, 0.90);
-      --palette-item-active: rgba(255, 255, 255, 0.10);
-      --palette-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      --toggle-bg: rgba(255, 255, 255, 0.06);
+      --toggle-hover: rgba(255, 255, 255, 0.12);
+      --chip-bg: rgba(255, 255, 255, 0.055);
+      --chip-border: rgba(255, 255, 255, 0.11);
+      --kbd-bg: rgba(255, 255, 255, 0.11);
+      --kbd-border: rgba(255, 255, 255, 0.22);
+      --palette-backdrop: rgba(6, 7, 10, 0.66);
+      --palette-surface: rgba(18, 19, 23, 0.90);
+      --palette-item-active: rgba(255, 255, 255, 0.09);
+      --palette-shadow: 0 24px 64px rgba(0, 0, 0, 0.60);
       --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
     }
 
     body.light-theme {
-      --bg-color: #f3f4f6;
-      --dot-color-1: rgba(17, 24, 39, 0.11);
-      --dot-color-2: rgba(17, 24, 39, 0.07);
-      --text-primary: #111827;
-      --text-secondary: #374151;
-      --text-muted: #6b7280;
-      --card-bg: rgba(255, 255, 255, 0.78);
-      --card-bg-hover: rgba(255, 255, 255, 0.96);
-      --card-border: rgba(17, 24, 39, 0.08);
+      --bg-color: #f8fafc;
+      --mesh-1: rgba(59, 130, 246, 0.10);
+      --mesh-2: rgba(99, 102, 241, 0.08);
+      --mesh-3: rgba(16, 185, 129, 0.05);
+      --mesh-4: rgba(14, 165, 233, 0.04);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --card-bg: rgba(255, 255, 255, 0.75);
+      --card-bg-hover: rgba(255, 255, 255, 0.92);
+      --card-border: rgba(15, 23, 42, 0.08);
       --card-border-top: rgba(255, 255, 255, 0.95);
-      --card-border-hover: rgba(17, 24, 39, 0.18);
-      --card-shadow: 0 8px 20px rgba(17, 24, 39, 0.06);
-      --card-shadow-hover: 0 14px 28px rgba(17, 24, 39, 0.11);
+      --card-border-hover: rgba(15, 23, 42, 0.16);
+      --card-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+      --card-shadow-hover: 0 14px 28px rgba(15, 23, 42, 0.10);
       --badge-bg: rgba(16, 185, 129, 0.12);
       --badge-text: #047857;
       --badge-border: rgba(16, 185, 129, 0.26);
-      --toggle-bg: rgba(17, 24, 39, 0.06);
-      --toggle-hover: rgba(17, 24, 39, 0.12);
-      --chip-bg: rgba(17, 24, 39, 0.05);
-      --chip-border: rgba(17, 24, 39, 0.12);
-      --kbd-bg: rgba(17, 24, 39, 0.08);
-      --kbd-border: rgba(17, 24, 39, 0.18);
-      --palette-backdrop: rgba(17, 24, 39, 0.34);
-      --palette-surface: rgba(255, 255, 255, 0.92);
-      --palette-item-active: rgba(17, 24, 39, 0.065);
-      --palette-shadow: 0 24px 60px rgba(17, 24, 39, 0.18);
+      --toggle-bg: rgba(15, 23, 42, 0.05);
+      --toggle-hover: rgba(15, 23, 42, 0.10);
+      --chip-bg: rgba(15, 23, 42, 0.045);
+      --chip-border: rgba(15, 23, 42, 0.10);
+      --kbd-bg: rgba(15, 23, 42, 0.07);
+      --kbd-border: rgba(15, 23, 42, 0.16);
+      --palette-backdrop: rgba(15, 23, 42, 0.34);
+      --palette-surface: rgba(255, 255, 255, 0.90);
+      --palette-item-active: rgba(15, 23, 42, 0.06);
+      --palette-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
     }
 
     * {
@@ -102,17 +106,21 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: var(--text-primary);
       background-color: var(--bg-color);
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
       background-image:
-        radial-gradient(1px 1px at 15% 20%, var(--dot-color-1) 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 42% 14%, var(--dot-color-2) 50%, transparent 100%),
-        radial-gradient(1px 1px at 78% 25%, var(--dot-color-1) 50%, transparent 100%),
-        radial-gradient(1px 1px at 28% 55%, var(--dot-color-2) 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 64% 62%, var(--dot-color-1) 50%, transparent 100%),
-        radial-gradient(1px 1px at 88% 72%, var(--dot-color-1) 50%, transparent 100%),
-        radial-gradient(1px 1px at 12% 84%, var(--dot-color-2) 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 51% 89%, var(--dot-color-2) 50%, transparent 100%);
-      background-size: 260px 260px;
-      transition: background-color 0.3s ease, color 0.3s ease;
+        radial-gradient(80% 60% at 15% 10%, var(--mesh-1) 0%, transparent 65%),
+        radial-gradient(70% 50% at 88% 12%, var(--mesh-2) 0%, transparent 65%),
+        radial-gradient(75% 55% at 52% 88%, var(--mesh-3) 0%, transparent 68%),
+        radial-gradient(55% 45% at 8% 68%, var(--mesh-4) 0%, transparent 65%);
+      transition: background-color 0.35s ease, opacity 0.35s ease;
     }
 
     @keyframes fadeSlideUp {
@@ -324,8 +332,8 @@
       padding: 22px 24px;
       border-radius: 20px;
       background-color: var(--card-bg);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--card-border);
       border-top-color: var(--card-border-top);
       box-shadow: var(--card-shadow);
