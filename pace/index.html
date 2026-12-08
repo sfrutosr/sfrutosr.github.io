@@ -1,1 +1,4538 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests;">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex">
+  <title>Estrategia Maratón Madrid 2027 (/pace) · Sergio Frutos</title>
+  <meta name="description" content="Herramienta interactiva de ingeniería y estrategia de carrera 100 % local para la Zurich Rock ’n’ Roll Running Series Madrid 2027: perfil altimétrico SVG, ritmos GAP, parciales, nutrición y simulador de El Muro.">
+  <link rel="icon" type="image/jpeg" href="../avatar.jpeg">
+  <link rel="apple-touch-icon" href="../avatar.jpeg">
+  <link rel="me" href="https://github.com/sfrutosr">
+  <link rel="alternate" type="text/plain" href="https://sfrutosr.github.io/llms.txt" title="LLMs.txt">
 
+  <style>
+    :root {
+      --bg-color: #0b0c0e;
+      --mesh-1: rgba(37, 99, 235, 0.14);
+      --mesh-2: rgba(99, 102, 241, 0.10);
+      --mesh-3: rgba(16, 185, 129, 0.06);
+      --mesh-4: rgba(56, 189, 248, 0.045);
+      --text-primary: #ffffff;
+      --text-secondary: rgba(255, 255, 255, 0.86);
+      --text-muted: rgba(255, 255, 255, 0.55);
+      --card-bg: rgba(255, 255, 255, 0.045);
+      --card-bg-hover: rgba(255, 255, 255, 0.072);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-border-top: rgba(255, 255, 255, 0.14);
+      --card-border-hover: rgba(255, 255, 255, 0.20);
+      --card-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      --card-shadow-hover: 0 16px 32px rgba(0, 0, 0, 0.38);
+      --badge-bg: rgba(52, 211, 153, 0.14);
+      --badge-text: #6ee7b7;
+      --badge-border: rgba(52, 211, 153, 0.28);
+      --project-badge-bg: rgba(99, 102, 241, 0.16);
+      --project-badge-text: #a5b4fc;
+      --project-badge-border: rgba(129, 140, 248, 0.30);
+      --amber-bg: rgba(234, 145, 59, 0.16);
+      --amber-text: #f59e0b;
+      --amber-border: rgba(234, 145, 59, 0.30);
+      --rose-bg: rgba(244, 63, 94, 0.15);
+      --rose-text: #fda4af;
+      --rose-border: rgba(244, 63, 94, 0.30);
+      --sky-bg: rgba(56, 189, 248, 0.14);
+      --sky-text: #7dd3fc;
+      --sky-border: rgba(56, 189, 248, 0.28);
+      --bar-track: rgba(255, 255, 255, 0.08);
+      --bar-empty: rgba(255, 255, 255, 0.10);
+      --toggle-bg: rgba(255, 255, 255, 0.06);
+      --toggle-hover: rgba(255, 255, 255, 0.12);
+      --chip-bg: rgba(255, 255, 255, 0.055);
+      --chip-border: rgba(255, 255, 255, 0.11);
+      --input-bg: rgba(0, 0, 0, 0.28);
+      --kbd-bg: rgba(255, 255, 255, 0.11);
+      --kbd-border: rgba(255, 255, 255, 0.22);
+      --palette-backdrop: rgba(6, 7, 10, 0.66);
+      --palette-surface: rgba(18, 19, 23, 0.92);
+      --palette-item-active: rgba(255, 255, 255, 0.09);
+      --palette-shadow: 0 24px 64px rgba(0, 0, 0, 0.60);
+      --spotlight-color: rgba(255, 255, 255, 0.06);
+      --grid-line: rgba(255, 255, 255, 0.07);
+      --table-row-hover: rgba(255, 255, 255, 0.04);
+      --table-row-highlight: rgba(99, 102, 241, 0.09);
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    }
+
+    body.light-theme {
+      --bg-color: #f8fafc;
+      --mesh-1: rgba(59, 130, 246, 0.10);
+      --mesh-2: rgba(99, 102, 241, 0.08);
+      --mesh-3: rgba(16, 185, 129, 0.05);
+      --mesh-4: rgba(14, 165, 233, 0.04);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --card-bg: rgba(255, 255, 255, 0.78);
+      --card-bg-hover: rgba(255, 255, 255, 0.94);
+      --card-border: rgba(15, 23, 42, 0.08);
+      --card-border-top: rgba(255, 255, 255, 0.95);
+      --card-border-hover: rgba(15, 23, 42, 0.16);
+      --card-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+      --card-shadow-hover: 0 14px 28px rgba(15, 23, 42, 0.10);
+      --badge-bg: rgba(16, 185, 129, 0.12);
+      --badge-text: #047857;
+      --badge-border: rgba(16, 185, 129, 0.26);
+      --project-badge-bg: rgba(65, 78, 198, 0.10);
+      --project-badge-text: #3730a3;
+      --project-badge-border: rgba(65, 78, 198, 0.24);
+      --amber-bg: rgba(234, 145, 59, 0.14);
+      --amber-text: #b45309;
+      --amber-border: rgba(217, 119, 6, 0.28);
+      --rose-bg: rgba(225, 29, 72, 0.10);
+      --rose-text: #be123c;
+      --rose-border: rgba(225, 29, 72, 0.24);
+      --sky-bg: rgba(14, 165, 233, 0.12);
+      --sky-text: #0369a1;
+      --sky-border: rgba(14, 165, 233, 0.26);
+      --bar-track: rgba(15, 23, 42, 0.08);
+      --bar-empty: rgba(15, 23, 42, 0.10);
+      --toggle-bg: rgba(15, 23, 42, 0.05);
+      --toggle-hover: rgba(15, 23, 42, 0.10);
+      --chip-bg: rgba(15, 23, 42, 0.045);
+      --chip-border: rgba(15, 23, 42, 0.10);
+      --input-bg: rgba(15, 23, 42, 0.04);
+      --kbd-bg: rgba(15, 23, 42, 0.07);
+      --kbd-border: rgba(15, 23, 42, 0.16);
+      --palette-backdrop: rgba(15, 23, 42, 0.34);
+      --palette-surface: rgba(255, 255, 255, 0.94);
+      --palette-item-active: rgba(15, 23, 42, 0.06);
+      --palette-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
+      --spotlight-color: rgba(59, 130, 246, 0.055);
+      --grid-line: rgba(15, 23, 42, 0.08);
+      --table-row-hover: rgba(15, 23, 42, 0.03);
+      --table-row-highlight: rgba(65, 78, 198, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 32px 24px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-primary);
+      background-color: var(--bg-color);
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        radial-gradient(80% 60% at 15% 10%, var(--mesh-1) 0%, transparent 65%),
+        radial-gradient(70% 50% at 88% 12%, var(--mesh-2) 0%, transparent 65%),
+        radial-gradient(75% 55% at 52% 88%, var(--mesh-3) 0%, transparent 68%),
+        radial-gradient(55% 45% at 8% 68%, var(--mesh-4) 0%, transparent 65%);
+      transition: background-color 0.35s ease, opacity 0.35s ease;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+      opacity: 0.032;
+      transition: opacity 0.35s ease;
+    }
+
+    body.light-theme::after {
+      opacity: 0.025;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes livePulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      70% { box-shadow: 0 0 0 5px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    @keyframes amberPulse {
+      0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); }
+      70% { box-shadow: 0 0 0 5px rgba(245, 158, 11, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Barra superior */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+      animation: fadeSlideUp 0.45s ease both;
+    }
+
+    .top-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      border-top-color: var(--card-border-top);
+      background-color: var(--toggle-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+    }
+
+    .back-link:hover {
+      background-color: var(--toggle-hover);
+      color: var(--text-primary);
+      transform: translateY(-1px);
+    }
+
+    .shortcut-hint {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      background-color: var(--kbd-bg);
+      border: 1px solid var(--kbd-border);
+      color: var(--text-secondary);
+    }
+
+    .top-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background-color: var(--badge-bg);
+      border: 1px solid var(--badge-border);
+      color: var(--badge-text);
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #10b981;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+      animation: livePulse 2.2s ease-out infinite;
+      flex-shrink: 0;
+    }
+
+    .live-dot.is-amber {
+      background-color: #f59e0b;
+      box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55);
+      animation: amberPulse 2.2s ease-out infinite;
+    }
+
+    .cmd-trigger,
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      border-top-color: var(--card-border-top);
+      background-color: var(--toggle-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+    }
+
+    .cmd-trigger {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+
+    .cmd-trigger:hover,
+    .theme-toggle:hover {
+      background-color: var(--toggle-hover);
+      color: var(--text-primary);
+      transform: translateY(-1px);
+    }
+
+    .cmd-trigger svg {
+      width: 13px;
+      height: 13px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0.85;
+    }
+
+    .theme-toggle svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    /* Cabecera HUD */
+    header {
+      margin-bottom: 22px;
+      animation: fadeSlideUp 0.52s ease both;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    header h1 {
+      font-size: clamp(1.85rem, 4vw, 2.55rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+    }
+
+    .title-slug {
+      font-family: var(--font-mono);
+      font-size: 0.68em;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .countdown-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background-color: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+      white-space: nowrap;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      line-height: 1.56;
+      color: var(--text-secondary);
+      max-width: 760px;
+    }
+
+    /* Tarjetas Glassmorphism HUD */
+    .hud-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .hud-card {
+      padding: 20px 22px;
+      border-radius: 20px;
+      background-color: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-top-color: var(--card-border-top);
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      animation: fadeSlideUp 0.62s ease both;
+    }
+
+    .hud-card:hover {
+      border-color: var(--card-border-hover);
+      box-shadow: var(--card-shadow-hover);
+    }
+
+    @media (hover: hover) {
+      .hud-card {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hud-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: radial-gradient(300px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--spotlight-color), transparent 72%);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease;
+        z-index: 0;
+      }
+
+      .hud-card:hover::before {
+        opacity: 1;
+      }
+
+      .hud-card > * {
+        position: relative;
+        z-index: 1;
+      }
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 13px;
+      border-bottom: 1px solid var(--card-border);
+      flex-wrap: wrap;
+    }
+
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .card-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-icon svg {
+      width: 18px;
+      height: 18px;
+      fill: #ffffff;
+    }
+
+    .icon-engine {
+      background: linear-gradient(135deg, #5260e0 0%, #3d48b8 100%);
+      box-shadow: 0 4px 12px rgba(65, 78, 198, 0.28);
+    }
+
+    .icon-elev {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.26);
+    }
+
+    .icon-splits {
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.26);
+    }
+
+    .icon-fuel {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.24);
+    }
+
+    .icon-wall {
+      background: linear-gradient(135deg, #f43f5e 0%, #be123c 100%);
+      box-shadow: 0 4px 12px rgba(244, 63, 94, 0.24);
+    }
+
+    .card-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+
+    .card-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid var(--badge-border);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-pill.is-indigo {
+      background-color: var(--project-badge-bg);
+      color: var(--project-badge-text);
+      border-color: var(--project-badge-border);
+    }
+
+    .status-pill.is-amber {
+      background-color: var(--amber-bg);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+
+    .status-pill.is-sky {
+      background-color: var(--sky-bg);
+      color: var(--sky-text);
+      border-color: var(--sky-border);
+    }
+
+    .status-pill.is-rose {
+      background-color: var(--rose-bg);
+      color: var(--rose-text);
+      border-color: var(--rose-border);
+    }
+
+    .status-pill .live-dot {
+      width: 6px;
+      height: 6px;
+    }
+
+    /* 1. Panel de Control Interactivo */
+    .control-section-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .preset-btn {
+      padding: 8px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--chip-border);
+      background-color: var(--chip-bg);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+    }
+
+    .preset-btn .preset-km {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .preset-btn:hover {
+      background-color: var(--toggle-hover);
+      color: var(--text-primary);
+      border-color: var(--card-border-hover);
+    }
+
+    .preset-btn.is-active {
+      background-color: var(--project-badge-bg);
+      border-color: var(--project-badge-border);
+      color: var(--project-badge-text);
+    }
+
+    .preset-btn.is-active .preset-km {
+      color: var(--project-badge-text);
+      opacity: 0.85;
+    }
+
+    .custom-dist-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 11px;
+      border: 1px solid var(--project-badge-border);
+      background-color: var(--input-bg);
+    }
+
+    .custom-dist-wrap[hidden] {
+      display: none;
+    }
+
+    .custom-dist-input {
+      width: 72px;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    /* Sincronización Tiempo <-> Ritmo */
+    .sync-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .sync-panel {
+      padding: 15px 16px;
+      border-radius: 15px;
+      background-color: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sync-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .time-inputs-group {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 3px;
+    }
+
+    .num-field {
+      width: 44px;
+      padding: 5px 4px;
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+      background-color: var(--input-bg);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 1.28rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .num-field:focus {
+      border-color: var(--project-badge-border);
+      box-shadow: 0 0 0 2px var(--project-badge-bg);
+    }
+
+    .num-field::-webkit-outer-spin-button,
+    .num-field::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .num-field[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    .time-colon {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 0 1px;
+    }
+
+    .pace-unit {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-left: 5px;
+    }
+
+    .speed-badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background-color: var(--sky-bg);
+      border: 1px solid var(--sky-border);
+      color: var(--sky-text);
+      white-space: nowrap;
+    }
+
+    /* Sliders táctiles 60 FPS */
+    .hud-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bar-track);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .hud-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #6366f1;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      cursor: grab;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .hud-slider::-webkit-slider-thumb:active {
+      cursor: grabbing;
+      transform: scale(1.14);
+      box-shadow: 0 0 0 5px rgba(99, 102, 241, 0.24);
+    }
+
+    .hud-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #6366f1;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      cursor: grab;
+    }
+
+    .quick-targets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .quick-chip {
+      padding: 3px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--card-border);
+      background-color: var(--toggle-bg);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .quick-chip:hover,
+    .quick-chip.is-active {
+      background-color: var(--toggle-hover);
+      color: var(--text-primary);
+      border-color: var(--card-border-hover);
+    }
+
+    /* Barra de Zona de Intensidad */
+    .zone-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .zone-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .zone-name {
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .zone-pct {
+      color: var(--text-muted);
+    }
+
+    .zone-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      height: 7px;
+    }
+
+    .zone-seg {
+      border-radius: 999px;
+      background-color: var(--bar-empty);
+      transition: background-color 0.2s ease, opacity 0.2s ease;
+      opacity: 0.35;
+    }
+
+    .zone-seg.is-lit {
+      opacity: 1;
+    }
+
+    .zone-seg[data-z="1"].is-lit { background-color: #38bdf8; }
+    .zone-seg[data-z="2"].is-lit { background-color: #10b981; }
+    .zone-seg[data-z="3"].is-lit { background-color: #6366f1; }
+    .zone-seg[data-z="4"].is-lit { background-color: #f59e0b; }
+    .zone-seg[data-z="5"].is-lit { background-color: #f43f5e; }
+
+    /* Motor de Estrategia (4 tarjetas) */
+    .strategy-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .strategy-btn {
+      padding: 12px 13px;
+      border-radius: 13px;
+      border: 1px solid var(--chip-border);
+      background-color: var(--chip-bg);
+      color: var(--text-primary);
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .strategy-btn:hover {
+      background-color: var(--toggle-hover);
+      border-color: var(--card-border-hover);
+      transform: translateY(-1px);
+    }
+
+    .strategy-btn.is-active {
+      background-color: var(--project-badge-bg);
+      border-color: var(--project-badge-border);
+    }
+
+    .strategy-name {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .strategy-btn.is-active .strategy-name {
+      color: var(--project-badge-text);
+    }
+
+    .strategy-tag {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background-color: var(--kbd-bg);
+      color: var(--text-secondary);
+    }
+
+    .strategy-btn.is-active .strategy-tag {
+      background-color: var(--project-badge-border);
+      color: var(--text-primary);
+    }
+
+    .strategy-desc {
+      font-size: 0.72rem;
+      line-height: 1.35;
+      color: var(--text-muted);
+    }
+
+    .strategy-param-bar {
+      padding: 11px 14px;
+      border-radius: 12px;
+      background-color: var(--chip-bg);
+      border: 1px dashed var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .strategy-param-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .strategy-param-title {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .strategy-param-note {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.38;
+    }
+
+    .strategy-slider-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 210px;
+      flex: 0.7;
+    }
+
+    .strategy-slider-box[hidden] {
+      display: none;
+    }
+
+    .strategy-slider-val {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--project-badge-text);
+      min-width: 58px;
+      text-align: right;
+    }
+
+    /* 2. Perfil Altimétrico SVG Interactivo */
+    .elev-meta-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .mini-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--chip-border);
+      background-color: var(--chip-bg);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .mini-toggle.is-on {
+      background-color: var(--sky-bg);
+      border-color: var(--sky-border);
+      color: var(--sky-text);
+    }
+
+    .elev-stage {
+      position: relative;
+      width: 100%;
+      border-radius: 14px;
+      background-color: var(--input-bg);
+      border: 1px solid var(--card-border);
+      padding: 8px 6px 4px;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .elev-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      cursor: crosshair;
+    }
+
+    .svg-grid-line {
+      stroke: var(--grid-line);
+      stroke-width: 1;
+      stroke-dasharray: 3 4;
+    }
+
+    .svg-axis-label {
+      fill: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .svg-milestone-stem {
+      stroke: var(--text-muted);
+      stroke-width: 1;
+      stroke-dasharray: 2 3;
+      opacity: 0.55;
+    }
+
+    .svg-milestone-label {
+      fill: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 600;
+    }
+
+    .svg-milestone-sub {
+      fill: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+    }
+
+    /* HUD flotante al hacer scrubbing */
+    .scrub-hud {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      z-index: 10;
+      width: 224px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background-color: var(--palette-surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border-hover);
+      box-shadow: var(--card-shadow-hover);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+    }
+
+    .scrub-hud.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .scrub-hud-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .scrub-km {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+
+    .scrub-grade {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    .scrub-sector {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .scrub-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 10px;
+      border-top: 1px solid var(--card-border);
+      padding-top: 7px;
+    }
+
+    .scrub-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .scrub-k {
+      font-family: var(--font-mono);
+      font-size: 0.61rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .scrub-v {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+
+    .elev-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .slope-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .legend-line {
+      width: 14px;
+      height: 0;
+      border-top: 2px dashed #38bdf8;
+    }
+
+    /* 3. Tabla de Parciales */
+    .table-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .segmented-tabs {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 10px;
+      background-color: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+      gap: 3px;
+    }
+
+    .seg-tab {
+      padding: 5px 11px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .seg-tab.is-active {
+      background-color: var(--project-badge-bg);
+      color: var(--project-badge-text);
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      border-top-color: var(--card-border-top);
+      background-color: var(--toggle-bg);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .action-btn:hover {
+      background-color: var(--toggle-hover);
+      color: var(--text-primary);
+      border-color: var(--card-border-hover);
+      transform: translateY(-1px);
+    }
+
+    .action-btn svg {
+      width: 13px;
+      height: 13px;
+      fill: currentColor;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      max-height: 440px;
+      overflow-y: auto;
+      border-radius: 13px;
+      border: 1px solid var(--card-border);
+      background-color: var(--input-bg);
+    }
+
+    .splits-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      min-width: 660px;
+    }
+
+    .splits-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background-color: var(--palette-surface);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--card-border);
+      white-space: nowrap;
+    }
+
+    .splits-table thead th.is-num,
+    .splits-table tbody td.is-num {
+      text-align: right;
+    }
+
+    .splits-table tbody tr {
+      border-bottom: 1px solid var(--card-border);
+      transition: background-color 0.12s ease;
+    }
+
+    .splits-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .splits-table tbody tr:hover {
+      background-color: var(--table-row-hover);
+    }
+
+    .splits-table tbody tr.is-milestone {
+      background-color: var(--table-row-highlight);
+    }
+
+    .splits-table tbody td {
+      padding: 9px 12px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .td-km {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .td-sector {
+      white-space: normal;
+      min-width: 180px;
+      color: var(--text-secondary);
+    }
+
+    .sector-badges {
+      display: inline-flex;
+      gap: 4px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .micro-badge {
+      font-family: var(--font-mono);
+      font-size: 0.61rem;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .mb-gel {
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid var(--badge-border);
+    }
+
+    .mb-caf {
+      background-color: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid var(--amber-border);
+    }
+
+    .mb-hito {
+      background-color: var(--project-badge-bg);
+      color: var(--project-badge-text);
+      border: 1px solid var(--project-badge-border);
+    }
+
+    .grade-up { color: var(--amber-text); font-family: var(--font-mono); font-size: 0.76rem; font-weight: 600; }
+    .grade-steep { color: var(--rose-text); font-family: var(--font-mono); font-size: 0.76rem; font-weight: 600; }
+    .grade-down { color: var(--badge-text); font-family: var(--font-mono); font-size: 0.76rem; font-weight: 600; }
+    .grade-flat { color: var(--text-muted); font-family: var(--font-mono); font-size: 0.76rem; }
+
+    .pace-cell {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .pace-delta {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      margin-left: 4px;
+      color: var(--text-muted);
+    }
+
+    /* 4. Cuadrícula inferior 2 columnas (Nutrición + Simulador Muro) */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .metric-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .metric-row {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .metric-row + .metric-row {
+      padding-top: 12px;
+      border-top: 1px dashed var(--card-border);
+    }
+
+    .metric-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .metric-label {
+      font-size: 0.81rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .metric-value {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      text-align: right;
+    }
+
+    .metric-value.is-ok { color: var(--badge-text); }
+    .metric-value.is-amber { color: var(--amber-text); }
+    .metric-value.is-sky { color: var(--sky-text); }
+    .metric-value.is-rose { color: var(--rose-text); }
+
+    .metric-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      line-height: 1.45;
+    }
+
+    .htop-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .htop-bar {
+      flex: 1;
+      height: 7px;
+      border-radius: 999px;
+      background-color: var(--bar-track);
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+    }
+
+    .htop-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10b981 0%, #34d399 100%);
+      transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .htop-fill.is-indigo { background: linear-gradient(90deg, #6366f1 0%, #818cf8 100%); }
+    .htop-fill.is-amber { background: linear-gradient(90deg, #d97706 0%, #f59e0b 100%); }
+    .htop-fill.is-sky { background: linear-gradient(90deg, #0ea5e9 0%, #38bdf8 100%); }
+
+    /* Selector compacto de gramos/gel */
+    .gel-size-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .gel-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .gel-chip {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background-color: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .gel-chip.is-caf {
+      background-color: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber-text);
+    }
+
+    .gel-chip-time {
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.66rem;
+    }
+
+    .gel-chip.is-caf .gel-chip-time {
+      color: var(--amber-text);
+      opacity: 0.85;
+    }
+
+    /* Callout cafeína y cajas analíticas */
+    .callout-box {
+      padding: 10px 12px;
+      border-radius: 11px;
+      background-color: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .callout-box.is-neutral {
+      background-color: var(--chip-bg);
+      border-color: var(--chip-border);
+    }
+
+    .callout-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--amber-text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .callout-box.is-neutral .callout-title {
+      color: var(--text-primary);
+    }
+
+    .callout-desc {
+      font-size: 0.76rem;
+      line-height: 1.44;
+      color: var(--text-secondary);
+    }
+
+    .split-boxes {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .stat-box {
+      padding: 10px 11px;
+      border-radius: 11px;
+      background-color: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .stat-box.is-warn {
+      background-color: var(--amber-bg);
+      border-color: var(--amber-border);
+    }
+
+    .stat-box.is-danger {
+      background-color: var(--rose-bg);
+      border-color: var(--rose-border);
+    }
+
+    .stat-k {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .stat-v {
+      font-family: var(--font-mono);
+      font-size: 0.96rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+
+    .stat-sub {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .stat-box.is-warn .stat-v,
+    .stat-box.is-warn .stat-k { color: var(--amber-text); }
+    .stat-box.is-danger .stat-v,
+    .stat-box.is-danger .stat-k { color: var(--rose-text); }
+
+    /* Pie de página técnico */
+    .tech-footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      animation: fadeSlideUp 0.9s ease both;
+    }
+
+    .tech-specs {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      letter-spacing: -0.01em;
+    }
+
+    /* Paleta de comandos (Cmd + K / Ctrl + K) */
+    .cmd-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: min(14vh, 110px) 16px 24px;
+      background-color: var(--palette-backdrop);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.18s ease, visibility 0.18s ease;
+    }
+
+    .cmd-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .cmd-modal {
+      width: 100%;
+      max-width: 540px;
+      border-radius: 18px;
+      background-color: var(--palette-surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border);
+      border-top-color: var(--card-border-top);
+      box-shadow: var(--palette-shadow);
+      overflow: hidden;
+      transform: scale(0.98) translateY(-6px);
+      opacity: 0;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.18s ease;
+    }
+
+    .cmd-backdrop.is-open .cmd-modal {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+
+    .cmd-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .cmd-search-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      fill: none;
+      stroke: var(--text-muted);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .cmd-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.96rem;
+      line-height: 1.4;
+    }
+
+    .cmd-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .cmd-esc {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background-color: var(--kbd-bg);
+      border: 1px solid var(--kbd-border);
+      color: var(--text-muted);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .cmd-esc:hover {
+      color: var(--text-primary);
+      border-color: var(--card-border-hover);
+    }
+
+    .cmd-results {
+      max-height: min(56vh, 390px);
+      overflow-y: auto;
+      padding: 8px;
+      scroll-padding: 8px;
+    }
+
+    .cmd-group-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding: 10px 10px 6px;
+    }
+
+    .cmd-group-label:first-child {
+      padding-top: 4px;
+    }
+
+    .cmd-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-primary);
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .cmd-item.is-active {
+      background-color: var(--palette-item-active);
+      border-color: var(--card-border);
+    }
+
+    .cmd-item-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background-color: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+      color: var(--text-secondary);
+    }
+
+    .cmd-item.is-active .cmd-item-icon {
+      color: var(--text-primary);
+      border-color: var(--card-border-hover);
+    }
+
+    .cmd-item-icon svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    .cmd-item-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cmd-item-title {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cmd-item-subtitle {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    .cmd-item-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .cmd-item-tag {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      padding: 2px 6px;
+      border-radius: 5px;
+      background-color: var(--kbd-bg);
+      border: 1px solid var(--kbd-border);
+    }
+
+    .cmd-item-arrow {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      opacity: 0;
+      transform: translateX(-2px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+    }
+
+    .cmd-item.is-active .cmd-item-arrow {
+      opacity: 1;
+      transform: translateX(0);
+      color: var(--text-secondary);
+    }
+
+    .cmd-empty {
+      padding: 28px 16px;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .cmd-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 16px;
+      border-top: 1px solid var(--card-border);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .cmd-footer-hints {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Notificación Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 1100;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background-color: var(--palette-surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--badge-border);
+      box-shadow: var(--card-shadow-hover);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      max-width: calc(100vw - 32px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 14px);
+      transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .toast-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #10b981;
+      flex-shrink: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .live-dot,
+      .live-dot.is-amber {
+        animation: none;
+      }
+      .hud-card,
+      header,
+      .top-bar,
+      .tech-footer {
+        animation: none;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .sync-grid,
+      .telemetry-grid {
+        grid-template-columns: 1fr;
+      }
+      .strategy-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .shortcut-hint {
+        display: none;
+      }
+    }
+
+    @media (max-width: 580px) {
+      body {
+        padding: 20px 14px 36px;
+      }
+      .top-bar {
+        gap: 8px;
+      }
+      .back-link,
+      .cmd-trigger,
+      .theme-toggle,
+      .live-badge {
+        padding: 6px 10px;
+        font-size: 0.7rem;
+      }
+      .hud-card {
+        padding: 16px;
+        border-radius: 18px;
+      }
+      .strategy-grid {
+        grid-template-columns: 1fr;
+      }
+      .split-boxes {
+        grid-template-columns: 1fr;
+      }
+      .scrub-hud {
+        width: 196px;
+        padding: 8px 10px;
+      }
+      .num-field {
+        width: 40px;
+        font-size: 1.12rem;
+      }
+      .cmd-backdrop {
+        padding: 16px 12px 20px;
+      }
+      .cmd-results {
+        max-height: 62vh;
+      }
+      .cmd-footer-hints {
+        display: none;
+      }
+      .toast {
+        white-space: normal;
+        text-align: center;
+        border-radius: 14px;
+        line-height: 1.4;
+      }
+      .tech-footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- Barra superior -->
+    <div class="top-bar">
+      <div class="top-left">
+        <a class="back-link" href="../" aria-label="Volver a inicio (atajo B o Escape)">← Volver a inicio</a>
+        <span class="shortcut-hint" aria-hidden="true">
+          <span class="kbd">B</span> / <span class="kbd">Esc</span> inicio · <span class="kbd">T</span> tema
+        </span>
+      </div>
+
+      <div class="top-actions">
+        <span class="live-badge" id="raceStatusPill" title="Zurich Rock ’n’ Roll Running Series Madrid 2027 · Salida 09:00">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="raceStatusText">42,195 KM · MADRID 2027</span>
+        </span>
+
+        <button class="cmd-trigger" id="cmdTrigger" type="button" aria-label="Abrir paleta de comandos" aria-haspopup="dialog" aria-controls="cmdModal">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5"/>
+          </svg>
+          <span id="cmdTriggerLabel">Cmd + K</span>
+        </button>
+
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar tema">
+          <svg id="themeIcon" viewBox="0 0 24 24">
+            <path d="M12 3a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1zm0 15a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1zm9-6a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zM5 12a1 1 0 0 1-1 1H3a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zm13.364-6.364a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zM7.757 16.243a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zm10.607 1.414a1 1 0 0 1-1.414 0l-.707-.707a1 1 0 1 1 1.414-1.414l.707.707a1 1 0 0 1 0 1.414zM7.757 7.757a1 1 0 0 1-1.414 0l-.707-.707A1 1 0 0 1 7.05 5.636l.707.707a1 1 0 0 1 0 1.414zM12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/>
+          </svg>
+          <span id="themeText">Modo claro</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Cabecera HUD -->
+    <header>
+      <div class="header-row">
+        <h1>Estrategia de Carrera <span class="title-slug">(/pace)</span></h1>
+        <span class="countdown-pill" id="raceCountdownPill">
+          <span class="live-dot is-amber" aria-hidden="true"></span>
+          <span id="raceCountdownText">25 ABR 2027 · 09:00</span>
+        </span>
+      </div>
+      <p>Motor de ingeniería de ritmos, perfil altimétrico SVG, estrategia ajustada por pendiente (GAP), protocolo de nutrición y simulador contra El Muro para la <strong>Zurich Rock ’n’ Roll Running Series Madrid 2027</strong>. Ejecutado 100 % en local.</p>
+    </header>
+
+    <div class="hud-stack">
+      <!-- 00 · Panel de Control Interactivo -->
+      <section class="hud-card" aria-label="Panel de control interactivo">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <div class="card-icon icon-engine" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8zm.5-13H11v6l5.2 3.1.8-1.2-4.5-2.7z"/>
+              </svg>
+            </div>
+            <h2 class="card-title"><span class="card-num">00 ·</span>Panel de Control &amp; Motor de Ritmos</h2>
+          </div>
+          <span class="status-pill is-indigo" id="summaryClockPill">META · 12:30:00</span>
+        </div>
+
+        <!-- Selector de Distancia -->
+        <div>
+          <div class="control-section-label">
+            <span>Distancia / Objetivo</span>
+            <span class="mono" id="distMetaLabel">Salida oficial 09:00:00 · Paseo de la Castellana</span>
+          </div>
+          <div class="preset-row" id="distancePresets" role="group" aria-label="Selector de distancia">
+            <button class="preset-btn is-active" type="button" data-preset="marathon">
+              <span>Maratón Madrid</span>
+              <span class="preset-km">42,195 km</span>
+            </button>
+            <button class="preset-btn" type="button" data-preset="half">
+              <span>Media Maratón Madrid</span>
+              <span class="preset-km">21,097 km</span>
+            </button>
+            <button class="preset-btn" type="button" data-preset="10k">
+              <span>10K Madrid</span>
+              <span class="preset-km">10,000 km</span>
+            </button>
+            <button class="preset-btn" type="button" data-preset="custom">
+              <span>Personalizado</span>
+            </button>
+            <label class="custom-dist-wrap" id="customDistWrap" hidden>
+              <input class="custom-dist-input" id="customDistInput" type="number" min="1" max="100" step="0.1" value="15.0" aria-label="Distancia personalizada en kilómetros">
+              <span class="mono" style="font-size:0.74rem;color:var(--text-muted);">km</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Sincronización Bidireccional Tiempo <-> Ritmo -->
+        <div class="sync-grid">
+          <!-- Tiempo Objetivo -->
+          <div class="sync-panel">
+            <div class="control-section-label" style="margin-bottom:0;">
+              <span>Tiempo Objetivo (HH:MM:SS)</span>
+              <span class="mono" id="timeBoundsLabel">02:05:00 – 05:30:00</span>
+            </div>
+            <div class="sync-top">
+              <div class="time-inputs-group" aria-label="Tiempo objetivo en horas, minutos y segundos">
+                <input class="num-field" id="inputHours" type="number" min="0" max="12" value="03" aria-label="Horas">
+                <span class="time-colon">:</span>
+                <input class="num-field" id="inputMinutes" type="number" min="0" max="59" value="30" aria-label="Minutos">
+                <span class="time-colon">:</span>
+                <input class="num-field" id="inputSeconds" type="number" min="0" max="59" value="00" aria-label="Segundos">
+              </div>
+              <span class="status-pill" id="finishClockBadge">12:30:00 h</span>
+            </div>
+            <input class="hud-slider" id="timeSlider" type="range" min="7500" max="19800" step="5" value="12600" aria-label="Deslizador de tiempo objetivo">
+            <div class="quick-targets" id="quickTargets"></div>
+          </div>
+
+          <!-- Ritmo Medio Objetivo -->
+          <div class="sync-panel">
+            <div class="control-section-label" style="margin-bottom:0;">
+              <span>Ritmo Medio Objetivo</span>
+              <span class="mono" id="paceGapMini">GAP llano: 04:53 /km</span>
+            </div>
+            <div class="sync-top">
+              <div class="time-inputs-group" aria-label="Ritmo medio en minutos y segundos por kilómetro">
+                <input class="num-field" id="inputPaceMin" type="number" min="2" max="12" value="04" aria-label="Minutos por kilómetro">
+                <span class="time-colon">:</span>
+                <input class="num-field" id="inputPaceSec" type="number" min="0" max="59" value="59" aria-label="Segundos por kilómetro">
+                <span class="pace-unit">/km</span>
+              </div>
+              <span class="speed-badge" id="speedBadge">12,06 km/h</span>
+            </div>
+            <input class="hud-slider" id="paceSlider" type="range" min="178" max="469" step="1" value="299" aria-label="Deslizador de ritmo medio por kilómetro">
+            <div class="zone-wrap">
+              <div class="zone-head">
+                <span class="zone-name" id="intensityZoneLabel">Z3 · Ritmo Maratón Aeróbico</span>
+                <span class="zone-pct" id="intensityZoneSub">Esfuerzo sostenido</span>
+              </div>
+              <div class="zone-bar" id="intensityZoneBar" aria-hidden="true">
+                <span class="zone-seg" data-z="1"></span>
+                <span class="zone-seg" data-z="2"></span>
+                <span class="zone-seg" data-z="3"></span>
+                <span class="zone-seg" data-z="4"></span>
+                <span class="zone-seg" data-z="5"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Motor de Estrategia de Ritmo -->
+        <div>
+          <div class="control-section-label">
+            <span>Motor de Estrategia de Ritmo (Pace Strategy Engine)</span>
+            <span class="mono" id="strategySummaryMini">0,0 % variación</span>
+          </div>
+          <div class="strategy-grid" id="strategySelector" role="radiogroup" aria-label="Estrategia de ritmo">
+            <button class="strategy-btn is-active" type="button" data-strategy="gap" role="radio" aria-checked="true">
+              <span class="strategy-name">GAP Pendiente <span class="strategy-tag">Madrid</span></span>
+              <span class="strategy-desc">Esfuerzo constante ajustado al desnivel real de Madrid.</span>
+            </button>
+            <button class="strategy-btn" type="button" data-strategy="even" role="radio" aria-checked="false">
+              <span class="strategy-name">Ritmo Constante <span class="strategy-tag">0 %</span></span>
+              <span class="strategy-desc">Even Pace uniforme de principio a fin sin variaciones.</span>
+            </button>
+            <button class="strategy-btn" type="button" data-strategy="negative" role="radio" aria-checked="false">
+              <span class="strategy-name">Negative Split <span class="strategy-tag">-2/-3 %</span></span>
+              <span class="strategy-desc">1.ª mitad más conservadora y 2.ª mitad en progresión.</span>
+            </button>
+            <button class="strategy-btn" type="button" data-strategy="positive" role="radio" aria-checked="false">
+              <span class="strategy-name">Positive Split <span class="strategy-tag">+2/+3 %</span></span>
+              <span class="strategy-desc">Salida rápida con colchón de caída controlada al final.</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="strategy-param-bar" id="strategyParamBar">
+          <div class="strategy-param-left">
+            <span class="strategy-param-title" id="strategyParamTitle">Ajuste GAP · Intensidad fisiológica por pendiente</span>
+            <span class="strategy-param-note" id="strategyParamNote">Regula automáticamente más lento en Castellana, Casa de Campo y Ronda de Segovia y aprovecha las bajadas manteniendo el esfuerzo metabólico constante.</span>
+          </div>
+          <div class="strategy-slider-box" id="strategySliderBox">
+            <input class="hud-slider" id="strategySlider" type="range" min="60" max="120" step="5" value="100" aria-label="Parámetro de intensidad de la estrategia">
+            <span class="strategy-slider-val" id="strategySliderVal">100 %</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 01 · Perfil Altimétrico Interactivo SVG -->
+      <section class="hud-card" aria-label="Perfil altimétrico interactivo del Maratón de Madrid">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <div class="card-icon icon-elev" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 18h18v2H3v-2zm1.5-2l5.2-8.2 3.8 5.2 2.8-3.8L20 16H4.5z"/>
+              </svg>
+            </div>
+            <h2 class="card-title"><span class="card-num">01 ·</span>Perfil Altimétrico Interactivo &amp; Curva de Ritmo</h2>
+          </div>
+
+          <div class="elev-meta-pills">
+            <span class="status-pill is-amber" id="elevGainPill">D+ +380 m</span>
+            <span class="status-pill is-sky" id="elevRangePill">585–718 m</span>
+            <button class="mini-toggle is-on" id="togglePaceCurve" type="button" aria-pressed="true">
+              <span>Curva ritmo</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="elev-stage" id="elevStage">
+          <svg class="elev-svg" id="elevSvg" viewBox="0 0 920 315" role="img" aria-label="Gráfico SVG interactivo del perfil altimétrico de Madrid 2027"></svg>
+
+          <!-- HUD Flotante al hacer Scrubbing -->
+          <div class="scrub-hud" id="scrubHud" aria-live="polite">
+            <div class="scrub-hud-head">
+              <span class="scrub-km" id="scrubKm">Km 0,0</span>
+              <span class="scrub-grade" id="scrubGrade">0,0 %</span>
+            </div>
+            <div class="scrub-sector" id="scrubSector">Paseo de la Castellana</div>
+            <div class="scrub-grid">
+              <div class="scrub-cell">
+                <span class="scrub-k">Altitud</span>
+                <span class="scrub-v" id="scrubAlt">655 m</span>
+              </div>
+              <div class="scrub-cell">
+                <span class="scrub-k">Ritmo obj.</span>
+                <span class="scrub-v" id="scrubPace">04:59 /km</span>
+              </div>
+              <div class="scrub-cell">
+                <span class="scrub-k">Acumulado</span>
+                <span class="scrub-v" id="scrubCum">00:00:00</span>
+              </div>
+              <div class="scrub-cell">
+                <span class="scrub-k">Hora reloj</span>
+                <span class="scrub-v" id="scrubClock">09:00:00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="elev-footer">
+          <div class="slope-legend" aria-label="Leyenda de pendientes">
+            <span class="legend-item"><span class="legend-swatch" style="background:#10b981;"></span>Bajada (&lt;-0,8 %)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#6366f1;"></span>Llano / falso llano</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#f59e0b;"></span>Subida (+0,8 a +2 %)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#f43f5e;"></span>Rampa dura (&gt;+2 %)</span>
+            <span class="legend-item"><span class="legend-line"></span>Ritmo objetivo</span>
+          </div>
+          <span id="scrubHint">Desliza sobre el perfil para inspeccionar cada km</span>
+        </div>
+      </section>
+
+      <!-- 02 · Tabla de Parciales Oficiales y Kilómetro a Kilómetro -->
+      <section class="hud-card" aria-label="Tabla de parciales oficiales y kilómetro a kilómetro">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <div class="card-icon icon-splits" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 5h16v3H4V5zm0 5h16v3H4v-3zm0 5h16v3H4v-3z"/>
+              </svg>
+            </div>
+            <h2 class="card-title"><span class="card-num">02 ·</span>Parciales Oficiales &amp; Kilómetro a Kilómetro</h2>
+          </div>
+
+          <div class="table-controls">
+            <div class="segmented-tabs" role="tablist" aria-label="Modo de tabla de parciales">
+              <button class="seg-tab is-active" id="tabSummary" type="button" role="tab" aria-selected="true">Resumen 5K</button>
+              <button class="seg-tab" id="tabFull" type="button" role="tab" aria-selected="false">Completa Km a Km</button>
+            </div>
+
+            <button class="action-btn" id="copyWristBtn" type="button" aria-label="Copiar tabla y chuleta de muñeca al portapapeles">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+              </svg>
+              <span id="copyWristText">Copiar tabla / Chuleta de muñeca</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="splits-table">
+            <thead>
+              <tr>
+                <th>Km</th>
+                <th>Sector / Referencia Madrid</th>
+                <th class="is-num">Desnivel</th>
+                <th class="is-num">Ritmo obj.</th>
+                <th class="is-num" id="thSplitCol">Parcial 5K</th>
+                <th class="is-num">Acumulado</th>
+                <th class="is-num">Hora reloj</th>
+              </tr>
+            </thead>
+            <tbody id="splitsTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 03 & 04 · Nutrición + Simulador de Riesgo y Colchón contra El Muro -->
+      <section class="telemetry-grid" aria-label="Nutrición y simulador de riesgo">
+        <!-- 03 · Planificador de Nutrición, Hidratación y Cafeína -->
+        <article class="hud-card">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="card-icon icon-fuel" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M13 2L4.5 13.5H11L10 22L19.5 10.5H13L13 2Z"/>
+                </svg>
+              </div>
+              <h2 class="card-title"><span class="card-num">03 ·</span>Nutrición, Hidratación &amp; Cafeína</h2>
+            </div>
+            <span class="status-pill" id="fuelSummaryPill">7 GELES · 70 G/H</span>
+          </div>
+
+          <div class="metric-list">
+            <div class="metric-row">
+              <div class="metric-top">
+                <span class="metric-label">Objetivo carbohidratos</span>
+                <span class="metric-value is-ok" id="choRateValue">70 g/h · 245 g total</span>
+              </div>
+              <div class="htop-bar-wrap">
+                <div class="htop-bar" aria-hidden="true">
+                  <div class="htop-fill" id="choBarFill" style="width: 75%;"></div>
+                </div>
+                <span class="mono" style="font-size:0.68rem;color:var(--text-muted);" id="choRangeTag">60–80 g/h</span>
+              </div>
+              <div class="gel-size-row">
+                <span class="metric-sub" id="gelFormulaSub">Geles de 30 g CHO · cada ~28 min</span>
+                <div class="segmented-tabs" role="group" aria-label="Gramos de carbohidratos por gel">
+                  <button class="seg-tab" type="button" data-gel-g="25">25 g</button>
+                  <button class="seg-tab is-active" type="button" data-gel-g="30">30 g</button>
+                  <button class="seg-tab" type="button" data-gel-g="40">40 g</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="metric-row">
+              <div class="metric-top">
+                <span class="metric-label">Tomas exactas (sincronizadas con avituallamientos)</span>
+                <span class="metric-value" id="gelCountValue">7 geles</span>
+              </div>
+              <div class="gel-chips" id="gelScheduleChips"></div>
+            </div>
+
+            <div class="metric-row">
+              <div class="metric-top">
+                <span class="metric-label">Hidratación &amp; Sodio (Sales)</span>
+                <span class="metric-value is-sky" id="hydrationValue">600 ml/h · 2,1 L</span>
+              </div>
+              <div class="metric-sub">
+                <span id="sodiumValue">Sodio: 600 mg/h (~2.100 mg total)</span>
+                <span id="aidNoteValue">150–200 ml cada avituallamiento</span>
+              </div>
+            </div>
+
+            <div class="metric-row">
+              <div class="callout-box" id="caffeineCallout">
+                <div class="callout-title">
+                  <span>⚡ Ventana óptima de cafeína</span>
+                  <span id="caffeineKmTag">Km 28 · ~11:19 h</span>
+                </div>
+                <p class="callout-desc" id="caffeineDesc">Toma 1 gel con cafeína (75–100 mg) en el Km 28 dentro de Casa de Campo: su pico plasmático (~35–45 min) llegará justo al afrontar la subida final desde Puente de Segovia y Ronda de Segovia (Km 33–42).</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04 · Simulador de Riesgo y Colchón contra El Muro -->
+        <article class="hud-card">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <div class="card-icon icon-wall" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 2L1 21h22L12 2zm0 4.8L19.53 19H4.47L12 6.8zM11 10v4h2v-4h-2zm0 6v2h2v-2h-2z"/>
+                </svg>
+              </div>
+              <h2 class="card-title"><span class="card-num">04 ·</span>Riesgo &amp; «Colchón contra El Muro»</h2>
+            </div>
+            <span class="status-pill is-indigo" id="riskProfilePill">GAP ÓPTIMO</span>
+          </div>
+
+          <div class="metric-list">
+            <!-- Differential Split -->
+            <div class="metric-row">
+              <div class="metric-top">
+                <span class="metric-label">Differential Split (1.ª vs 2.ª Media)</span>
+                <span class="metric-value" id="diffSplitValue">+00:42</span>
+              </div>
+              <div class="split-boxes">
+                <div class="stat-box">
+                  <span class="stat-k" id="half1Label">1.ª Media (0–21,1 km)</span>
+                  <span class="stat-v" id="half1Time">01:44:39</span>
+                  <span class="stat-sub" id="half1Pace">04:58 /km · 10:44:39 h</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-k" id="half2Label">2.ª Media (21,1–42,2 km)</span>
+                  <span class="stat-v" id="half2Time">01:45:21</span>
+                  <span class="stat-sub" id="half2Pace">05:00 /km · 12:30:00 h</span>
+                </div>
+              </div>
+              <div class="htop-bar-wrap">
+                <span class="mono" style="font-size:0.66rem;color:var(--text-muted);">1.ª</span>
+                <div class="htop-bar" aria-hidden="true">
+                  <div class="htop-fill is-indigo" id="splitBarH1" style="width: 50%;"></div>
+                  <div class="htop-fill is-amber" id="splitBarH2" style="width: 50%;"></div>
+                </div>
+                <span class="mono" style="font-size:0.66rem;color:var(--text-muted);">2.ª</span>
+              </div>
+            </div>
+
+            <!-- GAP Equivalente -->
+            <div class="metric-row">
+              <div class="metric-top">
+                <span class="metric-label">GAP equivalente en circuito llano</span>
+                <span class="metric-value is-ok" id="gapEquivPace">04:53 /km</span>
+              </div>
+              <div class="metric-sub">
+                <span id="gapEquivTime">Equivale a 03:25:58 en maratón llano (0 m D+)</span>
+                <span id="gapElevCost">Coste Madrid (+380 m D+): +04:02</span>
+              </div>
+            </div>
+
+            <!-- Simulador El Muro Km 35 -> Meta -->
+            <div class="metric-row">
+              <div class="metric-top">
+                <span class="metric-label" id="wallSimTitle">Simulador subida final (Km 35 → 42,2)</span>
+                <span class="metric-value is-amber" id="km35BufferBadge">Paso Km 35: 02:53:40</span>
+              </div>
+              <div class="split-boxes">
+                <div class="stat-box is-warn">
+                  <span class="stat-k">Caída +10 s/km (últ. 7,2 km)</span>
+                  <span class="stat-v" id="wall10Finish">03:31:12</span>
+                  <span class="stat-sub" id="wall10Detail">+01:12 · Colchón previo: -2,1 s/km</span>
+                </div>
+                <div class="stat-box is-danger">
+                  <span class="stat-k">Caída +20 s/km (últ. 7,2 km)</span>
+                  <span class="stat-v" id="wall20Finish">03:32:24</span>
+                  <span class="stat-sub" id="wall20Detail">+02:24 · Colchón previo: -4,1 s/km</span>
+                </div>
+              </div>
+              <div class="callout-box is-neutral">
+                <div class="callout-title">
+                  <span>Diagnóstico de margen en Km 35</span>
+                  <span id="wallVerdictTag">Equilibrado</span>
+                </div>
+                <p class="callout-desc" id="wallVerdictDesc">Con estrategia GAP llegas al pie de Ronda de Segovia con energía preservada para sostener la cuesta final sin hipotecar las piernas en Casa de Campo.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <!-- Pie de página técnico -->
+    <footer class="tech-footer">
+      <span class="tech-specs">
+        Sergio Frutos · /pace · Zurich Rock ’n’ Roll Madrid 2027 · 100 % client-side · SVG nativo · 0 cookies
+      </span>
+      <button class="action-btn" id="copyUrlBtn" type="button" aria-label="Copiar enlace de /pace">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+        </svg>
+        <span id="copyUrlText">Copiar enlace /pace</span>
+      </button>
+    </footer>
+  </main>
+
+  <!-- Paleta de comandos (Cmd + K / Ctrl + K) -->
+  <div class="cmd-backdrop" id="cmdBackdrop" aria-hidden="true">
+    <div class="cmd-modal" id="cmdModal" role="dialog" aria-modal="true" aria-label="Paleta de comandos">
+      <div class="cmd-header">
+        <svg class="cmd-search-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="M20 20l-3.5-3.5"/>
+        </svg>
+        <input
+          class="cmd-input"
+          id="cmdInput"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Escribe un comando o busca un enlace..."
+          aria-label="Buscar comando o enlace"
+          aria-autocomplete="list"
+          aria-controls="cmdResults"
+        >
+        <button class="cmd-esc" id="cmdEscBtn" type="button" aria-label="Cerrar paleta de comandos">ESC</button>
+      </div>
+      <div class="cmd-results" id="cmdResults" role="listbox" aria-label="Resultados de comandos"></div>
+      <div class="cmd-footer">
+        <span class="cmd-footer-hints" aria-hidden="true">
+          <span><span class="kbd">↑</span><span class="kbd">↓</span> navegar</span>
+          <span><span class="kbd">↵</span> ejecutar</span>
+          <span><span class="kbd">ESC</span> cerrar</span>
+        </span>
+        <span id="cmdCount"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificación Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toastText"></span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. TEMA OSCURO / CLARO (sincronizado mediante localStorage 'theme')
+    // =========================================================================
+    const toggleBtn = document.getElementById('themeToggle');
+    const themeText = document.getElementById('themeText');
+    const themeIcon = document.getElementById('themeIcon');
+
+    const sunPath = 'M12 3a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1zm0 15a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1zm9-6a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zM5 12a1 1 0 0 1-1 1H3a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zm13.364-6.364a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zM7.757 16.243a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zm10.607 1.414a1 1 0 0 1-1.414 0l-.707-.707a1 1 0 1 1 1.414-1.414l.707.707a1 1 0 0 1 0 1.414zM7.757 7.757a1 1 0 0 1-1.414 0l-.707-.707A1 1 0 0 1 7.05 5.636l.707.707a1 1 0 0 1 0 1.414zM12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z';
+    const moonPath = 'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z';
+
+    function applyTheme(theme) {
+      if (theme === 'light') {
+        document.body.classList.add('light-theme');
+        themeText.textContent = 'Modo oscuro';
+        themeIcon.innerHTML = `<path d="${moonPath}"/>`;
+      } else {
+        document.body.classList.remove('light-theme');
+        themeText.textContent = 'Modo claro';
+        themeIcon.innerHTML = `<path d="${sunPath}"/>`;
+      }
+    }
+
+    let savedTheme = 'dark';
+    try {
+      savedTheme = localStorage.getItem('theme') || 'dark';
+    } catch {
+      savedTheme = 'dark';
+    }
+    applyTheme(savedTheme);
+
+    function toggleTheme() {
+      const nextTheme = document.body.classList.contains('light-theme') ? 'dark' : 'light';
+      try {
+        localStorage.setItem('theme', nextTheme);
+      } catch {
+        // Ignorar restricciones de almacenamiento
+      }
+      applyTheme(nextTheme);
+    }
+
+    toggleBtn.addEventListener('click', toggleTheme);
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'theme') {
+        applyTheme(e.newValue || 'dark');
+      }
+    });
+
+    // =========================================================================
+    // 2. TOAST Y COPIA AL PORTAPAPELES
+    // =========================================================================
+    const toastEl = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+    let toastTimer = null;
+
+    function showToast(message, duration = 2600) {
+      toastText.textContent = message;
+      toastEl.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('is-visible');
+      }, duration);
+    }
+
+    async function copyTextWithFeedback(text, label) {
+      let copied = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        }
+      } catch {
+        copied = false;
+      }
+
+      if (!copied) {
+        const helper = document.createElement('textarea');
+        helper.value = text;
+        helper.setAttribute('readonly', '');
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        document.body.appendChild(helper);
+        helper.select();
+        try {
+          copied = document.execCommand('copy');
+        } catch {
+          copied = false;
+        }
+        document.body.removeChild(helper);
+      }
+
+      showToast(copied ? label : 'No se pudo acceder al portapapeles');
+      return copied;
+    }
+
+    // =========================================================================
+    // 3. CUENTA ATRÁS MADRID 2027 (25 ABR 2027 · 09:00)
+    // =========================================================================
+    (function initRaceCountdown() {
+      const el = document.getElementById('raceCountdownText');
+      if (!el) return;
+      const MS_PER_DAY = 86400000;
+      const target = new Date(2027, 3, 25);
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const days = Math.round((target - today) / MS_PER_DAY);
+      const weeks = Math.floor(days / 7);
+      if (days > 1) {
+        el.textContent = `25 ABR 2027 · FALTAN ${days} DÍAS (${weeks} SEM)`;
+      } else if (days === 1) {
+        el.textContent = '25 ABR 2027 · ¡MAÑANA 09:00!';
+      } else if (days === 0) {
+        el.textContent = '25 ABR 2027 · ¡DÍA DE CARRERA!';
+      } else {
+        el.textContent = '25 ABR 2027 · COMPLETADO';
+      }
+    })();
+
+    // =========================================================================
+    // 4. DATOS ALTIMÉTRICOS REALISTAS MADRID 2027 (42,195K / 21,097K / 10K)
+    // =========================================================================
+    const RACE_START_SEC = 9 * 3600; // Salida oficial 09:00:00
+
+    // Perfil 42,195 km Madrid: inicio 655m, pico 718m (Km 7), valle 585m (Km 26),
+    // El Muro 588m (Km 33), meta 650m. D+ acumulado exacto = +380 m, D- = -385 m.
+    const MADRID_42K_NODES = [
+      { km: 0,      alt: 655, name: 'Salida · Paseo de la Castellana (Gregorio Marañón)' },
+      { km: 1,      alt: 666, name: 'Nuevos Ministerios · Castellana' },
+      { km: 2,      alt: 678, name: 'Estadio Santiago Bernabéu' },
+      { km: 3,      alt: 691, name: 'Paseo de la Castellana Norte' },
+      { km: 4,      alt: 705, name: 'Plaza de Castilla · Torres KIO' },
+      { km: 5,      alt: 695, name: 'Mateo Inurria / Pío XII (Avituallamiento 5K)' },
+      { km: 6,      alt: 710, name: 'República Dominicana / Costa Rica' },
+      { km: 7,      alt: 718, name: 'Cota Máxima · Bravo Murillo / Tetuán' },
+      { km: 8,      alt: 699, name: 'Glorieta de Cuatro Caminos' },
+      { km: 9,      alt: 684, name: 'Raimundo Fernández Villaverde' },
+      { km: 10,     alt: 700, name: 'Joaquín Costa / República Argentina (Avit. 10K)' },
+      { km: 11,     alt: 715, name: 'Francisco Silvela / Príncipe de Vergara' },
+      { km: 12,     alt: 694, name: 'Diego de León / Velázquez' },
+      { km: 13,     alt: 678, name: 'Calle Serrano · Barrio de Salamanca' },
+      { km: 14,     alt: 664, name: 'Puerta de Alcalá · Plaza Independencia' },
+      { km: 15,     alt: 688, name: 'Calle O’Donnell / Menéndez Pelayo (Avit. 15K)' },
+      { km: 16,     alt: 702, name: 'Alto Sainz de Baranda / Goya' },
+      { km: 17,     alt: 673, name: 'Calle de Goya / Plaza de Colón' },
+      { km: 18,     alt: 691, name: 'Calle Génova / Alonso Martínez' },
+      { km: 19,     alt: 668, name: 'Glorieta de Bilbao / Gran Vía' },
+      { km: 20,     alt: 654, name: 'Plaza de Callao / Puerta del Sol (Avit. 20K)' },
+      { km: 21,     alt: 645, name: 'Calle Mayor · Paso Media Maratón (21,1 km)' },
+      { km: 22,     alt: 624, name: 'Palacio Real / Cuesta de San Vicente' },
+      { km: 23,     alt: 601, name: 'Príncipe Pío · Paseo de la Florida' },
+      { km: 24,     alt: 588, name: 'Ermita Virgen del Puerto · Madrid Río' },
+      { km: 25,     alt: 598, name: 'Entrada Casa de Campo · Puente del Rey (Avit. 25K)' },
+      { km: 26,     alt: 585, name: 'Lago de la Casa de Campo (Cota mínima)' },
+      { km: 27,     alt: 615, name: 'Subida Paseo del Plátano / Teleférico' },
+      { km: 28,     alt: 639, name: 'Alto Zona Zoo · Casa de Campo' },
+      { km: 29,     alt: 605, name: 'Descenso Paseo de los Piñoneros' },
+      { km: 30,     alt: 632, name: 'Repunte Garabitas / Puerta del Ángel (Avit. 30K)' },
+      { km: 31,     alt: 650, name: 'Cota alta Casa de Campo · Rompepiernas' },
+      { km: 32,     alt: 614, name: 'Bajada rápida hacia el Lago / Salida CdC' },
+      { km: 33,     alt: 588, name: 'El Muro · Puente de Segovia (Inicio subida final)' },
+      { km: 34,     alt: 614, name: 'Ronda de Segovia · Rampa inicial' },
+      { km: 35,     alt: 632, name: 'Puerta de Toledo (Avituallamiento 35K)' },
+      { km: 36,     alt: 618, name: 'Ronda de Toledo / Paseo de las Acacias' },
+      { km: 37,     alt: 640, name: 'Glorieta de Embajadores / Ronda de Atocha' },
+      { km: 38,     alt: 653, name: 'Paseo del Prado · Museo del Prado / Neptuno' },
+      { km: 39,     alt: 669, name: 'Plaza de Cibeles / Calle de Alcalá' },
+      { km: 40,     alt: 685, name: 'Calle Alfonso XII · Parque del Retiro (Avit. 40K)' },
+      { km: 41,     alt: 673, name: 'Puerta de Alcalá / Calle Serrano' },
+      { km: 42,     alt: 654, name: 'Recta final · Plaza de Cibeles / Recoletos' },
+      { km: 42.195, alt: 650, name: 'Meta · Paseo de Recoletos (42,195 km)' }
+    ];
+
+    const MADRID_21K_NODES = [
+      { km: 0,      alt: 655, name: 'Salida · Paseo de la Castellana' },
+      { km: 1,      alt: 666, name: 'Nuevos Ministerios · Castellana' },
+      { km: 2,      alt: 678, name: 'Estadio Santiago Bernabéu' },
+      { km: 3,      alt: 691, name: 'Paseo de la Castellana Norte' },
+      { km: 4,      alt: 705, name: 'Plaza de Castilla · Torres KIO' },
+      { km: 5,      alt: 696, name: 'Mateo Inurria / Pío XII (Avit. 5K)' },
+      { km: 6,      alt: 710, name: 'República Dominicana / Costa Rica' },
+      { km: 7,      alt: 718, name: 'Cota Máxima · Bravo Murillo / Tetuán' },
+      { km: 8,      alt: 699, name: 'Glorieta de Cuatro Caminos' },
+      { km: 9,      alt: 684, name: 'Raimundo Fernández Villaverde' },
+      { km: 10,     alt: 700, name: 'República Argentina / Joaquín Costa (Avit. 10K)' },
+      { km: 11,     alt: 712, name: 'Francisco Silvela / Príncipe de Vergara' },
+      { km: 12,     alt: 694, name: 'Diego de León / Velázquez' },
+      { km: 13,     alt: 678, name: 'Calle Serrano · Salamanca' },
+      { km: 14,     alt: 664, name: 'Puerta de Alcalá' },
+      { km: 15,     alt: 686, name: 'Calle O’Donnell / Retiro (Avit. 15K)' },
+      { km: 16,     alt: 696, name: 'Alto Goya / Príncipe de Vergara' },
+      { km: 17,     alt: 672, name: 'Plaza de Colón · Génova' },
+      { km: 18,     alt: 684, name: 'Alonso Martínez / Bilbao' },
+      { km: 19,     alt: 666, name: 'Gran Vía / Callao' },
+      { km: 20,     alt: 656, name: 'Cibeles / Paseo del Prado (Avit. 20K)' },
+      { km: 21,     alt: 651, name: 'Recta final · Paseo de Recoletos' },
+      { km: 21.097, alt: 650, name: 'Meta · Paseo de Recoletos (21,097 km)' }
+    ];
+
+    const MADRID_10K_NODES = [
+      { km: 0,  alt: 655, name: 'Salida · Paseo de la Castellana' },
+      { km: 1,  alt: 666, name: 'Nuevos Ministerios · Castellana' },
+      { km: 2,  alt: 678, name: 'Estadio Santiago Bernabéu' },
+      { km: 3,  alt: 692, name: 'Castellana Norte' },
+      { km: 4,  alt: 706, name: 'Cota Máxima · Plaza de Castilla' },
+      { km: 5,  alt: 694, name: 'Príncipe de Vergara / Concha Espina (Avit. 5K)' },
+      { km: 6,  alt: 684, name: 'Calle Serrano · República Argentina' },
+      { km: 7,  alt: 672, name: 'Serrano / Ortega y Gasset' },
+      { km: 8,  alt: 664, name: 'Puerta de Alcalá · Independencia' },
+      { km: 9,  alt: 671, name: 'Retiro / Calle de Alcalá' },
+      { km: 10, alt: 650, name: 'Meta · Paseo de Recoletos (10,000 km)' }
+    ];
+
+    const PRESETS = {
+      marathon: {
+        id: 'marathon',
+        label: 'Maratón Madrid',
+        shortPill: '42,195 KM · MADRID 2027',
+        distanceKm: 42.195,
+        minSec: 7500,   // 02:05:00
+        maxSec: 19800,  // 05:30:00
+        defaultSec: 12600, // 03:30:00
+        quickTimes: [
+          { label: '2:59:59', sec: 10799 },
+          { label: '3:15:00', sec: 11700 },
+          { label: '3:30:00', sec: 12600 },
+          { label: '3:45:00', sec: 13500 },
+          { label: '4:00:00', sec: 14400 },
+          { label: '4:30:00', sec: 16200 }
+        ],
+        milestones: [
+          { km: 0,      label: 'Salida 09:00',       short: 'Salida',   align: 'start' },
+          { km: 7,      label: 'Cota Máx (Km 7)',    short: 'Km 7',     align: 'middle' },
+          { km: 21.097, label: 'Media (Km 21,1)',    short: '21,1K',    align: 'middle' },
+          { km: 25,     label: 'Casa Campo (Km 25)', short: 'Km 25',    align: 'middle' },
+          { km: 33,     label: 'El Muro (Km 33)',    short: 'Km 33',    align: 'middle' },
+          { km: 42.195, label: 'Meta (42,195)',      short: 'Meta',     align: 'end' }
+        ]
+      },
+      half: {
+        id: 'half',
+        label: 'Media Maratón Madrid',
+        shortPill: '21,097 KM · MADRID 2027',
+        distanceKm: 21.097,
+        minSec: 3600,   // 01:00:00
+        maxSec: 10800,  // 03:00:00
+        defaultSec: 6000, // 01:40:00
+        quickTimes: [
+          { label: '1:25:00', sec: 5100 },
+          { label: '1:30:00', sec: 5400 },
+          { label: '1:40:00', sec: 6000 },
+          { label: '1:45:00', sec: 6300 },
+          { label: '1:55:00', sec: 6900 },
+          { label: '2:00:00', sec: 7200 }
+        ],
+        milestones: [
+          { km: 0,      label: 'Salida 09:00',       short: 'Salida', align: 'start' },
+          { km: 7,      label: 'Cota Máx (Km 7)',    short: 'Km 7',   align: 'middle' },
+          { km: 14,     label: 'Puerta Alcalá (14)', short: 'Km 14',  align: 'middle' },
+          { km: 21.097, label: 'Meta (21,097)',      short: 'Meta',   align: 'end' }
+        ]
+      },
+      '10k': {
+        id: '10k',
+        label: '10K Madrid',
+        shortPill: '10,000 KM · MADRID 2027',
+        distanceKm: 10.0,
+        minSec: 1680,   // 00:28:00
+        maxSec: 5100,   // 01:25:00
+        defaultSec: 2700, // 00:45:00
+        quickTimes: [
+          { label: '0:38:00', sec: 2280 },
+          { label: '0:42:00', sec: 2520 },
+          { label: '0:45:00', sec: 2700 },
+          { label: '0:50:00', sec: 3000 },
+          { label: '0:55:00', sec: 3300 },
+          { label: '1:00:00', sec: 3600 }
+        ],
+        milestones: [
+          { km: 0,  label: 'Salida 09:00',        short: 'Salida', align: 'start' },
+          { km: 4,  label: 'Cota Máx (Km 4)',     short: 'Km 4',   align: 'middle' },
+          { km: 8,  label: 'Puerta Alcalá (Km 8)',short: 'Km 8',   align: 'middle' },
+          { km: 10, label: 'Meta (10,0 km)',      short: 'Meta',   align: 'end' }
+        ]
+      },
+      custom: {
+        id: 'custom',
+        label: 'Distancia Personalizada',
+        shortPill: 'PERSONALIZADO · MADRID 2027',
+        distanceKm: 15.0,
+        minSec: 2550,
+        maxSec: 7200,
+        defaultSec: 4500, // 01:15:00
+        quickTimes: [],
+        milestones: []
+      }
+    };
+
+    // =========================================================================
+    // 5. ESTADO DE LA APLICACIÓN
+    // =========================================================================
+    const state = {
+      presetId: 'marathon',
+      distanceKm: 42.195,
+      targetSeconds: 12600, // 03:30:00
+      strategy: 'gap',      // 'gap' | 'even' | 'negative' | 'positive'
+      negPct: -2.5,         // -0.5 a -5.0
+      posPct: 2.5,          // +0.5 a +5.0
+      gapWeight: 100,       // 60 a 120 (%)
+      showPaceCurve: true,
+      tableMode: 'summary', // 'summary' | 'full'
+      gelCarbsGrams: 30     // 25 | 30 | 40
+    };
+
+    let currentPlan = null;
+    let rafPending = false;
+
+    // =========================================================================
+    // 6. UTILIDADES DE FORMATO Y FÍSICA DE CARRERA (GAP)
+    // =========================================================================
+    function clamp(val, min, max) {
+      return Math.min(max, Math.max(min, val));
+    }
+
+    function pad2(n) {
+      return String(Math.floor(Math.abs(n))).padStart(2, '0');
+    }
+
+    function formatHMS(totalSec) {
+      const s = Math.max(0, Math.round(totalSec));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const rem = s % 60;
+      return `${pad2(h)}:${pad2(m)}:${pad2(rem)}`;
+    }
+
+    function formatMS(totalSec) {
+      const s = Math.max(0, Math.round(totalSec));
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${pad2(m)}:${pad2(rem)}`;
+    }
+
+    function formatSignedDelta(sec) {
+      const rounded = Math.round(sec);
+      if (rounded === 0) return '00:00';
+      const sign = rounded > 0 ? '+' : '-';
+      return `${sign}${formatMS(Math.abs(rounded))}`;
+    }
+
+    function formatClock(elapsedSec) {
+      const total = (RACE_START_SEC + Math.round(elapsedSec)) % 86400;
+      return formatHMS(total);
+    }
+
+    function formatKmES(km, decimals = 1) {
+      return km.toFixed(decimals).replace('.', ',');
+    }
+
+    // Curva fisiológica GAP (inspirada en Minetti 2002 / modelo empírico Strava)
+    // grade en decimal (ej. 0.02 = +2 %). Devuelve multiplicador de ritmo (>1 más lento, <1 más rápido).
+    function gradePaceFactor(grade) {
+      const g = clamp(grade, -0.10, 0.12);
+      if (g >= 0) {
+        return 1 + 3.2 * g + 22 * g * g;
+      }
+      return 1 + 2.35 * g + 12 * g * g;
+    }
+
+    function buildCourseNodes(presetId, distKm) {
+      if (presetId === 'marathon') return MADRID_42K_NODES;
+      if (presetId === 'half') return MADRID_21K_NODES;
+      if (presetId === '10k') return MADRID_10K_NODES;
+
+      // Perfil personalizado proporcional basado en el trazado ondulado de Madrid
+      const nodes = [];
+      const whole = Math.floor(distKm);
+      const sampleAt = (u) => {
+        const refKm = u * 42.195;
+        for (let i = 1; i < MADRID_42K_NODES.length; i++) {
+          const a = MADRID_42K_NODES[i - 1];
+          const b = MADRID_42K_NODES[i];
+          if (refKm <= b.km) {
+            const t = (refKm - a.km) / Math.max(0.0001, b.km - a.km);
+            return Math.round(a.alt + (b.alt - a.alt) * t);
+          }
+        }
+        return 650;
+      };
+
+      for (let k = 0; k <= whole; k++) {
+        const u = distKm > 0 ? k / distKm : 0;
+        let name = `Sector Madrid · Km ${k}`;
+        if (k === 0) name = 'Salida · Paseo de la Castellana';
+        else if (k === whole && Math.abs(distKm - whole) < 0.001) name = `Meta (${formatKmES(distKm, 2)} km)`;
+        nodes.push({ km: k, alt: sampleAt(u), name });
+      }
+      if (distKm - whole >= 0.005) {
+        nodes.push({ km: distKm, alt: 650, name: `Meta (${formatKmES(distKm, 2)} km)` });
+      }
+      return nodes;
+    }
+
+    function getMilestones(presetId, distKm, nodes) {
+      if (presetId !== 'custom') return PRESETS[presetId].milestones;
+      let maxNode = nodes[0];
+      nodes.forEach((n) => {
+        if (n.alt > maxNode.alt) maxNode = n;
+      });
+      const halfKm = Number((distKm / 2).toFixed(1));
+      return [
+        { km: 0, label: 'Salida 09:00', short: 'Salida', align: 'start' },
+        { km: maxNode.km, label: `Cota Máx (Km ${formatKmES(maxNode.km, 0)})`, short: `Km ${formatKmES(maxNode.km, 0)}`, align: 'middle' },
+        { km: halfKm, label: `Mitad (${formatKmES(halfKm, 1)} km)`, short: '50 %', align: 'middle' },
+        { km: distKm, label: `Meta (${formatKmES(distKm, 1)} km)`, short: 'Meta', align: 'end' }
+      ];
+    }
+
+    function getIntensityZone(paceSec) {
+      if (paceSec < 225) return { z: 5, label: 'Z5 · Competición Élite / Sub-2h40', sub: 'Ritmo umbral superior' };
+      if (paceSec < 265) return { z: 4, label: 'Z4 · Umbral Competitivo Alto', sub: 'Sub-3h05 / alta exigencia' };
+      if (paceSec < 315) return { z: 3, label: 'Z3 · Ritmo Maratón Aeróbico', sub: 'Objetivo sub-3h40 · eficiente' };
+      if (paceSec < 365) return { z: 2, label: 'Z2 · Resistencia Aeróbica Base', sub: 'Sostenible · quema de grasas' };
+      return { z: 1, label: 'Z1 · Fondo Suave / Acabar Disfrutando', sub: 'Esfuerzo controlado y constante' };
+    }
+
+    // =========================================================================
+    // 7. MOTOR DE CÁLCULO INTEGRAL (SPLITS, GAP, NUTRICIÓN, EL MURO)
+    // =========================================================================
+    function computeRacePlan() {
+      const dist = state.distanceKm;
+      const totalSec = state.targetSeconds;
+      const avgPaceSec = totalSec / dist;
+      const speedKmh = (dist / (totalSec / 3600));
+      const nodes = buildCourseNodes(state.presetId, dist);
+
+      // Construir segmentos kilómetro a kilómetro
+      const segments = [];
+      let gainM = 0;
+      let lossM = 0;
+      let minAlt = Infinity;
+      let maxAlt = -Infinity;
+
+      nodes.forEach((n) => {
+        if (n.alt < minAlt) minAlt = n.alt;
+        if (n.alt > maxAlt) maxAlt = n.alt;
+      });
+
+      for (let i = 1; i < nodes.length; i++) {
+        const a = nodes[i - 1];
+        const b = nodes[i];
+        const lenKm = b.km - a.km;
+        const elevDiff = b.alt - a.alt;
+        if (elevDiff > 0) gainM += elevDiff;
+        else lossM += Math.abs(elevDiff);
+
+        const grade = lenKm > 0 ? elevDiff / (lenKm * 1000) : 0;
+        const midU = ((a.km + b.km) / 2) / dist;
+        const gapMult = gradePaceFactor(grade);
+
+        segments.push({
+          idx: i,
+          startKm: a.km,
+          endKm: b.km,
+          lenKm,
+          startAlt: a.alt,
+          endAlt: b.alt,
+          elevDiff,
+          grade,
+          gradePct: grade * 100,
+          midU,
+          gapMult,
+          name: b.name
+        });
+      }
+
+      // Calcular pesos relativos de ritmo según estrategia
+      const weights = segments.map((seg) => {
+        if (state.strategy === 'even') return 1.0;
+
+        if (state.strategy === 'negative') {
+          const p = Math.abs(state.negPct) / 100;
+          const alpha = (2 * p) / Math.max(0.1, 1 - 0.5 * p);
+          return 1 + alpha * (0.5 - seg.midU);
+        }
+
+        if (state.strategy === 'positive') {
+          const p = Math.abs(state.posPct) / 100;
+          const alpha = (2 * p) / (1 + 0.5 * p);
+          return 1 - alpha * (0.5 - seg.midU);
+        }
+
+        // Estrategia GAP (esfuerzo metabólico constante según pendiente real)
+        const wFactor = state.gapWeight / 100;
+        return 1 + (seg.gapMult - 1) * wFactor;
+      });
+
+      // Normalizar para que la suma de tiempos coincida exactamente con totalSec
+      let weightedDistSum = 0;
+      let rawGapDistSum = 0;
+      for (let i = 0; i < segments.length; i++) {
+        weightedDistSum += segments[i].lenKm * weights[i];
+        rawGapDistSum += segments[i].lenKm * segments[i].gapMult;
+      }
+
+      const basePace = totalSec / weightedDistSum;
+      let cumSec = 0;
+
+      segments.forEach((seg, i) => {
+        seg.paceSec = basePace * weights[i];
+        seg.timeSec = seg.paceSec * seg.lenKm;
+        seg.startCumSec = cumSec;
+        cumSec += seg.timeSec;
+        seg.endCumSec = cumSec;
+        seg.paceDeltaSec = seg.paceSec - avgPaceSec;
+      });
+
+      // Función de interpolación en cualquier km exacto
+      function sampleAtKm(km) {
+        const clamped = clamp(km, 0, dist);
+        if (clamped <= 0) {
+          const first = segments[0];
+          return {
+            km: 0,
+            alt: nodes[0].alt,
+            gradePct: first ? first.gradePct : 0,
+            paceSec: first ? first.paceSec : avgPaceSec,
+            cumSec: 0,
+            clock: formatClock(0),
+            sector: nodes[0].name
+          };
+        }
+        for (let i = 0; i < segments.length; i++) {
+          const s = segments[i];
+          if (clamped <= s.endKm + 1e-6 || i === segments.length - 1) {
+            const frac = clamp((clamped - s.startKm) / Math.max(1e-6, s.lenKm), 0, 1);
+            const alt = s.startAlt + (s.endAlt - s.startAlt) * frac;
+            const cSec = s.startCumSec + s.timeSec * frac;
+            return {
+              km: clamped,
+              alt,
+              gradePct: s.gradePct,
+              paceSec: s.paceSec,
+              cumSec: cSec,
+              clock: formatClock(cSec),
+              sector: s.name
+            };
+          }
+        }
+        return null;
+      }
+
+      // 1.ª vs 2.ª Media
+      const halfKm = dist / 2;
+      const halfSample = sampleAtKm(halfKm);
+      const half1Sec = halfSample.cumSec;
+      const half2Sec = totalSec - half1Sec;
+      const diffSplitSec = half2Sec - half1Sec; // negativo = negative split
+
+      // GAP equivalente en llano
+      const gapEquivPaceSec = totalSec / rawGapDistSum;
+      const gapEquivTotalSec = gapEquivPaceSec * dist;
+      const elevPenaltySec = totalSec - gapEquivTotalSec;
+
+      // Nutrición, Hidratación y Cafeína
+      const durationHours = totalSec / 3600;
+      const nutrition = computeNutrition(dist, durationHours, avgPaceSec, sampleAtKm);
+
+      // Simulador El Muro (últimos 7,195 km en maratón o último ~17% en otras distancias)
+      const wallStartKm = state.presetId === 'marathon' ? 35 : Number((dist * 0.80).toFixed(1));
+      const wallLenKm = Math.max(0.5, dist - wallStartKm);
+      const wallStartSample = sampleAtKm(wallStartKm);
+      const evenAtWallStart = avgPaceSec * wallStartKm;
+      const bankAtWallStartSec = evenAtWallStart - wallStartSample.cumSec; // >0 vas por delante del ritmo medio
+
+      const impact10Sec = wallLenKm * 10;
+      const impact20Sec = wallLenKm * 20;
+      const cushionPerKm10 = impact10Sec / Math.max(1, wallStartKm);
+      const cushionPerKm20 = impact20Sec / Math.max(1, wallStartKm);
+
+      return {
+        dist,
+        totalSec,
+        avgPaceSec,
+        speedKmh,
+        nodes,
+        segments,
+        gainM: Math.round(gainM),
+        lossM: Math.round(lossM),
+        minAlt,
+        maxAlt,
+        milestones: getMilestones(state.presetId, dist, nodes),
+        sampleAtKm,
+        halfKm,
+        half1Sec,
+        half2Sec,
+        diffSplitSec,
+        gapEquivPaceSec,
+        gapEquivTotalSec,
+        elevPenaltySec,
+        nutrition,
+        wall: {
+          startKm: wallStartKm,
+          lenKm: wallLenKm,
+          startCumSec: wallStartSample.cumSec,
+          bankSec: bankAtWallStartSec,
+          impact10Sec,
+          impact20Sec,
+          finish10Sec: totalSec + impact10Sec,
+          finish20Sec: totalSec + impact20Sec,
+          cushionPerKm10,
+          cushionPerKm20
+        }
+      };
+    }
+
+    function computeNutrition(dist, durationHours, avgPaceSec, sampleAtKm) {
+      // Para carreras cortas (< 1h15 / 10K)
+      if (dist <= 10.5 || durationHours < 1.1) {
+        return {
+          isShort: true,
+          choRate: 0,
+          totalCho: 0,
+          gelCount: 0,
+          intervalMin: 0,
+          gels: [],
+          fluidRateMl: 350,
+          totalFluidL: Number((0.35 * durationHours).toFixed(2)),
+          sodiumRateMg: 300,
+          totalSodiumMg: Math.round(300 * durationHours),
+          caffeineKm: null,
+          caffeineClock: 'Pre-salida (08:15)',
+          caffeineText: 'En un 10K no necesitas geles durante la carrera. Si toleras cafeína, toma 100–150 mg unos 45 min antes de la salida (08:15 h) y solo agua si hace calor en el Km 5.'
+        };
+      }
+
+      // Objetivo 60–80 g/h según intensidad/duración
+      let choRate = 70;
+      if (dist >= 35) {
+        if (durationHours <= 3.15) choRate = 80;
+        else if (durationHours <= 3.65) choRate = 72;
+        else if (durationHours <= 4.25) choRate = 65;
+        else choRate = 60;
+      } else {
+        // Media maratón o personalizada 11–34 km
+        choRate = durationHours <= 1.6 ? 60 : 65;
+      }
+
+      const totalCho = Math.round(choRate * durationHours);
+      // Descontar últimos ~15 min donde ya no da tiempo a absorber otro gel
+      const fuelingHours = Math.max(0.5, durationHours - 0.25);
+      const rawCount = Math.max(1, Math.round((choRate * fuelingHours) / state.gelCarbsGrams));
+      const gelCount = dist >= 35 ? clamp(rawCount, 4, 10) : clamp(rawCount, 1, 5);
+
+      // Puntos óptimos sincronizados con los avituallamientos de Madrid (5, 7.5, 10, 12.5, 15, 17.5, 20, 22.5, 25, 27.5, 30, 32.5, 35, 37.5)
+      const gelKms = [];
+      if (state.presetId === 'marathon' && gelCount === 5) {
+        gelKms.push(7, 14, 21, 28, 35);
+      } else if (state.presetId === 'marathon' && gelCount === 6) {
+        gelKms.push(6, 12, 18, 24, 30, 35);
+      } else if (state.presetId === 'marathon' && gelCount === 7) {
+        gelKms.push(5, 10, 15, 20, 25, 30, 35);
+      } else if (state.presetId === 'marathon' && gelCount === 8) {
+        gelKms.push(5, 10, 15, 20, 24, 28, 32, 36);
+      } else {
+        const lastGelKm = Math.max(4, dist - Math.min(7, dist * 0.17));
+        const step = lastGelKm / gelCount;
+        for (let i = 1; i <= gelCount; i++) {
+          gelKms.push(Math.max(4, Math.round(step * i)));
+        }
+      }
+
+      // Identificar gel de cafeína más cercano a Km 28 (maratón) o al 65 % del recorrido
+      const targetCafKm = state.presetId === 'marathon' ? 28 : Math.round(dist * 0.65);
+      let cafIdx = -1;
+      let bestDist = Infinity;
+      gelKms.forEach((km, idx) => {
+        const d = Math.abs(km - targetCafKm);
+        if (d < bestDist) {
+          bestDist = d;
+          cafIdx = idx;
+        }
+      });
+
+      const gels = gelKms.map((km, idx) => {
+        const sample = sampleAtKm(km);
+        return {
+          index: idx + 1,
+          km,
+          cumSec: sample.cumSec,
+          clock: sample.clock,
+          hasCaffeine: idx === cafIdx
+        };
+      });
+
+      const intervalMin = Math.round((durationHours * 60) / (gelCount + 1));
+      const fluidRateMl = avgPaceSec < 270 ? 650 : (avgPaceSec < 320 ? 600 : 520);
+      const totalFluidL = Number(((fluidRateMl / 1000) * durationHours).toFixed(2));
+      const sodiumRateMg = avgPaceSec < 270 ? 680 : (avgPaceSec < 320 ? 600 : 520);
+      const totalSodiumMg = Math.round(sodiumRateMg * durationHours);
+
+      const cafGel = gels[cafIdx];
+      const caffeineText = state.presetId === 'marathon'
+        ? `Programa el gel con cafeína (75–100 mg) en el Km ${cafGel.km} (~${cafGel.clock.slice(0, 5)} h, Casa de Campo): su pico de absorción (~35–45 min) coincidirá con la subida final desde Puente de Segovia, Ronda de Segovia y Paseo del Prado (Km 33–42).`
+        : `Programa el gel con cafeína (75–100 mg) en el Km ${cafGel.km} (~${cafGel.clock.slice(0, 5)} h) para reforzar el tramo decisivo final hacia Paseo de Recoletos.`;
+
+      return {
+        isShort: false,
+        choRate,
+        totalCho,
+        gelCount,
+        intervalMin,
+        gels,
+        fluidRateMl,
+        totalFluidL,
+        sodiumRateMg,
+        totalSodiumMg,
+        caffeineKm: cafGel ? cafGel.km : null,
+        caffeineClock: cafGel ? `Km ${cafGel.km} · ~${cafGel.clock.slice(0, 5)} h` : 'Opcional',
+        caffeineText
+      };
+    }
+
+    // =========================================================================
+    // 8. RENDERIZADO DEL PERFIL ALTIMÉTRICO SVG VECTORIAL PURO
+    // =========================================================================
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const CHART = {
+      w: 920,
+      h: 315,
+      padL: 48,
+      padR: 26,
+      padT: 38,
+      padB: 40
+    };
+    CHART.innerW = CHART.w - CHART.padL - CHART.padR;
+    CHART.innerH = CHART.h - CHART.padT - CHART.padB;
+
+    const elevSvg = document.getElementById('elevSvg');
+    const elevStage = document.getElementById('elevStage');
+    const scrubHud = document.getElementById('scrubHud');
+
+    let svgCrosshairLine = null;
+    let svgCrosshairDot = null;
+    let svgCrosshairPaceDot = null;
+    let svgBoundsCache = null;
+
+    function slopeColor(gradePct) {
+      if (gradePct <= -0.8) return '#10b981';
+      if (gradePct < 0.8) return '#6366f1';
+      if (gradePct <= 2.0) return '#f59e0b';
+      return '#f43f5e';
+    }
+
+    function renderElevationSvg(plan) {
+      const { dist, nodes, segments, minAlt, maxAlt, milestones } = plan;
+      const altPad = 14;
+      const yMin = Math.floor((minAlt - altPad) / 10) * 10;
+      const yMax = Math.ceil((maxAlt + altPad) / 10) * 10;
+      const altSpan = Math.max(20, yMax - yMin);
+
+      const xOf = (km) => CHART.padL + (km / dist) * CHART.innerW;
+      const yOfAlt = (alt) => CHART.padT + CHART.innerH - ((alt - yMin) / altSpan) * CHART.innerH;
+
+      // Rango de ritmos para la curva de estrategia (arriba = más rápido, abajo = más lento)
+      let minPace = Infinity;
+      let maxPace = -Infinity;
+      segments.forEach((s) => {
+        if (s.paceSec < minPace) minPace = s.paceSec;
+        if (s.paceSec > maxPace) maxPace = s.paceSec;
+      });
+      const paceCenter = plan.avgPaceSec;
+      const paceHalfSpan = Math.max(22, Math.max(maxPace - paceCenter, paceCenter - minPace) * 1.35);
+      const yOfPace = (pSec) => {
+        // Más rápido (menor pSec) más arriba en la banda superior-media del gráfico
+        const norm = clamp((pSec - (paceCenter - paceHalfSpan)) / (2 * paceHalfSpan), 0, 1);
+        return CHART.padT + 18 + norm * (CHART.innerH * 0.62);
+      };
+
+      // Guardar mapeadores para el scrubbing a 60 FPS
+      svgBoundsCache = { dist, xOf, yOfAlt, yOfPace };
+
+      // Degradado horizontal dinámico según pendiente de cada sector
+      const stopsHtml = segments.map((seg) => {
+        const pct = (((seg.startKm + seg.endKm) / 2) / dist) * 100;
+        return `<stop offset="${pct.toFixed(2)}%" stop-color="${slopeColor(seg.gradePct)}"/>`;
+      }).join('');
+
+      // Camino de altitud (área + línea)
+      const pts = nodes.map((n) => `${xOf(n.km).toFixed(1)},${yOfAlt(n.alt).toFixed(1)}`);
+      const linePath = `M ${pts.join(' L ')}`;
+      const baseY = (CHART.padT + CHART.innerH).toFixed(1);
+      const areaPath = `${linePath} L ${xOf(dist).toFixed(1)},${baseY} L ${xOf(0).toFixed(1)},${baseY} Z`;
+
+      // Curva de ritmo objetivo
+      let pacePath = '';
+      if (state.showPaceCurve && segments.length > 0) {
+        const pacePts = [];
+        pacePts.push(`${xOf(0).toFixed(1)},${yOfPace(segments[0].paceSec).toFixed(1)}`);
+        segments.forEach((s) => {
+          const midKm = (s.startKm + s.endKm) / 2;
+          pacePts.push(`${xOf(midKm).toFixed(1)},${yOfPace(s.paceSec).toFixed(1)}`);
+        });
+        pacePts.push(`${xOf(dist).toFixed(1)},${yOfPace(segments[segments.length - 1].paceSec).toFixed(1)}`);
+        pacePath = `M ${pacePts.join(' L ')}`;
+      }
+
+      // Rejilla horizontal (altitud)
+      const ySteps = 4;
+      let gridHtml = '';
+      for (let i = 0; i <= ySteps; i++) {
+        const val = Math.round(yMin + (altSpan / ySteps) * i);
+        const y = yOfAlt(val).toFixed(1);
+        gridHtml += `<line class="svg-grid-line" x1="${CHART.padL}" y1="${y}" x2="${CHART.w - CHART.padR}" y2="${y}"/>`;
+        gridHtml += `<text class="svg-axis-label" x="${CHART.padL - 8}" y="${Number(y) + 3.5}" text-anchor="end">${val}m</text>`;
+      }
+
+      // Rejilla vertical (distancia)
+      const kmStep = dist >= 30 ? 5 : (dist >= 15 ? 3 : 2);
+      for (let km = 0; km <= dist; km += kmStep) {
+        const x = xOf(km).toFixed(1);
+        gridHtml += `<line class="svg-grid-line" x1="${x}" y1="${CHART.padT}" x2="${x}" y2="${baseY}" opacity="0.55"/>`;
+        gridHtml += `<text class="svg-axis-label" x="${x}" y="${CHART.h - 14}" text-anchor="middle">${km === 0 ? '0 km' : km}</text>`;
+      }
+      if (dist % kmStep > 1.2) {
+        const xEnd = xOf(dist).toFixed(1);
+        gridHtml += `<text class="svg-axis-label" x="${xEnd}" y="${CHART.h - 14}" text-anchor="end">${formatKmES(dist, dist % 1 === 0 ? 0 : 1)}</text>`;
+      }
+
+      // Hitos críticos del recorrido
+      let milestonesHtml = '';
+      milestones.forEach((m, idx) => {
+        const sample = plan.sampleAtKm(m.km);
+        const mx = xOf(m.km);
+        const my = yOfAlt(sample.alt);
+        const labelY = idx % 2 === 0 ? 15 : 27;
+        const anchor = m.align || 'middle';
+        const dotColor = m.km === 33 ? '#f43f5e' : (m.km === 7 ? '#f59e0b' : (m.km === 0 || m.km === dist ? '#10b981' : '#818cf8'));
+
+        milestonesHtml += `
+          <g class="svg-milestone">
+            <line class="svg-milestone-stem" x1="${mx.toFixed(1)}" y1="${labelY + 4}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}"/>
+            <circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="4" fill="${dotColor}" stroke="var(--bg-color)" stroke-width="1.8"/>
+            <text class="svg-milestone-label" x="${mx.toFixed(1)}" y="${labelY}" text-anchor="${anchor}">${m.label}</text>
+          </g>
+        `;
+      });
+
+      elevSvg.innerHTML = `
+        <defs>
+          <linearGradient id="elevSlopeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            ${stopsHtml}
+          </linearGradient>
+          <linearGradient id="elevVertFade" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.42"/>
+            <stop offset="82%" stop-color="#ffffff" stop-opacity="0.10"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.01"/>
+          </linearGradient>
+          <mask id="elevAreaMask">
+            <rect x="${CHART.padL}" y="${CHART.padT}" width="${CHART.innerW}" height="${CHART.innerH}" fill="url(#elevVertFade)"/>
+          </mask>
+        </defs>
+
+        <g>${gridHtml}</g>
+
+        <path d="${areaPath}" fill="url(#elevSlopeGrad)" mask="url(#elevAreaMask)"/>
+        <path d="${linePath}" fill="none" stroke="url(#elevSlopeGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        ${pacePath ? `<path d="${pacePath}" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="5 4" stroke-linecap="round" opacity="0.88"/>` : ''}
+
+        <g>${milestonesHtml}</g>
+
+        <!-- Crosshair interactivo -->
+        <g id="svgCrosshair" style="opacity:0;pointer-events:none;">
+          <line id="svgCrosshairLine" x1="0" y1="${CHART.padT}" x2="0" y2="${baseY}" stroke="var(--text-primary)" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.72"/>
+          <circle id="svgCrosshairPaceDot" cx="0" cy="0" r="3.6" fill="#38bdf8" stroke="var(--bg-color)" stroke-width="1.5" style="display:${state.showPaceCurve ? 'inline' : 'none'};"/>
+          <circle id="svgCrosshairDot" cx="0" cy="0" r="5.2" fill="#ffffff" stroke="#6366f1" stroke-width="2.4"/>
+        </g>
+      `;
+
+      svgCrosshairLine = document.getElementById('svgCrosshairLine');
+      svgCrosshairDot = document.getElementById('svgCrosshairDot');
+      svgCrosshairPaceDot = document.getElementById('svgCrosshairPaceDot');
+    }
+
+    // Scrubbing ratón + táctil en el SVG
+    const scrubKmEl = document.getElementById('scrubKm');
+    const scrubGradeEl = document.getElementById('scrubGrade');
+    const scrubSectorEl = document.getElementById('scrubSector');
+    const scrubAltEl = document.getElementById('scrubAlt');
+    const scrubPaceEl = document.getElementById('scrubPace');
+    const scrubCumEl = document.getElementById('scrubCum');
+    const scrubClockEl = document.getElementById('scrubClock');
+
+    function updateScrubFromClientX(clientX) {
+      if (!currentPlan || !svgBoundsCache) return;
+      const rect = elevSvg.getBoundingClientRect();
+      if (rect.width <= 0) return;
+
+      const svgX = ((clientX - rect.left) / rect.width) * CHART.w;
+      const relX = clamp((svgX - CHART.padL) / CHART.innerW, 0, 1);
+      const km = relX * svgBoundsCache.dist;
+      const sample = currentPlan.sampleAtKm(km);
+      if (!sample) return;
+
+      const cx = svgBoundsCache.xOf(sample.km);
+      const cy = svgBoundsCache.yOfAlt(sample.alt);
+      const py = svgBoundsCache.yOfPace(sample.paceSec);
+
+      const group = document.getElementById('svgCrosshair');
+      if (group && svgCrosshairLine && svgCrosshairDot) {
+        group.style.opacity = '1';
+        svgCrosshairLine.setAttribute('x1', cx.toFixed(1));
+        svgCrosshairLine.setAttribute('x2', cx.toFixed(1));
+        svgCrosshairDot.setAttribute('cx', cx.toFixed(1));
+        svgCrosshairDot.setAttribute('cy', cy.toFixed(1));
+        svgCrosshairDot.setAttribute('stroke', slopeColor(sample.gradePct));
+        if (svgCrosshairPaceDot) {
+          svgCrosshairPaceDot.setAttribute('cx', cx.toFixed(1));
+          svgCrosshairPaceDot.setAttribute('cy', py.toFixed(1));
+        }
+      }
+
+      // Actualizar HUD flotante
+      scrubKmEl.textContent = `Km ${formatKmES(sample.km, 1)}`;
+      const gSign = sample.gradePct > 0.05 ? '+' : '';
+      scrubGradeEl.textContent = `${gSign}${sample.gradePct.toFixed(1).replace('.', ',')} %`;
+      const gCol = slopeColor(sample.gradePct);
+      scrubGradeEl.style.color = gCol;
+      scrubGradeEl.style.backgroundColor = `${gCol}22`;
+      scrubSectorEl.textContent = sample.sector;
+      scrubAltEl.textContent = `${Math.round(sample.alt)} m`;
+      scrubPaceEl.textContent = `${formatMS(sample.paceSec)} /km`;
+      scrubCumEl.textContent = formatHMS(sample.cumSec);
+      scrubClockEl.textContent = sample.clock;
+
+      // Posicionar HUD sin salirse de los bordes
+      const stageRect = elevStage.getBoundingClientRect();
+      const hudWidth = scrubHud.offsetWidth || 220;
+      const cursorStageX = clientX - stageRect.left;
+      let leftPos = cursorStageX + 16;
+      if (leftPos + hudWidth > stageRect.width - 10) {
+        leftPos = Math.max(10, cursorStageX - hudWidth - 16);
+      }
+      scrubHud.style.left = `${leftPos}px`;
+      scrubHud.classList.add('is-visible');
+    }
+
+    function hideScrub() {
+      const group = document.getElementById('svgCrosshair');
+      if (group) group.style.opacity = '0';
+      scrubHud.classList.remove('is-visible');
+    }
+
+    elevSvg.addEventListener('pointermove', (e) => {
+      updateScrubFromClientX(e.clientX);
+    });
+    elevSvg.addEventListener('pointerdown', (e) => {
+      updateScrubFromClientX(e.clientX);
+    });
+    elevSvg.addEventListener('pointerleave', hideScrub);
+    elevSvg.addEventListener('touchmove', (e) => {
+      if (e.touches && e.touches.length > 0) {
+        updateScrubFromClientX(e.touches[0].clientX);
+      }
+    }, { passive: true });
+
+    // =========================================================================
+    // 9. RENDERIZADO DE TABLA, NUTRICIÓN, EL MURO Y CONTROLES
+    // =========================================================================
+    const splitsTbody = document.getElementById('splitsTbody');
+    const thSplitCol = document.getElementById('thSplitCol');
+
+    function gradeHtml(elevDiff, gradePct) {
+      const signE = elevDiff > 0 ? '+' : '';
+      const signG = gradePct > 0.05 ? '+' : '';
+      let cls = 'grade-flat';
+      if (gradePct > 2.0) cls = 'grade-steep';
+      else if (gradePct >= 0.8) cls = 'grade-up';
+      else if (gradePct <= -0.8) cls = 'grade-down';
+      return `<span class="${cls}">${signE}${Math.round(elevDiff)} m (${signG}${gradePct.toFixed(1).replace('.', ',')} %)</span>`;
+    }
+
+    function renderSplitsTable(plan) {
+      const { dist, segments, nutrition, sampleAtKm } = plan;
+      const gelMap = new Map();
+      nutrition.gels.forEach((g) => gelMap.set(g.km, g));
+
+      const rows = [];
+
+      if (state.tableMode === 'summary') {
+        thSplitCol.textContent = 'Parcial tramo';
+        const checkpoints = [];
+        if (state.presetId === 'marathon') {
+          checkpoints.push(5, 10, 15, 20, 21.097, 25, 30, 35, 40, 42.195);
+        } else if (state.presetId === 'half') {
+          checkpoints.push(5, 10, 15, 20, 21.097);
+        } else if (state.presetId === '10k') {
+          checkpoints.push(2, 4, 5, 7, 8, 10);
+        } else {
+          const step = dist >= 25 ? 5 : (dist >= 12 ? 3 : 2);
+          for (let k = step; k < dist - 0.5; k += step) checkpoints.push(k);
+          const half = Number((dist / 2).toFixed(1));
+          if (!checkpoints.some((c) => Math.abs(c - half) < 0.8)) checkpoints.push(half);
+          checkpoints.push(dist);
+          checkpoints.sort((a, b) => a - b);
+        }
+
+        let prevKm = 0;
+        let prevCum = 0;
+        let prevAlt = plan.nodes[0].alt;
+
+        checkpoints.forEach((km) => {
+          const s = sampleAtKm(km);
+          const segLen = km - prevKm;
+          const segTime = s.cumSec - prevCum;
+          const segPace = segLen > 0 ? segTime / segLen : plan.avgPaceSec;
+          const elevDiff = s.alt - prevAlt;
+          const gradePct = segLen > 0 ? (elevDiff / (segLen * 1000)) * 100 : 0;
+
+          let badges = '';
+          const isHalf = Math.abs(km - 21.097) < 0.05 && state.presetId === 'marathon';
+          const isMeta = Math.abs(km - dist) < 0.01;
+          const isMilestone = isHalf || isMeta || (state.presetId === 'marathon' && (km === 25 || km === 35));
+          if (isHalf) badges += '<span class="micro-badge mb-hito">MEDIA</span>';
+          if (isMeta) badges += '<span class="micro-badge mb-hito">META</span>';
+
+          // Geles dentro de este bloque
+          const blockGels = nutrition.gels.filter((g) => g.km > prevKm && g.km <= km);
+          blockGels.forEach((g) => {
+            badges += g.hasCaffeine
+              ? `<span class="micro-badge mb-caf">⚡ Caf Km ${g.km}</span>`
+              : `<span class="micro-badge mb-gel">Gel Km ${g.km}</span>`;
+          });
+
+          const sectorName = isHalf
+            ? 'Calle Mayor · Paso Media Maratón'
+            : (isMeta ? `Meta · Paseo de Recoletos (${formatKmES(dist, dist % 1 === 0 ? 0 : 3)} km)` : s.sector);
+
+          const kmStr = km % 1 === 0 ? `${km}` : formatKmES(km, km === 42.195 || km === 21.097 ? (km === 21.097 && isHalf ? 1 : 3) : 1);
+          const delta = segPace - plan.avgPaceSec;
+          const deltaStr = Math.abs(delta) < 0.5 ? '' : `${delta > 0 ? '+' : ''}${Math.round(delta)}s`;
+
+          rows.push(`
+            <tr class="${isMilestone ? 'is-milestone' : ''}">
+              <td class="td-km">Km ${kmStr}</td>
+              <td class="td-sector">${sectorName}${badges ? `<span class="sector-badges">${badges}</span>` : ''}</td>
+              <td class="is-num">${gradeHtml(elevDiff, gradePct)}</td>
+              <td class="is-num"><span class="pace-cell">${formatMS(segPace)}</span><span class="pace-delta">${deltaStr}</span></td>
+              <td class="is-num mono">${formatHMS(segTime)}</td>
+              <td class="is-num mono" style="color:var(--text-primary);font-weight:700;">${formatHMS(s.cumSec)}</td>
+              <td class="is-num mono">${s.clock}</td>
+            </tr>
+          `);
+
+          prevKm = km;
+          prevCum = s.cumSec;
+          prevAlt = s.alt;
+        });
+      } else {
+        thSplitCol.textContent = 'Parcial 5K / Km';
+        let last5kCum = 0;
+
+        segments.forEach((seg) => {
+          const isWhole5 = seg.endKm % 5 === 0 && seg.endKm > 0;
+          const isMeta = Math.abs(seg.endKm - dist) < 0.005;
+          const isHito = state.presetId === 'marathon' && (seg.endKm === 7 || seg.endKm === 21 || seg.endKm === 25 || seg.endKm === 33 || isMeta);
+
+          let badges = '';
+          const gel = gelMap.get(Math.round(seg.endKm));
+          if (gel && Math.abs(seg.endKm - gel.km) < 0.3) {
+            badges += gel.hasCaffeine
+              ? '<span class="micro-badge mb-caf">⚡ GEL CAF</span>'
+              : `<span class="micro-badge mb-gel">GEL #${gel.index}</span>`;
+          }
+          if (state.presetId === 'marathon' && seg.endKm === 7) badges += '<span class="micro-badge mb-hito">COTA MÁX</span>';
+          if (state.presetId === 'marathon' && seg.endKm === 33) badges += '<span class="micro-badge mb-caf">EL MURO</span>';
+          if (isMeta) badges += '<span class="micro-badge mb-hito">META</span>';
+
+          let splitCell = formatMS(seg.timeSec);
+          if (isWhole5) {
+            const split5k = seg.endCumSec - last5kCum;
+            last5kCum = seg.endCumSec;
+            splitCell = `<strong style="color:var(--sky-text);">${formatMS(split5k)}</strong> <span style="color:var(--text-muted);font-size:0.68rem;">(5K)</span>`;
+          }
+
+          const delta = seg.paceDeltaSec;
+          const deltaStr = Math.abs(delta) < 0.5 ? '' : `${delta > 0 ? '+' : ''}${Math.round(delta)}s`;
+          const kmLabel = isMeta && seg.endKm % 1 !== 0 ? formatKmES(seg.endKm, 3) : `${Math.round(seg.endKm)}`;
+
+          rows.push(`
+            <tr class="${isHito ? 'is-milestone' : ''}">
+              <td class="td-km">Km ${kmLabel}</td>
+              <td class="td-sector">${seg.name}${badges ? `<span class="sector-badges">${badges}</span>` : ''}</td>
+              <td class="is-num">${gradeHtml(seg.elevDiff, seg.gradePct)}</td>
+              <td class="is-num"><span class="pace-cell">${formatMS(seg.paceSec)}</span><span class="pace-delta">${deltaStr}</span></td>
+              <td class="is-num mono">${splitCell}</td>
+              <td class="is-num mono" style="color:var(--text-primary);font-weight:700;">${formatHMS(seg.endCumSec)}</td>
+              <td class="is-num mono">${formatClock(seg.endCumSec)}</td>
+            </tr>
+          `);
+        });
+      }
+
+      splitsTbody.innerHTML = rows.join('');
+    }
+
+    function renderNutritionCard(plan) {
+      const n = plan.nutrition;
+      const fuelSummaryPill = document.getElementById('fuelSummaryPill');
+      const choRateValue = document.getElementById('choRateValue');
+      const choBarFill = document.getElementById('choBarFill');
+      const choRangeTag = document.getElementById('choRangeTag');
+      const gelFormulaSub = document.getElementById('gelFormulaSub');
+      const gelCountValue = document.getElementById('gelCountValue');
+      const gelScheduleChips = document.getElementById('gelScheduleChips');
+      const hydrationValue = document.getElementById('hydrationValue');
+      const sodiumValue = document.getElementById('sodiumValue');
+      const aidNoteValue = document.getElementById('aidNoteValue');
+      const caffeineKmTag = document.getElementById('caffeineKmTag');
+      const caffeineDesc = document.getElementById('caffeineDesc');
+
+      if (n.isShort) {
+        fuelSummaryPill.textContent = '0 GELES · HIDRATACIÓN';
+        choRateValue.textContent = 'No requiere geles en carrera';
+        choBarFill.style.width = '18%';
+        choRangeTag.textContent = '< 1h10';
+        gelFormulaSub.textContent = 'Depósitos de glucógeno suficientes para 10K';
+        gelCountValue.textContent = '0 geles';
+        gelScheduleChips.innerHTML = '<span class="gel-chip">Solo agua ligera en Km 5 si hace calor</span>';
+      } else {
+        fuelSummaryPill.textContent = `${n.gelCount} GELES · ${n.choRate} G/H`;
+        choRateValue.textContent = `${n.choRate} g/h · ${n.totalCho} g total`;
+        const barPct = clamp(Math.round(((n.choRate - 40) / 50) * 100), 35, 100);
+        choBarFill.style.width = `${barPct}%`;
+        choRangeTag.textContent = '60–80 g/h';
+        gelFormulaSub.textContent = `Geles de ${state.gelCarbsGrams} g CHO · cada ~${n.intervalMin} min`;
+        gelCountValue.textContent = `${n.gelCount} ${n.gelCount === 1 ? 'gel' : 'geles'} (${n.gelCount * state.gelCarbsGrams} g)`;
+
+        gelScheduleChips.innerHTML = n.gels.map((g) => `
+          <span class="gel-chip${g.hasCaffeine ? ' is-caf' : ''}">
+            <span>${g.hasCaffeine ? '⚡ ' : ''}Km ${g.km}${g.hasCaffeine ? ' Caf' : ''}</span>
+            <span class="gel-chip-time">${g.clock.slice(0, 5)}</span>
+          </span>
+        `).join('');
+      }
+
+      hydrationValue.textContent = `${n.fluidRateMl} ml/h · ${String(n.totalFluidL).replace('.', ',')} L`;
+      sodiumValue.textContent = `Sodio: ${n.sodiumRateMg} mg/h (~${n.totalSodiumMg.toLocaleString('es-ES')} mg total)`;
+      aidNoteValue.textContent = n.isShort ? 'Enjuague / sorbo en Km 5' : '150–200 ml cada avituallamiento';
+      caffeineKmTag.textContent = n.caffeineClock;
+      caffeineDesc.textContent = n.caffeineText;
+    }
+
+    function renderWallCard(plan) {
+      const { dist, halfKm, half1Sec, half2Sec, diffSplitSec, gapEquivPaceSec, gapEquivTotalSec, elevPenaltySec, gainM, wall } = plan;
+
+      const riskProfilePill = document.getElementById('riskProfilePill');
+      const diffSplitValue = document.getElementById('diffSplitValue');
+      const half1Label = document.getElementById('half1Label');
+      const half2Label = document.getElementById('half2Label');
+      const half1Time = document.getElementById('half1Time');
+      const half2Time = document.getElementById('half2Time');
+      const half1Pace = document.getElementById('half1Pace');
+      const half2Pace = document.getElementById('half2Pace');
+      const splitBarH1 = document.getElementById('splitBarH1');
+      const splitBarH2 = document.getElementById('splitBarH2');
+
+      const gapEquivPace = document.getElementById('gapEquivPace');
+      const gapEquivTime = document.getElementById('gapEquivTime');
+      const gapElevCost = document.getElementById('gapElevCost');
+
+      const wallSimTitle = document.getElementById('wallSimTitle');
+      const km35BufferBadge = document.getElementById('km35BufferBadge');
+      const wall10Finish = document.getElementById('wall10Finish');
+      const wall10Detail = document.getElementById('wall10Detail');
+      const wall20Finish = document.getElementById('wall20Finish');
+      const wall20Detail = document.getElementById('wall20Detail');
+      const wallVerdictTag = document.getElementById('wallVerdictTag');
+      const wallVerdictDesc = document.getElementById('wallVerdictDesc');
+
+      // Differential Split
+      const diffStr = formatSignedDelta(diffSplitSec);
+      const diffDesc = diffSplitSec < -5 ? 'Negative' : (diffSplitSec > 5 ? 'Positive' : 'Even');
+      diffSplitValue.textContent = `${diffStr} (${diffDesc})`;
+      diffSplitValue.className = `metric-value ${diffSplitSec < -5 ? 'is-ok' : (diffSplitSec > 60 ? 'is-amber' : 'is-sky')}`;
+
+      half1Label.textContent = `1.ª Mitad (0–${formatKmES(halfKm, 1)} km)`;
+      half2Label.textContent = `2.ª Mitad (${formatKmES(halfKm, 1)}–${formatKmES(dist, 1)} km)`;
+      half1Time.textContent = formatHMS(half1Sec);
+      half2Time.textContent = formatHMS(half2Sec);
+      half1Pace.textContent = `${formatMS(half1Sec / halfKm)} /km · ${formatClock(half1Sec)}`;
+      half2Pace.textContent = `${formatMS(half2Sec / (dist - halfKm))} /km · ${formatClock(plan.totalSec)}`;
+
+      const p1 = (half1Sec / plan.totalSec) * 100;
+      splitBarH1.style.width = `${p1.toFixed(1)}%`;
+      splitBarH2.style.width = `${(100 - p1).toFixed(1)}%`;
+
+      // GAP Equivalente
+      gapEquivPace.textContent = `${formatMS(gapEquivPaceSec)} /km GAP`;
+      gapEquivTime.textContent = `Equivale a ${formatHMS(gapEquivTotalSec)} en circuito llano (0 m D+)`;
+      gapElevCost.textContent = `Coste desnivel (+${gainM} m D+): +${formatMS(Math.max(0, elevPenaltySec))}`;
+
+      // Simulador El Muro
+      wallSimTitle.textContent = `Simulador subida final (Km ${formatKmES(wall.startKm, wall.startKm % 1 === 0 ? 0 : 1)} → ${formatKmES(dist, 1)})`;
+      km35BufferBadge.textContent = `Paso Km ${formatKmES(wall.startKm, 0)}: ${formatHMS(wall.startCumSec)}`;
+
+      wall10Finish.textContent = formatHMS(wall.finish10Sec);
+      wall10Detail.textContent = `+${formatMS(wall.impact10Sec)} · Colchón previo: -${wall.cushionPerKm10.toFixed(1).replace('.', ',')} s/km`;
+      wall20Finish.textContent = formatHMS(wall.finish20Sec);
+      wall20Detail.textContent = `+${formatMS(wall.impact20Sec)} · Colchón previo: -${wall.cushionPerKm20.toFixed(1).replace('.', ',')} s/km`;
+
+      // Diagnóstico y riesgo según estrategia
+      if (state.strategy === 'gap') {
+        riskProfilePill.textContent = 'GAP ÓPTIMO';
+        riskProfilePill.className = 'status-pill';
+        wallVerdictTag.textContent = wall.bankSec >= 0 ? `+${Math.round(wall.bankSec)}s colchón natural` : `${Math.round(Math.abs(wall.bankSec))}s reserva metabólica`;
+        wallVerdictDesc.textContent = `Al regular en Castellana y Casa de Campo, llegas al Km ${formatKmES(wall.startKm, 0)} con ${wall.bankSec >= 0 ? formatMS(wall.bankSec) + ' de margen natural' : 'glucógeno preservado'} para absorber el desgaste de Ronda de Segovia y Paseo del Prado.`;
+      } else if (state.strategy === 'negative') {
+        riskProfilePill.textContent = 'CONSERVADOR';
+        riskProfilePill.className = 'status-pill is-sky';
+        wallVerdictTag.textContent = `Reserva ${formatMS(Math.abs(wall.bankSec))}`;
+        wallVerdictDesc.textContent = `Pasas por el Km ${formatKmES(wall.startKm, 0)} ligeramente más lento que la media, pero con las piernas más frescas para acelerar en el tramo final sin sufrir el desplome típico de El Muro.`;
+      } else if (state.strategy === 'positive') {
+        const highRisk = state.posPct >= 3.5;
+        riskProfilePill.textContent = highRisk ? 'RIESGO ALTO' : 'COLCHÓN ACTIVO';
+        riskProfilePill.className = `status-pill ${highRisk ? 'is-rose' : 'is-amber'}`;
+        wallVerdictTag.textContent = `+${formatMS(Math.max(0, wall.bankSec))} en el banco`;
+        wallVerdictDesc.textContent = `Llegas al Km ${formatKmES(wall.startKm, 0)} con ${formatMS(Math.max(0, wall.bankSec))} de colchón sobre el objetivo. ${highRisk ? 'Atención: una salida >3,5 % más rápida aumenta mucho el riesgo de pagar factura en Ronda de Segovia.' : 'Margen controlado para amortiguar una pérdida moderada en la subida final.'}`;
+      } else {
+        riskProfilePill.textContent = 'EQUILIBRADO';
+        riskProfilePill.className = 'status-pill is-indigo';
+        wallVerdictTag.textContent = '00:00 margen neutro';
+        wallVerdictDesc.textContent = `Con ritmo constante pasas exacto por el Km ${formatKmES(wall.startKm, 0)}. Ten en cuenta que mantener el mismo ritmo en la cuesta de Km 33–40 exige un esfuerzo fisiológico mayor que en la primera mitad.`;
+      }
+    }
+
+    function renderControlReadouts(plan) {
+      const preset = PRESETS[state.presetId];
+      document.getElementById('raceStatusText').textContent = state.presetId === 'custom'
+        ? `${formatKmES(state.distanceKm, 2)} KM · MADRID 2027`
+        : preset.shortPill;
+
+      document.getElementById('summaryClockPill').textContent = `META · ${formatClock(plan.totalSec)}`;
+      document.getElementById('finishClockBadge').textContent = `${formatClock(plan.totalSec)} h`;
+      document.getElementById('speedBadge').textContent = `${plan.speedKmh.toFixed(2).replace('.', ',')} km/h`;
+      document.getElementById('paceGapMini').textContent = `GAP llano: ${formatMS(plan.gapEquivPaceSec)} /km`;
+
+      document.getElementById('elevGainPill').textContent = `D+ +${plan.gainM} m`;
+      document.getElementById('elevRangePill').textContent = `${plan.minAlt}–${plan.maxAlt} m`;
+
+      // Zona de intensidad
+      const zone = getIntensityZone(plan.avgPaceSec);
+      document.getElementById('intensityZoneLabel').textContent = zone.label;
+      document.getElementById('intensityZoneSub').textContent = zone.sub;
+      document.querySelectorAll('#intensityZoneBar .zone-seg').forEach((seg) => {
+        const z = Number(seg.dataset.z);
+        seg.classList.toggle('is-lit', z <= zone.z);
+      });
+
+      // Resumen de estrategia
+      const sumMini = document.getElementById('strategySummaryMini');
+      if (state.strategy === 'even') sumMini.textContent = 'Even Pace · 0,0 % variación';
+      else if (state.strategy === 'negative') sumMini.textContent = `Negative Split · ${state.negPct.toFixed(1).replace('.', ',')} %`;
+      else if (state.strategy === 'positive') sumMini.textContent = `Positive Split · +${state.posPct.toFixed(1).replace('.', ',')} %`;
+      else sumMini.textContent = `GAP Pendiente · ${state.gapWeight} % intensidad`;
+
+      // Highlight quick target chips
+      document.querySelectorAll('#quickTargets .quick-chip').forEach((btn) => {
+        const sec = Number(btn.dataset.sec);
+        btn.classList.toggle('is-active', Math.abs(sec - state.targetSeconds) <= 2);
+      });
+    }
+
+    function syncInputsFromState(skipSource = null) {
+      const total = Math.round(state.targetSeconds);
+      const h = Math.floor(total / 3600);
+      const m = Math.floor((total % 3600) / 60);
+      const s = total % 60;
+
+      if (skipSource !== 'timeInputs') {
+        document.getElementById('inputHours').value = pad2(h);
+        document.getElementById('inputMinutes').value = pad2(m);
+        document.getElementById('inputSeconds').value = pad2(s);
+      }
+      if (skipSource !== 'timeSlider') {
+        document.getElementById('timeSlider').value = String(total);
+      }
+
+      const paceSec = Math.round(state.targetSeconds / state.distanceKm);
+      const pm = Math.floor(paceSec / 60);
+      const ps = paceSec % 60;
+
+      if (skipSource !== 'paceInputs') {
+        document.getElementById('inputPaceMin').value = pad2(pm);
+        document.getElementById('inputPaceSec').value = pad2(ps);
+      }
+      if (skipSource !== 'paceSlider') {
+        document.getElementById('paceSlider').value = String(paceSec);
+      }
+    }
+
+    function updateAll(skipSource = null) {
+      syncInputsFromState(skipSource);
+      currentPlan = computeRacePlan();
+      renderControlReadouts(currentPlan);
+      renderElevationSvg(currentPlan);
+      renderSplitsTable(currentPlan);
+      renderNutritionCard(currentPlan);
+      renderWallCard(currentPlan);
+    }
+
+    function scheduleUpdate(skipSource = null) {
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(() => {
+        rafPending = false;
+        updateAll(skipSource);
+      });
+    }
+
+    // =========================================================================
+    // 10. EVENTOS DE CONTROL EN TIEMPO REAL
+    // =========================================================================
+    const timeSlider = document.getElementById('timeSlider');
+    const paceSlider = document.getElementById('paceSlider');
+    const inputHours = document.getElementById('inputHours');
+    const inputMinutes = document.getElementById('inputMinutes');
+    const inputSeconds = document.getElementById('inputSeconds');
+    const inputPaceMin = document.getElementById('inputPaceMin');
+    const inputPaceSec = document.getElementById('inputPaceSec');
+    const quickTargetsEl = document.getElementById('quickTargets');
+    const customDistWrap = document.getElementById('customDistWrap');
+    const customDistInput = document.getElementById('customDistInput');
+
+    function configureDistanceBounds(presetId, preservePace = false) {
+      const prevPace = state.targetSeconds / state.distanceKm;
+      const preset = PRESETS[presetId];
+      let minSec, maxSec, defaultSec;
+
+      if (presetId === 'custom') {
+        const d = clamp(parseFloat(customDistInput.value) || 15, 1, 100);
+        state.distanceKm = d;
+        minSec = Math.round(d * 170); // ~2:50/km
+        maxSec = Math.round(d * 500); // ~8:20/km
+        defaultSec = Math.round(d * (preservePace ? prevPace : 300));
+      } else {
+        state.distanceKm = preset.distanceKm;
+        minSec = preset.minSec;
+        maxSec = preset.maxSec;
+        defaultSec = preservePace ? Math.round(preset.distanceKm * prevPace) : preset.defaultSec;
+      }
+
+      state.targetSeconds = clamp(defaultSec, minSec, maxSec);
+
+      timeSlider.min = String(minSec);
+      timeSlider.max = String(maxSec);
+      timeSlider.step = state.distanceKm >= 20 ? '5' : '1';
+
+      const minPace = Math.floor(minSec / state.distanceKm);
+      const maxPace = Math.ceil(maxSec / state.distanceKm);
+      paceSlider.min = String(minPace);
+      paceSlider.max = String(maxPace);
+
+      document.getElementById('timeBoundsLabel').textContent = `${formatHMS(minSec)} – ${formatHMS(maxSec)}`;
+      document.getElementById('tabFull').textContent = `Completa ${Math.ceil(state.distanceKm)} km`;
+
+      // Chips de tiempos rápidos
+      quickTargetsEl.innerHTML = '';
+      if (preset.quickTimes && preset.quickTimes.length > 0) {
+        preset.quickTimes.forEach((qt) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'quick-chip';
+          b.dataset.sec = String(qt.sec);
+          b.textContent = qt.label;
+          b.addEventListener('click', () => {
+            state.targetSeconds = qt.sec;
+            updateAll();
+          });
+          quickTargetsEl.appendChild(b);
+        });
+      }
+    }
+
+    // Presets de distancia
+    document.getElementById('distancePresets').addEventListener('click', (e) => {
+      const btn = e.target.closest('.preset-btn');
+      if (!btn) return;
+      const presetId = btn.dataset.preset;
+      state.presetId = presetId;
+
+      document.querySelectorAll('#distancePresets .preset-btn').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.preset === presetId);
+      });
+
+      customDistWrap.hidden = presetId !== 'custom';
+      configureDistanceBounds(presetId, false);
+      hideScrub();
+      updateAll();
+    });
+
+    customDistInput.addEventListener('input', () => {
+      if (state.presetId !== 'custom') return;
+      const val = parseFloat(customDistInput.value);
+      if (!Number.isNaN(val) && val >= 1 && val <= 100) {
+        configureDistanceBounds('custom', true);
+        scheduleUpdate();
+      }
+    });
+
+    // Sliders bidireccionales Tiempo <-> Ritmo
+    timeSlider.addEventListener('input', () => {
+      state.targetSeconds = Number(timeSlider.value);
+      scheduleUpdate('timeSlider');
+    });
+
+    paceSlider.addEventListener('input', () => {
+      const pSec = Number(paceSlider.value);
+      const minSec = Number(timeSlider.min);
+      const maxSec = Number(timeSlider.max);
+      state.targetSeconds = clamp(Math.round(pSec * state.distanceKm), minSec, maxSec);
+      scheduleUpdate('paceSlider');
+    });
+
+    // Inputs numéricos precisos de Tiempo (HH:MM:SS)
+    function handleTimeInputs(normalize = false) {
+      const h = clamp(parseInt(inputHours.value, 10) || 0, 0, 12);
+      const m = clamp(parseInt(inputMinutes.value, 10) || 0, 0, 59);
+      const s = clamp(parseInt(inputSeconds.value, 10) || 0, 0, 59);
+      const minSec = Number(timeSlider.min);
+      const maxSec = Number(timeSlider.max);
+      const rawSec = h * 3600 + m * 60 + s;
+      if (rawSec > 0) {
+        state.targetSeconds = clamp(rawSec, minSec, maxSec);
+        scheduleUpdate(normalize ? null : 'timeInputs');
+      }
+    }
+
+    [inputHours, inputMinutes, inputSeconds].forEach((inp) => {
+      inp.addEventListener('input', () => handleTimeInputs(false));
+      inp.addEventListener('change', () => handleTimeInputs(true));
+    });
+
+    // Inputs numéricos precisos de Ritmo (MM:SS /km)
+    function handlePaceInputs(normalize = false) {
+      const pm = clamp(parseInt(inputPaceMin.value, 10) || 0, 2, 12);
+      const ps = clamp(parseInt(inputPaceSec.value, 10) || 0, 0, 59);
+      const pSec = pm * 60 + ps;
+      const minSec = Number(timeSlider.min);
+      const maxSec = Number(timeSlider.max);
+      if (pSec >= 120) {
+        state.targetSeconds = clamp(Math.round(pSec * state.distanceKm), minSec, maxSec);
+        scheduleUpdate(normalize ? null : 'paceInputs');
+      }
+    }
+
+    [inputPaceMin, inputPaceSec].forEach((inp) => {
+      inp.addEventListener('input', () => handlePaceInputs(false));
+      inp.addEventListener('change', () => handlePaceInputs(true));
+    });
+
+    // Estrategia de ritmo y deslizador contextual
+    const strategyParamTitle = document.getElementById('strategyParamTitle');
+    const strategyParamNote = document.getElementById('strategyParamNote');
+    const strategySliderBox = document.getElementById('strategySliderBox');
+    const strategySlider = document.getElementById('strategySlider');
+    const strategySliderVal = document.getElementById('strategySliderVal');
+
+    function syncStrategyParamUi() {
+      if (state.strategy === 'even') {
+        strategyParamTitle.textContent = 'Ritmo Constante (Even Pace · 0,0 %)';
+        strategyParamNote.textContent = 'Todos los kilómetros se proyectan al mismo ritmo medio exacto sin ajustes por fatiga ni por altimetría.';
+        strategySliderBox.hidden = true;
+      } else if (state.strategy === 'negative') {
+        strategyParamTitle.textContent = 'Agresividad Negative Split (2.ª mitad más rápida)';
+        strategyParamNote.textContent = 'Salida conservadora para proteger glucógeno en Castellana y progresión sostenida en la segunda mitad.';
+        strategySliderBox.hidden = false;
+        strategySlider.min = '-5.0';
+        strategySlider.max = '-0.5';
+        strategySlider.step = '0.5';
+        strategySlider.value = String(state.negPct);
+        strategySliderVal.textContent = `${state.negPct.toFixed(1).replace('.', ',')} %`;
+      } else if (state.strategy === 'positive') {
+        strategyParamTitle.textContent = 'Margen Positive Split (1.ª mitad más rápida)';
+        strategyParamNote.textContent = 'Permite construir colchón de tiempo al inicio asumiendo una caída progresiva controlada en los últimos kilómetros.';
+        strategySliderBox.hidden = false;
+        strategySlider.min = '0.5';
+        strategySlider.max = '5.0';
+        strategySlider.step = '0.5';
+        strategySlider.value = String(state.posPct);
+        strategySliderVal.textContent = `+${state.posPct.toFixed(1).replace('.', ',')} %`;
+      } else {
+        strategyParamTitle.textContent = 'Ajuste GAP · Intensidad fisiológica por pendiente';
+        strategyParamNote.textContent = 'Regula automáticamente más lento en Castellana, Casa de Campo y Ronda de Segovia y aprovecha las bajadas manteniendo esfuerzo metabólico constante.';
+        strategySliderBox.hidden = false;
+        strategySlider.min = '60';
+        strategySlider.max = '120';
+        strategySlider.step = '5';
+        strategySlider.value = String(state.gapWeight);
+        strategySliderVal.textContent = `${state.gapWeight} %`;
+      }
+    }
+
+    document.getElementById('strategySelector').addEventListener('click', (e) => {
+      const btn = e.target.closest('.strategy-btn');
+      if (!btn) return;
+      state.strategy = btn.dataset.strategy;
+
+      document.querySelectorAll('#strategySelector .strategy-btn').forEach((b) => {
+        const active = b.dataset.strategy === state.strategy;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-checked', active ? 'true' : 'false');
+      });
+
+      syncStrategyParamUi();
+      updateAll();
+    });
+
+    strategySlider.addEventListener('input', () => {
+      const v = parseFloat(strategySlider.value);
+      if (state.strategy === 'negative') {
+        state.negPct = v;
+        strategySliderVal.textContent = `${v.toFixed(1).replace('.', ',')} %`;
+      } else if (state.strategy === 'positive') {
+        state.posPct = v;
+        strategySliderVal.textContent = `+${v.toFixed(1).replace('.', ',')} %`;
+      } else if (state.strategy === 'gap') {
+        state.gapWeight = v;
+        strategySliderVal.textContent = `${v} %`;
+      }
+      scheduleUpdate();
+    });
+
+    // Toggle curva de ritmo en el SVG
+    const togglePaceCurveBtn = document.getElementById('togglePaceCurve');
+    togglePaceCurveBtn.addEventListener('click', () => {
+      state.showPaceCurve = !state.showPaceCurve;
+      togglePaceCurveBtn.classList.toggle('is-on', state.showPaceCurve);
+      togglePaceCurveBtn.setAttribute('aria-pressed', state.showPaceCurve ? 'true' : 'false');
+      updateAll();
+    });
+
+    // Pestañas Resumen / Completa de la tabla
+    const tabSummary = document.getElementById('tabSummary');
+    const tabFull = document.getElementById('tabFull');
+
+    function setTableMode(mode) {
+      state.tableMode = mode;
+      tabSummary.classList.toggle('is-active', mode === 'summary');
+      tabSummary.setAttribute('aria-selected', mode === 'summary' ? 'true' : 'false');
+      tabFull.classList.toggle('is-active', mode === 'full');
+      tabFull.setAttribute('aria-selected', mode === 'full' ? 'true' : 'false');
+      if (currentPlan) renderSplitsTable(currentPlan);
+    }
+
+    tabSummary.addEventListener('click', () => setTableMode('summary'));
+    tabFull.addEventListener('click', () => setTableMode('full'));
+
+    // Selector de gramos de CHO por gel (25g / 30g / 40g)
+    document.querySelectorAll('[data-gel-g]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.gelCarbsGrams = Number(btn.dataset.gelG);
+        document.querySelectorAll('[data-gel-g]').forEach((b) => {
+          b.classList.toggle('is-active', Number(b.dataset.gelG) === state.gelCarbsGrams);
+        });
+        updateAll();
+      });
+    });
+
+    // =========================================================================
+    // 11. EXPORTACIÓN DE CHULETA DE MUÑECA / TABLA DE PARCIALES
+    // =========================================================================
+    function buildWristCheatSheet() {
+      if (!currentPlan) return '';
+      const p = currentPlan;
+      const stratNames = {
+        even: 'Ritmo Constante (0 %)',
+        negative: `Negative Split (${state.negPct.toFixed(1)} %)`,
+        positive: `Positive Split (+${state.posPct.toFixed(1)} %)`,
+        gap: `GAP Pendiente Madrid (${state.gapWeight} %)`
+      };
+
+      const lines = [
+        `=== CHULETA MADRID 2027 (${formatKmES(p.dist, p.dist % 1 === 0 ? 0 : 3)} KM) ===`,
+        `Objetivo: ${formatHMS(p.totalSec)} · Ritmo: ${formatMS(p.avgPaceSec)} /km (${p.speedKmh.toFixed(2).replace('.', ',')} km/h)`,
+        `Estrategia: ${stratNames[state.strategy]} · GAP llano: ${formatMS(p.gapEquivPaceSec)} /km`,
+        `Salida: 09:00:00 · Meta estimada: ${formatClock(p.totalSec)} · D+: +${p.gainM} m`,
+        '',
+        'KM     | RITMO  | ACUMULADO | RELOJ    | NOTA'
+      ];
+
+      const checkpoints = state.presetId === 'marathon'
+        ? [5, 10, 15, 20, 21.097, 25, 30, 33, 35, 40, 42.195]
+        : (state.presetId === 'half'
+          ? [5, 10, 15, 20, 21.097]
+          : (state.presetId === '10k' ? [2, 4, 5, 8, 10] : [Math.round(p.dist * 0.25), Math.round(p.dist * 0.5), Math.round(p.dist * 0.75), p.dist]));
+
+      let prevKm = 0;
+      let prevCum = 0;
+      checkpoints.forEach((km) => {
+        const s = p.sampleAtKm(km);
+        const segLen = km - prevKm;
+        const segPace = segLen > 0 ? (s.cumSec - prevCum) / segLen : p.avgPaceSec;
+        const kmTxt = (km === 42.195 || km === 21.097 ? km.toFixed(1) : String(km)).padEnd(6, ' ');
+        const note = km === 21.097 && state.presetId === 'marathon' ? 'MEDIA' : (km === 33 ? 'EL MURO' : (Math.abs(km - p.dist) < 0.01 ? 'META' : ''));
+        lines.push(`${kmTxt} | ${formatMS(segPace)} | ${formatHMS(s.cumSec)}  | ${s.clock} | ${note}`);
+        prevKm = km;
+        prevCum = s.cumSec;
+      });
+
+      if (!p.nutrition.isShort) {
+        const gelStr = p.nutrition.gels.map((g) => `Km ${g.km}${g.hasCaffeine ? '(CAF)' : ''}`).join(', ');
+        lines.push('');
+        lines.push(`NUTRICIÓN (${p.nutrition.choRate} g/h · ${p.nutrition.gelCount} geles de ${state.gelCarbsGrams}g): ${gelStr}`);
+        lines.push(`HIDRATACIÓN: ${p.nutrition.fluidRateMl} ml/h (${String(p.nutrition.totalFluidL).replace('.', ',')} L) · Sodio: ${p.nutrition.sodiumRateMg} mg/h`);
+      }
+
+      lines.push(`SPLITS: 1.ª ${formatHMS(p.half1Sec)} | 2.ª ${formatHMS(p.half2Sec)} (${formatSignedDelta(p.diffSplitSec)})`);
+      return lines.join('\n');
+    }
+
+    const copyWristBtn = document.getElementById('copyWristBtn');
+    const copyWristText = document.getElementById('copyWristText');
+
+    async function copyWristCheatSheet() {
+      const text = buildWristCheatSheet();
+      const ok = await copyTextWithFeedback(text, 'Chuleta de muñeca y parciales copiados al portapapeles');
+      if (ok) {
+        copyWristText.textContent = '¡Chuleta copiada!';
+        setTimeout(() => {
+          copyWristText.textContent = 'Copiar tabla / Chuleta de muñeca';
+        }, 2000);
+      }
+    }
+
+    copyWristBtn.addEventListener('click', copyWristCheatSheet);
+
+    const copyUrlBtn = document.getElementById('copyUrlBtn');
+    const copyUrlText = document.getElementById('copyUrlText');
+    copyUrlBtn.addEventListener('click', async () => {
+      const ok = await copyTextWithFeedback('https://sfrutosr.github.io/pace/', 'URL copiada: https://sfrutosr.github.io/pace/');
+      if (ok) {
+        copyUrlText.textContent = '¡Enlace copiado!';
+        setTimeout(() => {
+          copyUrlText.textContent = 'Copiar enlace /pace';
+        }, 2000);
+      }
+    });
+
+    // =========================================================================
+    // 12. PALETA DE COMANDOS (Cmd + K / Ctrl + K)
+    // =========================================================================
+    const cmdTrigger = document.getElementById('cmdTrigger');
+    const cmdTriggerLabel = document.getElementById('cmdTriggerLabel');
+    const cmdBackdrop = document.getElementById('cmdBackdrop');
+    const cmdInput = document.getElementById('cmdInput');
+    const cmdEscBtn = document.getElementById('cmdEscBtn');
+    const cmdResults = document.getElementById('cmdResults');
+    const cmdCount = document.getElementById('cmdCount');
+
+    const isMac = /mac|iphone|ipad|ipod/i.test(
+      (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent
+    );
+    cmdTriggerLabel.textContent = isMac ? 'Cmd + K' : 'Ctrl + K';
+
+    const cmdIcons = {
+      home: '<svg viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg>',
+      pro: '<svg viewBox="0 0 24 24"><path d="M10 4h4a2 2 0 0 1 2 2v1h4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h4V6a2 2 0 0 1 2-2zm4 3V6h-4v1h4z"/></svg>',
+      uses: '<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10H4V5zm-2 12h20v1a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1z"/></svg>',
+      sys: '<svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v12h16V6H4zm2.7 3.3l3.3 2.7-3.3 2.7-1.2-1.5L7 12l-1.5-1.2 1.2-1.5zM11 14h6v2h-6v-2z"/></svg>',
+      pace: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8zm.5-13H11v6l5.2 3.1.8-1.2-4.5-2.7z"/></svg>',
+      fiscal: '<svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>',
+      llms: '<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm1 7V3.5L19.5 9H15zM8 13h8v1.6H8V13zm0 3.2h8v1.6H8v-1.6zm0-6.4h4.5v1.6H8V9.8z"/></svg>',
+      strava: '<svg viewBox="0 0 24 24"><path d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169"/></svg>',
+      github: '<svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>',
+      theme: '<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>',
+      copy: '<svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>'
+    };
+
+    const commands = [
+      {
+        id: 'home',
+        category: 'Navegación y Proyectos',
+        title: 'Volver a inicio (/)',
+        subtitle: 'sfrutosr.github.io · Web personal',
+        icon: cmdIcons.home,
+        tag: 'B',
+        keywords: 'inicio portada home volver atras principal web personal',
+        action: () => { window.location.href = '../'; }
+      },
+      {
+        id: 'uses',
+        category: 'Navegación y Proyectos',
+        title: 'Qué uso (/uses/)',
+        subtitle: 'Hardware, software, movilidad eléctrica y running',
+        icon: cmdIcons.uses,
+        tag: '/uses',
+        keywords: 'setup hardware software equipo zapatillas merrell altra tesla byd apple uses macbook iphone watch strava barefoot running',
+        action: () => { window.location.href = '../uses/'; }
+      },
+      {
+        id: 'pro',
+        category: 'Navegación y Proyectos',
+        title: 'Perfil Profesional (/pro/)',
+        subtitle: 'Responsable de Producción · Logística Farmacéutica',
+        icon: cmdIcons.pro,
+        tag: '/pro',
+        keywords: 'pro profesional cv curriculum trabajo empleo experiencia logistica farmaceutica produccion derecho gmp gdp',
+        action: () => { window.location.href = '../pro/'; }
+      },
+      {
+        id: 'sys',
+        category: 'Navegación y Proyectos',
+        title: 'Diagnóstico del Sistema (/sys/)',
+        subtitle: 'Telemetría local en vivo · Hardware, pantalla, red y privacidad',
+        icon: cmdIcons.sys,
+        tag: '/sys',
+        keywords: 'sys hud telemetria hardware fps ping diagnostico sistema htop cpu ram hz bateria privacidad cookies red pantalla',
+        action: () => { window.location.href = '../sys/'; }
+      },
+      {
+        id: 'cryptocom-fiscal',
+        category: 'Navegación y Proyectos',
+        title: 'Crypto.com Fiscal ES',
+        subtitle: 'Calculadora IRPF FIFO Open Source',
+        icon: cmdIcons.fiscal,
+        tag: 'App',
+        keywords: 'crypto cryptocom irpf hacienda aeat renta fiscal impuestos cripto criptomonedas fifo open source calculadora proyecto',
+        action: () => window.open('https://sfrutosr.github.io/cryptocom-fiscal-es/', '_blank', 'noopener,noreferrer')
+      },
+      {
+        id: 'llms-txt',
+        category: 'Navegación y Proyectos',
+        title: 'Ver archivo llms.txt',
+        subtitle: 'Perfil y proyectos en Markdown para IA / LLMs',
+        icon: cmdIcons.llms,
+        tag: '.txt',
+        keywords: 'llms txt ia ai llm markdown bot agente crawler datos estructurados contexto',
+        action: () => window.open('https://sfrutosr.github.io/llms.txt', '_blank', 'noopener,noreferrer')
+      },
+      {
+        id: 'copy-wrist',
+        category: 'Acciones Rápidas',
+        title: 'Copiar chuleta de muñeca y parciales',
+        subtitle: 'Tabla compacta con tiempos, reloj y kilómetros de geles',
+        icon: cmdIcons.pace,
+        tag: 'Chuleta',
+        keywords: 'copiar chuleta muñeca parciales tabla maraton ritmos pace madrid 2027 geles imprimir reloj',
+        action: () => copyWristCheatSheet()
+      },
+      {
+        id: 'theme',
+        category: 'Acciones Rápidas',
+        title: 'Cambiar tema (Oscuro / Claro)',
+        subtitle: 'Alterna entre modo oscuro y modo claro',
+        icon: cmdIcons.theme,
+        tag: 'T',
+        keywords: 'tema oscuro claro dark light apariencia colores sol luna modo',
+        action: () => {
+          toggleTheme();
+          const isLight = document.body.classList.contains('light-theme');
+          showToast(isLight ? 'Modo claro activado' : 'Modo oscuro activado');
+        }
+      },
+      {
+        id: 'copy-pace-url',
+        category: 'Acciones Rápidas',
+        title: 'Copiar URL de /pace',
+        subtitle: 'https://sfrutosr.github.io/pace/',
+        icon: cmdIcons.copy,
+        tag: 'Copiar',
+        keywords: 'copiar url enlace link compartir pace maraton madrid portapapeles',
+        action: () => copyTextWithFeedback('https://sfrutosr.github.io/pace/', 'URL copiada: https://sfrutosr.github.io/pace/')
+      },
+      {
+        id: 'strava',
+        category: 'Perfiles Social / Tech',
+        title: 'Strava (@sergiofrutos)',
+        subtitle: 'strava.com/athletes/sergiofrutos',
+        icon: cmdIcons.strava,
+        keywords: 'strava correr running maraton deporte barefoot atletismo madrid',
+        action: () => window.open('https://www.strava.com/athletes/sergiofrutos', '_blank', 'noopener,noreferrer')
+      },
+      {
+        id: 'github',
+        category: 'Perfiles Social / Tech',
+        title: 'GitHub (@sfrutosr)',
+        subtitle: 'github.com/sfrutosr',
+        icon: cmdIcons.github,
+        tag: 'Git',
+        keywords: 'github codigo git repositorios open source dev desarrollo linux tech sfrutosr',
+        action: () => window.open('https://github.com/sfrutosr', '_blank', 'noopener,noreferrer')
+      }
+    ];
+
+    let filteredCommands = [...commands];
+    let activeIndex = 0;
+    let lastFocusedElement = null;
+
+    function isPaletteOpen() {
+      return cmdBackdrop.classList.contains('is-open');
+    }
+
+    function normalizeText(str) {
+      return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    }
+
+    function filterCommands(query) {
+      const tokens = normalizeText(query).trim().split(/\s+/).filter(Boolean);
+      if (tokens.length === 0) return [...commands];
+      return commands.filter((cmd) => {
+        const haystack = normalizeText(`${cmd.title} ${cmd.subtitle} ${cmd.category} ${cmd.keywords}`);
+        return tokens.every((token) => haystack.includes(token));
+      });
+    }
+
+    function updateActiveItem(scrollIntoView = true) {
+      const items = cmdResults.querySelectorAll('.cmd-item');
+      items.forEach((item, idx) => {
+        const active = idx === activeIndex;
+        item.classList.toggle('is-active', active);
+        item.setAttribute('aria-selected', active ? 'true' : 'false');
+        if (active) {
+          cmdInput.setAttribute('aria-activedescendant', item.id);
+          if (scrollIntoView) item.scrollIntoView({ block: 'nearest' });
+        }
+      });
+      if (items.length === 0) cmdInput.removeAttribute('aria-activedescendant');
+    }
+
+    function renderCommands() {
+      cmdResults.innerHTML = '';
+      if (filteredCommands.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'cmd-empty';
+        empty.textContent = 'No se encontraron comandos para esa búsqueda.';
+        cmdResults.appendChild(empty);
+        cmdCount.textContent = '0 resultados';
+        cmdInput.removeAttribute('aria-activedescendant');
+        return;
+      }
+
+      const fragment = document.createDocumentFragment();
+      let currentCategory = null;
+
+      filteredCommands.forEach((cmd, index) => {
+        if (cmd.category !== currentCategory) {
+          currentCategory = cmd.category;
+          const label = document.createElement('div');
+          label.className = 'cmd-group-label';
+          label.textContent = currentCategory;
+          fragment.appendChild(label);
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cmd-item';
+        btn.id = `cmd-opt-${cmd.id}`;
+        btn.setAttribute('role', 'option');
+        btn.setAttribute('aria-selected', index === activeIndex ? 'true' : 'false');
+        btn.dataset.index = String(index);
+
+        btn.innerHTML = `
+          <span class="cmd-item-icon" aria-hidden="true">${cmd.icon}</span>
+          <span class="cmd-item-body">
+            <span class="cmd-item-title"></span>
+            <span class="cmd-item-subtitle"></span>
+          </span>
+          <span class="cmd-item-meta" aria-hidden="true">
+            ${cmd.tag ? `<span class="cmd-item-tag">${cmd.tag}</span>` : ''}
+            <span class="cmd-item-arrow">↵</span>
+          </span>
+        `;
+
+        btn.querySelector('.cmd-item-title').textContent = cmd.title;
+        btn.querySelector('.cmd-item-subtitle').textContent = cmd.subtitle;
+        fragment.appendChild(btn);
+      });
+
+      cmdResults.appendChild(fragment);
+      const count = filteredCommands.length;
+      cmdCount.textContent = count === 1 ? '1 resultado' : `${count} resultados`;
+      updateActiveItem(false);
+    }
+
+    function openPalette() {
+      if (isPaletteOpen()) return;
+      lastFocusedElement = document.activeElement;
+      cmdInput.value = '';
+      filteredCommands = [...commands];
+      activeIndex = 0;
+      renderCommands();
+      cmdBackdrop.classList.add('is-open');
+      cmdBackdrop.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => cmdInput.focus());
+    }
+
+    function closePalette() {
+      if (!isPaletteOpen()) return;
+      cmdBackdrop.classList.remove('is-open');
+      cmdBackdrop.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+        lastFocusedElement.focus();
+      }
+    }
+
+    function togglePalette() {
+      if (isPaletteOpen()) closePalette();
+      else openPalette();
+    }
+
+    function executeCommand(index) {
+      const cmd = filteredCommands[index];
+      if (!cmd) return;
+      closePalette();
+      cmd.action();
+    }
+
+    cmdTrigger.addEventListener('click', openPalette);
+    cmdEscBtn.addEventListener('click', closePalette);
+    cmdBackdrop.addEventListener('click', (e) => {
+      if (e.target === cmdBackdrop) closePalette();
+    });
+    cmdInput.addEventListener('input', () => {
+      filteredCommands = filterCommands(cmdInput.value);
+      activeIndex = 0;
+      renderCommands();
+    });
+    cmdResults.addEventListener('mousemove', (e) => {
+      const item = e.target.closest('.cmd-item');
+      if (!item) return;
+      const idx = Number(item.dataset.index);
+      if (!Number.isNaN(idx) && idx !== activeIndex) {
+        activeIndex = idx;
+        updateActiveItem(false);
+      }
+    });
+    cmdResults.addEventListener('click', (e) => {
+      const item = e.target.closest('.cmd-item');
+      if (!item) return;
+      const idx = Number(item.dataset.index);
+      if (!Number.isNaN(idx)) executeCommand(idx);
+    });
+
+    // Atajos de teclado globales (Cmd/Ctrl + K, Esc, B, T)
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        togglePalette();
+        return;
+      }
+
+      if (isPaletteOpen()) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closePalette();
+        } else if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (filteredCommands.length > 0) {
+            activeIndex = (activeIndex + 1) % filteredCommands.length;
+            updateActiveItem(true);
+          }
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (filteredCommands.length > 0) {
+            activeIndex = (activeIndex - 1 + filteredCommands.length) % filteredCommands.length;
+            updateActiveItem(true);
+          }
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          if (document.activeElement === cmdEscBtn) closePalette();
+          else executeCommand(activeIndex);
+        }
+        return;
+      }
+
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.isContentEditable) return;
+
+      const key = e.key.toLowerCase();
+      if (key === 't') {
+        e.preventDefault();
+        toggleTheme();
+      } else if (key === 'b' || e.key === 'Escape') {
+        e.preventDefault();
+        window.location.href = '../';
+      }
+    });
+
+    // Spotlight hover en tarjetas
+    if (window.matchMedia('(hover: hover)').matches) {
+      document.querySelectorAll('.hud-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        });
+      });
+    }
+
+    // Inicialización del motor
+    configureDistanceBounds('marathon', false);
+    syncStrategyParamUi();
+    updateAll();
+  </script>
+</body>
+</html>
