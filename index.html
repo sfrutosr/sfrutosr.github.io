@@ -7,7 +7,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="google-site-verification" content="DGvWXKEUmCIhKX60HbNffikNdysf1GElYiV58kHZCkU" />
   <title>Sergio Frutos</title>
-  <meta name="description" content="Graduado en Derecho y logístico de profesión en el sector farmacéutico. Corredor aficionado, interesado en el estoicismo y en la tecnología del día a día, desde Linux hasta el coche eléctrico.">
+  <meta name="description" content="Graduado en Derecho y logístico de profesión en el sector farmacéutico. Corredor aficionado, interesado en el estoicismo, el software open source, las apps nativas de Apple y la movilidad eléctrica.">
   <link rel="icon" type="image/jpeg" href="avatar.jpeg">
   <link rel="apple-touch-icon" href="avatar.jpeg">
   <link rel="me" href="https://github.com/sfrutosr">
@@ -17,14 +17,14 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sfrutosr.github.io/">
   <meta property="og:title" content="Sergio Frutos">
-  <meta property="og:description" content="Graduado en Derecho y logístico de profesión en el sector farmacéutico. Corredor aficionado, interesado en el estoicismo y en la tecnología del día a día, desde Linux hasta el coche eléctrico.">
+  <meta property="og:description" content="Graduado en Derecho y logístico de profesión en el sector farmacéutico. Corredor aficionado, interesado en el estoicismo, el software open source, las apps nativas de Apple y la movilidad eléctrica.">
   <meta property="og:image" content="https://sfrutosr.github.io/avatar.jpeg">
 
   <!-- X (Twitter) -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:site" content="@sfrutosr">
   <meta name="twitter:title" content="Sergio Frutos">
-  <meta name="twitter:description" content="Graduado en Derecho y logístico de profesión en el sector farmacéutico. Corredor aficionado, interesado en el estoicismo y en la tecnología del día a día, desde Linux hasta el coche eléctrico.">
+  <meta name="twitter:description" content="Graduado en Derecho y logístico de profesión en el sector farmacéutico. Corredor aficionado, interesado en el estoicismo, el software open source, las apps nativas de Apple y la movilidad eléctrica.">
   <meta name="twitter:image" content="https://sfrutosr.github.io/avatar.jpeg">
 
   <style>
@@ -797,9 +797,39 @@
       color: var(--text-primary);
     }
 
+    /* Cita estoica discreta sobre el pie de página */
+    .stoic-bar {
+      margin-top: 24px;
+      text-align: center;
+      animation: fadeSlideUp 0.95s ease both;
+    }
+
+    .stoic-quote {
+      display: inline-block;
+      max-width: 680px;
+      padding: 4px 8px;
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-style: italic;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+
+    .stoic-quote:hover {
+      color: var(--text-secondary);
+    }
+
+    .stoic-quote.is-fading {
+      opacity: 0;
+    }
+
     /* Pie de página técnico minimalista */
     .tech-footer {
-      margin-top: 24px;
+      margin-top: 14px;
       padding-top: 16px;
       border-top: 1px solid var(--card-border);
       display: flex;
@@ -1306,11 +1336,12 @@
     <header>
       <div class="intro">
         <h1>Sergio Frutos</h1>
-        <p>Graduado en Derecho y logístico de profesión en el sector farmacéutico. Corredor aficionado, interesado en el estoicismo y en la tecnología del día a día, desde Linux hasta el coche eléctrico.</p>
+        <p>Graduado en Derecho y logístico de profesión en el sector farmacéutico. Corredor aficionado, interesado en el estoicismo, el software open source, las apps nativas de Apple y la movilidad eléctrica.</p>
         <div class="interest-tags" aria-label="Áreas de interés">
+          <span class="interest-tag">Open Source</span>
+          <span class="interest-tag">Ecosistema Apple</span>
           <span class="interest-tag">Movilidad Eléctrica</span>
           <span class="interest-tag">Barefoot Running</span>
-          <span class="interest-tag">Ecosistema Apple</span>
         </div>
       </div>
       <img class="avatar" src="avatar.jpeg" alt="Sergio Frutos">
@@ -1490,6 +1521,17 @@
           <span class="referral-arrow" aria-hidden="true">→</span>
         </a>
       </section>
+    </div>
+
+    <!-- Cita estoica rotativa -->
+    <div class="stoic-bar">
+      <button
+        class="stoic-quote"
+        id="stoicQuote"
+        type="button"
+        title="Haz clic para ver otra cita"
+        aria-label="Cita estoica. Haz clic para ver otra cita"
+      >«No nos afecta lo que nos sucede, sino lo que nos decimos sobre ello.» — Epicteto</button>
     </div>
 
     <!-- Pie de página técnico -->
@@ -1690,6 +1732,7 @@
       traderepublic: '<svg viewBox="0 0 24 24"><path d="M4 5h16v3.2h-6.3V19h-3.4V8.2H4V5z"/></svg>',
       bolt: '<svg viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L10 22L19.5 10.5H13L13 2Z"/></svg>',
       perf: '<svg viewBox="0 0 24 24"><path d="M12 4a9 9 0 0 0-9 9c0 2.5 1 4.8 2.7 6.4l1.4-1.4A7 7 0 1 1 19 13a6.9 6.9 0 0 1-2.1 5l1.4 1.4A9 9 0 0 0 12 4zm0 5a1 1 0 0 0-1 1v3.6l2.8 1.7a1 1 0 1 0 1-1.7L13 12.4V10a1 1 0 0 0-1-1z"/></svg>',
+      quote: '<svg viewBox="0 0 24 24"><path d="M7.17 17c.51 0 .98-.29 1.2-.74l1.42-2.84c.14-.28.21-.58.21-.89V8c0-.55-.45-1-1-1H5c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1h2l-1.03 2.06c-.45.89.2 1.94 1.2 1.94zm10 0c.51 0 .98-.29 1.2-.74l1.42-2.84c.14-.28.21-.58.21-.89V8c0-.55-.45-1-1-1h-4c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1h2l-1.03 2.06c-.45.89.2 1.94 1.2 1.94z"/></svg>',
       tesla: '<svg viewBox="0 0 24 24"><path d="M12 5.362l2.475-3.026s4.245.09 8.471 2.054c-1.082 1.636-3.231 2.438-3.231 2.438-.146-1.439-1.154-1.79-4.354-1.79L12 24 8.619 5.034c-3.18 0-4.188.354-4.335 1.792 0 0-2.146-.795-3.229-2.43C5.28 2.431 9.525 2.34 9.525 2.34L12 5.362l-.004.002H12v-.002zm0-3.899c3.415-.03 7.326.528 11.328 2.28.535-.968.672-1.395.672-1.395C19.625.612 15.528.015 12 0 8.472.015 4.375.61 0 2.349c0 0 .195.525.672 1.396C4.674 1.989 8.585 1.435 12 1.46v.003z"/></svg>'
     };
 
@@ -1804,7 +1847,7 @@
         subtitle: 'github.com/sfrutosr',
         icon: cmdIcons.github,
         tag: 'Git',
-        keywords: 'github codigo git repositorios open source dev desarrollo linux tech sfrutosr',
+        keywords: 'github codigo git repositorios open source dev desarrollo tech sfrutosr',
         action: () => window.open('https://github.com/sfrutosr', '_blank', 'noopener,noreferrer')
       },
 
@@ -1832,6 +1875,16 @@
         tag: 'Perf',
         keywords: 'ping speed rendimiento ms peso telemetria performance ttfb dom carga cache protocolo http',
         action: () => showPerfToast()
+      },
+      {
+        id: 'stoic-quote',
+        category: 'Acciones Rápidas y Referidos',
+        title: 'Nueva cita estoica',
+        subtitle: 'Rota una frase de Epicteto, Marco Aurelio o Séneca',
+        icon: cmdIcons.quote,
+        tag: 'Cita',
+        keywords: 'cita estoicismo marco aurelio seneca epicteto filosofia frase reflexion',
+        action: () => nextStoicQuote(true)
       },
       {
         id: 'copy-url',
@@ -2207,7 +2260,47 @@
       countdownEl.addEventListener('click', () => showToast(detailTooltip, 3500));
     })();
 
-    // 7. Easter egg en consola para curiosos (F12)
+    // 7. Cita estoica rotativa en el pie de página
+    const stoicQuoteEl = document.getElementById('stoicQuote');
+    const stoicQuotes = [
+      '«No nos afecta lo que nos sucede, sino lo que nos decimos sobre ello.» — Epicteto',
+      '«La mejor venganza es no parecerse a quien causó el daño.» — Marco Aurelio',
+      '«No es que tengamos poco tiempo, sino que perdemos mucho.» — Séneca',
+      '«La felicidad de tu vida depende de la calidad de tus pensamientos.» — Marco Aurelio',
+      '«Quien teme a la muerte nunca hará nada digno de un hombre vivo.» — Séneca',
+      '«Limítate al presente.» — Marco Aurelio',
+      '«Ningún viento es favorable para quien no sabe a qué puerto se dirige.» — Séneca',
+      '«Primero dite a ti mismo qué quieres ser; luego haz lo que tengas que hacer.» — Epicteto',
+      '«El obstáculo en el camino se convierte en el camino.» — Marco Aurelio',
+      '«Comienza de inmediato a vivir y cuenta cada día como una vida aparte.» — Séneca'
+    ];
+
+    let stoicIndex = Math.floor(Math.random() * stoicQuotes.length);
+    let stoicFadeTimer = null;
+
+    if (stoicQuoteEl) {
+      stoicQuoteEl.textContent = stoicQuotes[stoicIndex];
+      stoicQuoteEl.addEventListener('click', () => nextStoicQuote(false));
+    }
+
+    function nextStoicQuote(notifyToast = false) {
+      if (!stoicQuoteEl) return;
+      stoicIndex = (stoicIndex + 1) % stoicQuotes.length;
+      const quote = stoicQuotes[stoicIndex];
+
+      clearTimeout(stoicFadeTimer);
+      stoicQuoteEl.classList.add('is-fading');
+      stoicFadeTimer = setTimeout(() => {
+        stoicQuoteEl.textContent = quote;
+        stoicQuoteEl.classList.remove('is-fading');
+      }, 170);
+
+      if (notifyToast) {
+        showToast(quote, 3800);
+      }
+    }
+
+    // 8. Easter egg en consola para curiosos (F12)
     console.log(
       '%c > Sergio Frutos // sfrutosr.github.io ',
       'background:#10b981;color:#111827;font-weight:bold;padding:4px 8px;border-radius:4px;font-family:monospace;'
