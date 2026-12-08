@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests;">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Qué uso (/uses) · Sergio Frutos</title>
   <meta name="description" content="Hardware, software, equipamiento deportivo y herramientas que forman parte del día a día de Sergio Frutos.">
@@ -57,6 +57,7 @@
       --palette-surface: rgba(18, 19, 23, 0.90);
       --palette-item-active: rgba(255, 255, 255, 0.09);
       --palette-shadow: 0 24px 64px rgba(0, 0, 0, 0.60);
+      --spotlight-color: rgba(255, 255, 255, 0.07);
       --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
     }
 
@@ -89,6 +90,7 @@
       --palette-surface: rgba(255, 255, 255, 0.90);
       --palette-item-active: rgba(15, 23, 42, 0.06);
       --palette-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
+      --spotlight-color: rgba(59, 130, 246, 0.06);
     }
 
     * {
@@ -121,6 +123,22 @@
         radial-gradient(75% 55% at 52% 88%, var(--mesh-3) 0%, transparent 68%),
         radial-gradient(55% 45% at 8% 68%, var(--mesh-4) 0%, transparent 65%);
       transition: background-color 0.35s ease, opacity 0.35s ease;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+      opacity: 0.032;
+      transition: opacity 0.35s ease;
+    }
+
+    body.light-theme::after {
+      opacity: 0.025;
     }
 
     @keyframes fadeSlideUp {
@@ -353,6 +371,35 @@
       background-color: var(--card-bg-hover);
       border-color: var(--card-border-hover);
       box-shadow: var(--card-shadow-hover);
+    }
+
+    /* Brillo direccional en el cursor (Spotlight Hover en tarjetas) */
+    @media (hover: hover) {
+      .uses-card {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .uses-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: radial-gradient(260px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--spotlight-color), transparent 72%);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease;
+        z-index: 0;
+      }
+
+      .uses-card:hover::before {
+        opacity: 1;
+      }
+
+      .uses-card > * {
+        position: relative;
+        z-index: 1;
+      }
     }
 
     .uses-card-head {
@@ -1577,6 +1624,17 @@
         window.location.href = '../';
       }
     });
+
+    // 5. Brillo direccional en el cursor (Spotlight Hover en tarjetas)
+    if (window.matchMedia('(hover: hover)').matches) {
+      document.querySelectorAll('.uses-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        });
+      });
+    }
   </script>
 </body>
 </html>
