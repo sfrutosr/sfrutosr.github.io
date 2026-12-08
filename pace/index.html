@@ -5,16 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests;">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="robots" content="noindex">
+  <meta name="theme-color" id="themeColorMeta" content="#0b0c0e">
   <title>Estrategia Maratón Madrid 2027 (/pace) · Sergio Frutos</title>
   <meta name="description" content="Herramienta interactiva de ingeniería y estrategia de carrera 100 % local para la Zurich Rock ’n’ Roll Running Series Madrid 2027: perfil altimétrico SVG, ritmos GAP, parciales, nutrición y simulador de El Muro.">
+  <link rel="canonical" href="https://sfrutosr.github.io/pace/">
   <link rel="icon" type="image/jpeg" href="../avatar.jpeg">
   <link rel="apple-touch-icon" href="../avatar.jpeg">
   <link rel="me" href="https://github.com/sfrutosr">
   <link rel="alternate" type="text/plain" href="https://sfrutosr.github.io/llms.txt" title="LLMs.txt">
 
+  <!-- Open Graph / WhatsApp / Mastodon / LinkedIn -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sfrutosr.github.io/pace/">
+  <meta property="og:title" content="Estrategia Maratón Madrid 2027 (/pace) · Sergio Frutos">
+  <meta property="og:description" content="Herramienta interactiva de ingeniería y estrategia de carrera 100 % local para la Zurich Rock ’n’ Roll Running Series Madrid 2027: perfil altimétrico SVG, ritmos GAP, parciales, nutrición y simulador de El Muro.">
+  <meta property="og:image" content="https://sfrutosr.github.io/avatar.jpeg">
+
+  <!-- X (Twitter) -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@sfrutosr">
+  <meta name="twitter:title" content="Estrategia Maratón Madrid 2027 (/pace) · Sergio Frutos">
+  <meta name="twitter:description" content="Herramienta interactiva de ingeniería y estrategia de carrera 100 % local para la Zurich Rock ’n’ Roll Running Series Madrid 2027: perfil altimétrico SVG, ritmos GAP, parciales, nutrición y simulador de El Muro.">
+  <meta name="twitter:image" content="https://sfrutosr.github.io/avatar.jpeg">
+
   <style>
     :root {
+      color-scheme: dark;
       --bg-color: #0b0c0e;
       --mesh-1: rgba(37, 99, 235, 0.14);
       --mesh-2: rgba(99, 102, 241, 0.10);
@@ -62,10 +78,12 @@
       --grid-line: rgba(255, 255, 255, 0.07);
       --table-row-hover: rgba(255, 255, 255, 0.04);
       --table-row-highlight: rgba(99, 102, 241, 0.09);
+      --pace-curve: #38bdf8;
       --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
     }
 
     body.light-theme {
+      color-scheme: light;
       --bg-color: #f8fafc;
       --mesh-1: rgba(59, 130, 246, 0.10);
       --mesh-2: rgba(99, 102, 241, 0.08);
@@ -73,7 +91,7 @@
       --mesh-4: rgba(14, 165, 233, 0.04);
       --text-primary: #0f172a;
       --text-secondary: #334155;
-      --text-muted: #64748b;
+      --text-muted: #475569;
       --card-bg: rgba(255, 255, 255, 0.78);
       --card-bg-hover: rgba(255, 255, 255, 0.94);
       --card-border: rgba(15, 23, 42, 0.08);
@@ -113,6 +131,7 @@
       --grid-line: rgba(15, 23, 42, 0.08);
       --table-row-hover: rgba(15, 23, 42, 0.03);
       --table-row-highlight: rgba(65, 78, 198, 0.07);
+      --pace-curve: #0284c7;
     }
 
     * {
@@ -144,7 +163,23 @@
         radial-gradient(70% 50% at 88% 12%, var(--mesh-2) 0%, transparent 65%),
         radial-gradient(75% 55% at 52% 88%, var(--mesh-3) 0%, transparent 68%),
         radial-gradient(55% 45% at 8% 68%, var(--mesh-4) 0%, transparent 65%);
-      transition: background-color 0.35s ease, opacity 0.35s ease;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    svg:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid #6366f1;
+      outline-offset: 2px;
+    }
+
+    .cmd-input:focus-visible {
+      outline: none;
+    }
+
+    .cmd-header:focus-within {
+      border-bottom-color: rgba(99, 102, 241, 0.55);
     }
 
     body::after {
@@ -1946,15 +1981,12 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .live-dot,
-      .live-dot.is-amber {
-        animation: none;
-      }
-      .hud-card,
-      header,
-      .top-bar,
-      .tech-footer {
-        animation: none;
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
       }
     }
 
@@ -2024,16 +2056,69 @@
         text-align: center;
       }
     }
+
+    @media print {
+      body,
+      body.light-theme {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 0 !important;
+        display: block;
+      }
+      body::before,
+      body::after,
+      .top-bar,
+      .hud-slider,
+      .quick-targets,
+      .table-controls,
+      .action-btn,
+      .mini-toggle,
+      .scrub-hud,
+      #scrubHint,
+      .cmd-backdrop,
+      .toast {
+        display: none !important;
+      }
+      .hud-card,
+      .sync-panel,
+      .stat-box,
+      .callout-box {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        color: #0f172a !important;
+        break-inside: avoid;
+      }
+      .table-scroll {
+        max-height: none !important;
+        overflow: visible !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      .splits-table th,
+      .splits-table td {
+        color: #0f172a !important;
+        border-color: #e2e8f0 !important;
+      }
+      .splits-table thead th {
+        position: static !important;
+        background: #f1f5f9 !important;
+      }
+      .svg-axis-label,
+      .svg-milestone-label {
+        fill: #334155 !important;
+      }
+    }
   </style>
 </head>
 <body>
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)){document.body.classList.add('light-theme');}}catch(e){}})();</script>
   <main class="container">
     <!-- Barra superior -->
     <div class="top-bar">
       <div class="top-left">
-        <a class="back-link" href="../" aria-label="Volver a inicio (atajo B o Escape)">← Volver a inicio</a>
+        <a class="back-link" href="../" aria-label="Volver a inicio (atajo B)">← Volver a inicio</a>
         <span class="shortcut-hint" aria-hidden="true">
-          <span class="kbd">B</span> / <span class="kbd">Esc</span> inicio · <span class="kbd">T</span> tema
+          <span class="kbd">B</span> inicio · <span class="kbd">T</span> tema
         </span>
       </div>
 
@@ -2051,8 +2136,8 @@
           <span id="cmdTriggerLabel">Cmd + K</span>
         </button>
 
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar tema">
-          <svg id="themeIcon" viewBox="0 0 24 24">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">
+          <svg id="themeIcon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 3a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1zm0 15a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1zm9-6a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zM5 12a1 1 0 0 1-1 1H3a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zm13.364-6.364a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zM7.757 16.243a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zm10.607 1.414a1 1 0 0 1-1.414 0l-.707-.707a1 1 0 1 1 1.414-1.414l.707.707a1 1 0 0 1 0 1.414zM7.757 7.757a1 1 0 0 1-1.414 0l-.707-.707A1 1 0 0 1 7.05 5.636l.707.707a1 1 0 0 1 0 1.414zM12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/>
           </svg>
           <span id="themeText">Modo claro</span>
@@ -2094,19 +2179,19 @@
             <span class="mono" id="distMetaLabel">Salida oficial 09:00:00 · Paseo de la Castellana</span>
           </div>
           <div class="preset-row" id="distancePresets" role="group" aria-label="Selector de distancia">
-            <button class="preset-btn is-active" type="button" data-preset="marathon">
+            <button class="preset-btn is-active" type="button" data-preset="marathon" aria-pressed="true">
               <span>Maratón Madrid</span>
               <span class="preset-km">42,195 km</span>
             </button>
-            <button class="preset-btn" type="button" data-preset="half">
+            <button class="preset-btn" type="button" data-preset="half" aria-pressed="false">
               <span>Media Maratón Madrid</span>
               <span class="preset-km">21,097 km</span>
             </button>
-            <button class="preset-btn" type="button" data-preset="10k">
+            <button class="preset-btn" type="button" data-preset="10k" aria-pressed="false">
               <span>10K Madrid</span>
               <span class="preset-km">10,000 km</span>
             </button>
-            <button class="preset-btn" type="button" data-preset="custom">
+            <button class="preset-btn" type="button" data-preset="custom" aria-pressed="false">
               <span>Personalizado</span>
             </button>
             <label class="custom-dist-wrap" id="customDistWrap" hidden>
@@ -2125,7 +2210,7 @@
               <span class="mono" id="timeBoundsLabel">02:05:00 – 05:30:00</span>
             </div>
             <div class="sync-top">
-              <div class="time-inputs-group" aria-label="Tiempo objetivo en horas, minutos y segundos">
+              <div class="time-inputs-group" role="group" aria-label="Tiempo objetivo en horas, minutos y segundos">
                 <input class="num-field" id="inputHours" type="number" min="0" max="12" value="03" aria-label="Horas">
                 <span class="time-colon">:</span>
                 <input class="num-field" id="inputMinutes" type="number" min="0" max="59" value="30" aria-label="Minutos">
@@ -2145,7 +2230,7 @@
               <span class="mono" id="paceGapMini">GAP llano: 04:53 /km</span>
             </div>
             <div class="sync-top">
-              <div class="time-inputs-group" aria-label="Ritmo medio en minutos y segundos por kilómetro">
+              <div class="time-inputs-group" role="group" aria-label="Ritmo medio en minutos y segundos por kilómetro">
                 <input class="num-field" id="inputPaceMin" type="number" min="2" max="12" value="04" aria-label="Minutos por kilómetro">
                 <span class="time-colon">:</span>
                 <input class="num-field" id="inputPaceSec" type="number" min="0" max="59" value="59" aria-label="Segundos por kilómetro">
@@ -2230,10 +2315,10 @@
         </div>
 
         <div class="elev-stage" id="elevStage">
-          <svg class="elev-svg" id="elevSvg" viewBox="0 0 920 315" role="img" aria-label="Gráfico SVG interactivo del perfil altimétrico de Madrid 2027"></svg>
+          <svg class="elev-svg" id="elevSvg" viewBox="0 0 920 315" role="img" tabindex="0" aria-label="Gráfico SVG interactivo del perfil altimétrico de Madrid 2027. Usa flechas izquierda y derecha para inspeccionar kilómetros"></svg>
 
           <!-- HUD Flotante al hacer Scrubbing -->
-          <div class="scrub-hud" id="scrubHud" aria-live="polite">
+          <div class="scrub-hud" id="scrubHud">
             <div class="scrub-hud-head">
               <span class="scrub-km" id="scrubKm">Km 0,0</span>
               <span class="scrub-grade" id="scrubGrade">0,0 %</span>
@@ -2261,7 +2346,7 @@
         </div>
 
         <div class="elev-footer">
-          <div class="slope-legend" aria-label="Leyenda de pendientes">
+          <div class="slope-legend" role="group" aria-label="Leyenda de pendientes">
             <span class="legend-item"><span class="legend-swatch" style="background:#10b981;"></span>Bajada (&lt;-0,8 %)</span>
             <span class="legend-item"><span class="legend-swatch" style="background:#6366f1;"></span>Llano / falso llano</span>
             <span class="legend-item"><span class="legend-swatch" style="background:#f59e0b;"></span>Subida (+0,8 a +2 %)</span>
@@ -2299,7 +2384,7 @@
           </div>
         </div>
 
-        <div class="table-scroll">
+        <div class="table-scroll" tabindex="0" aria-label="Tabla desplazable de parciales">
           <table class="splits-table">
             <thead>
               <tr>
@@ -2348,9 +2433,9 @@
               <div class="gel-size-row">
                 <span class="metric-sub" id="gelFormulaSub">Geles de 30 g CHO · cada ~28 min</span>
                 <div class="segmented-tabs" role="group" aria-label="Gramos de carbohidratos por gel">
-                  <button class="seg-tab" type="button" data-gel-g="25">25 g</button>
-                  <button class="seg-tab is-active" type="button" data-gel-g="30">30 g</button>
-                  <button class="seg-tab" type="button" data-gel-g="40">40 g</button>
+                  <button class="seg-tab" type="button" data-gel-g="25" aria-pressed="false">25 g</button>
+                  <button class="seg-tab is-active" type="button" data-gel-g="30" aria-pressed="true">30 g</button>
+                  <button class="seg-tab" type="button" data-gel-g="40" aria-pressed="false">40 g</button>
                 </div>
               </div>
             </div>
@@ -2449,19 +2534,19 @@
               </div>
               <div class="split-boxes">
                 <div class="stat-box is-warn">
-                  <span class="stat-k">Caída +10 s/km (últ. 7,2 km)</span>
+                  <span class="stat-k" id="wall10Label">Caída +10 s/km (últ. 7,2 km)</span>
                   <span class="stat-v" id="wall10Finish">03:31:12</span>
                   <span class="stat-sub" id="wall10Detail">+01:12 · Colchón previo: -2,1 s/km</span>
                 </div>
                 <div class="stat-box is-danger">
-                  <span class="stat-k">Caída +20 s/km (últ. 7,2 km)</span>
+                  <span class="stat-k" id="wall20Label">Caída +20 s/km (últ. 7,2 km)</span>
                   <span class="stat-v" id="wall20Finish">03:32:24</span>
                   <span class="stat-sub" id="wall20Detail">+02:24 · Colchón previo: -4,1 s/km</span>
                 </div>
               </div>
               <div class="callout-box is-neutral">
                 <div class="callout-title">
-                  <span>Diagnóstico de margen en Km 35</span>
+                  <span id="wallVerdictTitle">Diagnóstico de margen en Km 35</span>
                   <span id="wallVerdictTag">Equilibrado</span>
                 </div>
                 <p class="callout-desc" id="wallVerdictDesc">Con estrategia GAP llegas al pie de Ronda de Segovia con energía preservada para sostener la cuesta final sin hipotecar las piernas en Casa de Campo.</p>
@@ -2498,11 +2583,13 @@
           class="cmd-input"
           id="cmdInput"
           type="text"
+          role="combobox"
           autocomplete="off"
           spellcheck="false"
           placeholder="Escribe un comando o busca un enlace..."
           aria-label="Buscar comando o enlace"
           aria-autocomplete="list"
+          aria-expanded="false"
           aria-controls="cmdResults"
         >
         <button class="cmd-esc" id="cmdEscBtn" type="button" aria-label="Cerrar paleta de comandos">ESC</button>
@@ -2514,7 +2601,7 @@
           <span><span class="kbd">↵</span> ejecutar</span>
           <span><span class="kbd">ESC</span> cerrar</span>
         </span>
-        <span id="cmdCount"></span>
+        <span id="cmdCount" aria-live="polite"></span>
       </div>
     </div>
   </div>
@@ -2529,9 +2616,11 @@
     // =========================================================================
     // 1. TEMA OSCURO / CLARO (sincronizado mediante localStorage 'theme')
     // =========================================================================
+    const mainEl = document.querySelector('main');
     const toggleBtn = document.getElementById('themeToggle');
     const themeText = document.getElementById('themeText');
     const themeIcon = document.getElementById('themeIcon');
+    const themeColorMeta = document.getElementById('themeColorMeta');
 
     const sunPath = 'M12 3a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1zm0 15a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1zm9-6a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zM5 12a1 1 0 0 1-1 1H3a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zm13.364-6.364a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zM7.757 16.243a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zm10.607 1.414a1 1 0 0 1-1.414 0l-.707-.707a1 1 0 1 1 1.414-1.414l.707.707a1 1 0 0 1 0 1.414zM7.757 7.757a1 1 0 0 1-1.414 0l-.707-.707A1 1 0 0 1 7.05 5.636l.707.707a1 1 0 0 1 0 1.414zM12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z';
     const moonPath = 'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z';
@@ -2540,23 +2629,28 @@
       if (theme === 'light') {
         document.body.classList.add('light-theme');
         themeText.textContent = 'Modo oscuro';
+        toggleBtn.setAttribute('aria-pressed', 'true');
         themeIcon.innerHTML = `<path d="${moonPath}"/>`;
+        if (themeColorMeta) themeColorMeta.content = '#f8fafc';
       } else {
         document.body.classList.remove('light-theme');
         themeText.textContent = 'Modo claro';
+        toggleBtn.setAttribute('aria-pressed', 'false');
         themeIcon.innerHTML = `<path d="${sunPath}"/>`;
+        if (themeColorMeta) themeColorMeta.content = '#0b0c0e';
       }
     }
 
     let savedTheme = 'dark';
     try {
-      savedTheme = localStorage.getItem('theme') || 'dark';
+      const stored = localStorage.getItem('theme');
+      savedTheme = stored || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
     } catch {
-      savedTheme = 'dark';
+      savedTheme = document.body.classList.contains('light-theme') ? 'light' : 'dark';
     }
     applyTheme(savedTheme);
 
-    function toggleTheme() {
+    function toggleTheme(notify = false) {
       const nextTheme = document.body.classList.contains('light-theme') ? 'dark' : 'light';
       try {
         localStorage.setItem('theme', nextTheme);
@@ -2564,9 +2658,12 @@
         // Ignorar restricciones de almacenamiento
       }
       applyTheme(nextTheme);
+      if (notify) {
+        showToast(nextTheme === 'light' ? 'Modo claro activado' : 'Modo oscuro activado');
+      }
     }
 
-    toggleBtn.addEventListener('click', toggleTheme);
+    toggleBtn.addEventListener('click', () => toggleTheme(false));
 
     window.addEventListener('storage', (e) => {
       if (e.key === 'theme') {
@@ -2602,19 +2699,26 @@
       }
 
       if (!copied) {
+        const prevFocus = document.activeElement;
         const helper = document.createElement('textarea');
         helper.value = text;
         helper.setAttribute('readonly', '');
         helper.style.position = 'fixed';
+        helper.style.top = '0';
+        helper.style.left = '0';
         helper.style.opacity = '0';
         document.body.appendChild(helper);
         helper.select();
+        helper.setSelectionRange(0, text.length);
         try {
           copied = document.execCommand('copy');
         } catch {
           copied = false;
         }
         document.body.removeChild(helper);
+        if (prevFocus && typeof prevFocus.focus === 'function') {
+          prevFocus.focus();
+        }
       }
 
       showToast(copied ? label : 'No se pudo acceder al portapapeles');
@@ -2915,15 +3019,17 @@
         return 650;
       };
 
+      const hasPartialTail = (distKm - whole) >= 0.005;
       for (let k = 0; k <= whole; k++) {
-        const u = distKm > 0 ? k / distKm : 0;
+        const kmVal = (k === whole && !hasPartialTail) ? distKm : k;
+        const u = distKm > 0 ? kmVal / distKm : 0;
         let name = `Sector Madrid · Km ${k}`;
         if (k === 0) name = 'Salida · Paseo de la Castellana';
-        else if (k === whole && Math.abs(distKm - whole) < 0.001) name = `Meta (${formatKmES(distKm, 2)} km)`;
-        nodes.push({ km: k, alt: sampleAt(u), name });
+        else if (k === whole && !hasPartialTail) name = `Meta (${formatKmES(distKm, 2)} km)`;
+        nodes.push({ km: kmVal, alt: sampleAt(u), name });
       }
-      if (distKm - whole >= 0.005) {
-        nodes.push({ km: distKm, alt: 650, name: `Meta (${formatKmES(distKm, 2)} km)` });
+      if (hasPartialTail) {
+        nodes.push({ km: distKm, alt: sampleAt(1), name: `Meta (${formatKmES(distKm, 2)} km)` });
       }
       return nodes;
     }
@@ -2937,17 +3043,26 @@
       const halfKm = Number((distKm / 2).toFixed(1));
       return [
         { km: 0, label: 'Salida 09:00', short: 'Salida', align: 'start' },
-        { km: maxNode.km, label: `Cota Máx (Km ${formatKmES(maxNode.km, 0)})`, short: `Km ${formatKmES(maxNode.km, 0)}`, align: 'middle' },
+        { km: maxNode.km, label: `Cota Máx (Km ${formatKmES(maxNode.km, 0)})`, short: `Km ${formatKmES(maxNode.km, 0)}`, align: 'middle', isPeak: true },
         { km: halfKm, label: `Mitad (${formatKmES(halfKm, 1)} km)`, short: '50 %', align: 'middle' },
         { km: distKm, label: `Meta (${formatKmES(distKm, 1)} km)`, short: 'Meta', align: 'end' }
       ];
     }
 
-    function getIntensityZone(paceSec) {
-      if (paceSec < 225) return { z: 5, label: 'Z5 · Competición Élite / Sub-2h40', sub: 'Ritmo umbral superior' };
-      if (paceSec < 265) return { z: 4, label: 'Z4 · Umbral Competitivo Alto', sub: 'Sub-3h05 / alta exigencia' };
-      if (paceSec < 315) return { z: 3, label: 'Z3 · Ritmo Maratón Aeróbico', sub: 'Objetivo sub-3h40 · eficiente' };
-      if (paceSec < 365) return { z: 2, label: 'Z2 · Resistencia Aeróbica Base', sub: 'Sostenible · quema de grasas' };
+    function getIntensityZone(paceSec, presetId) {
+      const isMarathon = presetId === 'marathon';
+      if (paceSec < 225) {
+        return { z: 5, label: isMarathon ? 'Z5 · Competición Élite / Sub-2h40' : 'Z5 · Ritmo Élite / Competición', sub: 'Ritmo umbral superior' };
+      }
+      if (paceSec < 265) {
+        return { z: 4, label: 'Z4 · Umbral Competitivo Alto', sub: isMarathon ? 'Sub-3h05 / alta exigencia' : 'Alta exigencia aeróbica-anaeróbica' };
+      }
+      if (paceSec < 315) {
+        return { z: 3, label: isMarathon ? 'Z3 · Ritmo Maratón Aeróbico' : 'Z3 · Tempo Aeróbico Sostenido', sub: isMarathon ? 'Objetivo sub-3h40 · eficiente' : 'Ritmo crucero exigente y eficiente' };
+      }
+      if (paceSec < 365) {
+        return { z: 2, label: 'Z2 · Resistencia Aeróbica Base', sub: 'Sostenible · quema de grasas' };
+      }
       return { z: 1, label: 'Z1 · Fondo Suave / Acabar Disfrutando', sub: 'Esfuerzo controlado y constante' };
     }
 
@@ -3093,17 +3208,17 @@
       const durationHours = totalSec / 3600;
       const nutrition = computeNutrition(dist, durationHours, avgPaceSec, sampleAtKm);
 
-      // Simulador El Muro (últimos 7,195 km en maratón o último ~17% en otras distancias)
+      // Simulador El Muro (últimos 7,195 km en maratón o último ~20 % en otras distancias)
       const wallStartKm = state.presetId === 'marathon' ? 35 : Number((dist * 0.80).toFixed(1));
-      const wallLenKm = Math.max(0.5, dist - wallStartKm);
+      const wallLenKm = Math.max(0.1, dist - wallStartKm);
       const wallStartSample = sampleAtKm(wallStartKm);
       const evenAtWallStart = avgPaceSec * wallStartKm;
       const bankAtWallStartSec = evenAtWallStart - wallStartSample.cumSec; // >0 vas por delante del ritmo medio
 
       const impact10Sec = wallLenKm * 10;
       const impact20Sec = wallLenKm * 20;
-      const cushionPerKm10 = impact10Sec / Math.max(1, wallStartKm);
-      const cushionPerKm20 = impact20Sec / Math.max(1, wallStartKm);
+      const cushionPerKm10 = impact10Sec / Math.max(0.1, wallStartKm);
+      const cushionPerKm20 = impact20Sec / Math.max(0.1, wallStartKm);
 
       return {
         dist,
@@ -3142,10 +3257,12 @@
     }
 
     function computeNutrition(dist, durationHours, avgPaceSec, sampleAtKm) {
-      // Para carreras cortas (< 1h15 / 10K)
+      // Para carreras cortas (<= 10,5 km o < 1h06)
       if (dist <= 10.5 || durationHours < 1.1) {
+        const is10k = dist <= 10.5;
         return {
           isShort: true,
+          is10k,
           choRate: 0,
           totalCho: 0,
           gelCount: 0,
@@ -3157,7 +3274,9 @@
           totalSodiumMg: Math.round(300 * durationHours),
           caffeineKm: null,
           caffeineClock: 'Pre-salida (08:15)',
-          caffeineText: 'En un 10K no necesitas geles durante la carrera. Si toleras cafeína, toma 100–150 mg unos 45 min antes de la salida (08:15 h) y solo agua si hace calor en el Km 5.'
+          caffeineText: is10k
+            ? 'En un 10K no necesitas geles durante la carrera. Si toleras cafeína, toma 100–150 mg unos 45 min antes de la salida (08:15 h) y solo agua si hace calor en el Km 5.'
+            : 'Para esfuerzos de menos de 1h06 los depósitos de glucógeno son suficientes. Si toleras cafeína, toma 100–150 mg unos 45 min antes de la salida (08:15 h) e hidrátate a sorbos.'
         };
       }
 
@@ -3177,10 +3296,11 @@
       // Descontar últimos ~15 min donde ya no da tiempo a absorber otro gel
       const fuelingHours = Math.max(0.5, durationHours - 0.25);
       const rawCount = Math.max(1, Math.round((choRate * fuelingHours) / state.gelCarbsGrams));
-      const gelCount = dist >= 35 ? clamp(rawCount, 4, 10) : clamp(rawCount, 1, 5);
+      const maxGels = dist > 45 ? Math.max(10, Math.ceil(dist / 4)) : (dist >= 35 ? 10 : 5);
+      const gelCount = dist >= 35 ? clamp(rawCount, 4, maxGels) : clamp(rawCount, 1, maxGels);
 
       // Puntos óptimos sincronizados con los avituallamientos de Madrid (5, 7.5, 10, 12.5, 15, 17.5, 20, 22.5, 25, 27.5, 30, 32.5, 35, 37.5)
-      const gelKms = [];
+      let gelKms = [];
       if (state.presetId === 'marathon' && gelCount === 5) {
         gelKms.push(7, 14, 21, 28, 35);
       } else if (state.presetId === 'marathon' && gelCount === 6) {
@@ -3190,12 +3310,23 @@
       } else if (state.presetId === 'marathon' && gelCount === 8) {
         gelKms.push(5, 10, 15, 20, 24, 28, 32, 36);
       } else {
-        const lastGelKm = Math.max(4, dist - Math.min(7, dist * 0.17));
-        const step = lastGelKm / gelCount;
-        for (let i = 1; i <= gelCount; i++) {
-          gelKms.push(Math.max(4, Math.round(step * i)));
+        const lastGelKm = Math.max(4, Math.floor(dist - Math.min(7, dist * 0.17)));
+        const firstGelKm = Math.min(4, Math.max(2, Math.floor(lastGelKm / gelCount)));
+        if (gelCount === 1) {
+          gelKms.push(Math.max(3, Math.round(lastGelKm * 0.65)));
+        } else {
+          const span = Math.max(1, lastGelKm - firstGelKm);
+          for (let i = 0; i < gelCount; i++) {
+            let km = Math.round(firstGelKm + (span * i) / (gelCount - 1));
+            if (gelKms.length > 0 && km <= gelKms[gelKms.length - 1]) {
+              km = gelKms[gelKms.length - 1] + 1;
+            }
+            if (km < dist) gelKms.push(km);
+          }
         }
       }
+
+      const effectiveGelCount = gelKms.length;
 
       // Identificar gel de cafeína más cercano a Km 28 (maratón) o al 65 % del recorrido
       const targetCafKm = state.presetId === 'marathon' ? 28 : Math.round(dist * 0.65);
@@ -3220,7 +3351,9 @@
         };
       });
 
-      const intervalMin = Math.round((durationHours * 60) / (gelCount + 1));
+      const intervalMin = effectiveGelCount > 1
+        ? Math.round((gels[effectiveGelCount - 1].cumSec - gels[0].cumSec) / ((effectiveGelCount - 1) * 60))
+        : Math.round((durationHours * 60) / (effectiveGelCount + 1));
       const fluidRateMl = avgPaceSec < 270 ? 650 : (avgPaceSec < 320 ? 600 : 520);
       const totalFluidL = Number(((fluidRateMl / 1000) * durationHours).toFixed(2));
       const sodiumRateMg = avgPaceSec < 270 ? 680 : (avgPaceSec < 320 ? 600 : 520);
@@ -3235,7 +3368,7 @@
         isShort: false,
         choRate,
         totalCho,
-        gelCount,
+        gelCount: effectiveGelCount,
         intervalMin,
         gels,
         fluidRateMl,
@@ -3251,7 +3384,6 @@
     // =========================================================================
     // 8. RENDERIZADO DEL PERFIL ALTIMÉTRICO SVG VECTORIAL PURO
     // =========================================================================
-    const SVG_NS = 'http://www.w3.org/2000/svg';
     const CHART = {
       w: 920,
       h: 315,
@@ -3271,12 +3403,22 @@
     let svgCrosshairDot = null;
     let svgCrosshairPaceDot = null;
     let svgBoundsCache = null;
+    let currentScrubKm = null;
 
     function slopeColor(gradePct) {
       if (gradePct <= -0.8) return '#10b981';
       if (gradePct < 0.8) return '#6366f1';
       if (gradePct <= 2.0) return '#f59e0b';
       return '#f43f5e';
+    }
+
+    function slopeTextColor(gradePct) {
+      const isLight = document.body.classList.contains('light-theme');
+      if (!isLight) return slopeColor(gradePct);
+      if (gradePct <= -0.8) return '#047857';
+      if (gradePct < 0.8) return '#3730a3';
+      if (gradePct <= 2.0) return '#92400e';
+      return '#be123c';
     }
 
     function renderElevationSvg(plan) {
@@ -3362,7 +3504,9 @@
         const my = yOfAlt(sample.alt);
         const labelY = idx % 2 === 0 ? 15 : 27;
         const anchor = m.align || 'middle';
-        const dotColor = m.km === 33 ? '#f43f5e' : (m.km === 7 ? '#f59e0b' : (m.km === 0 || m.km === dist ? '#10b981' : '#818cf8'));
+        const isWall = state.presetId === 'marathon' && m.km === 33;
+        const isPeak = m.isPeak || (state.presetId === '10k' && m.km === 4) || ((state.presetId === 'marathon' || state.presetId === 'half') && m.km === 7);
+        const dotColor = isWall ? '#f43f5e' : (isPeak ? '#f59e0b' : (m.km === 0 || m.km === dist ? '#10b981' : '#818cf8'));
 
         milestonesHtml += `
           <g class="svg-milestone">
@@ -3393,14 +3537,14 @@
         <path d="${areaPath}" fill="url(#elevSlopeGrad)" mask="url(#elevAreaMask)"/>
         <path d="${linePath}" fill="none" stroke="url(#elevSlopeGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
 
-        ${pacePath ? `<path d="${pacePath}" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="5 4" stroke-linecap="round" opacity="0.88"/>` : ''}
+        ${pacePath ? `<path d="${pacePath}" fill="none" stroke="var(--pace-curve)" stroke-width="1.8" stroke-dasharray="5 4" stroke-linecap="round" opacity="0.88"/>` : ''}
 
         <g>${milestonesHtml}</g>
 
         <!-- Crosshair interactivo -->
         <g id="svgCrosshair" style="opacity:0;pointer-events:none;">
           <line id="svgCrosshairLine" x1="0" y1="${CHART.padT}" x2="0" y2="${baseY}" stroke="var(--text-primary)" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.72"/>
-          <circle id="svgCrosshairPaceDot" cx="0" cy="0" r="3.6" fill="#38bdf8" stroke="var(--bg-color)" stroke-width="1.5" style="display:${state.showPaceCurve ? 'inline' : 'none'};"/>
+          <circle id="svgCrosshairPaceDot" cx="0" cy="0" r="3.6" fill="var(--pace-curve)" stroke="var(--bg-color)" stroke-width="1.5" style="display:${state.showPaceCurve ? 'inline' : 'none'};"/>
           <circle id="svgCrosshairDot" cx="0" cy="0" r="5.2" fill="#ffffff" stroke="#6366f1" stroke-width="2.4"/>
         </g>
       `;
@@ -3419,16 +3563,11 @@
     const scrubCumEl = document.getElementById('scrubCum');
     const scrubClockEl = document.getElementById('scrubClock');
 
-    function updateScrubFromClientX(clientX) {
+    function updateScrubAtKm(km, overrideClientX = null) {
       if (!currentPlan || !svgBoundsCache) return;
-      const rect = elevSvg.getBoundingClientRect();
-      if (rect.width <= 0) return;
-
-      const svgX = ((clientX - rect.left) / rect.width) * CHART.w;
-      const relX = clamp((svgX - CHART.padL) / CHART.innerW, 0, 1);
-      const km = relX * svgBoundsCache.dist;
       const sample = currentPlan.sampleAtKm(km);
       if (!sample) return;
+      currentScrubKm = sample.km;
 
       const cx = svgBoundsCache.xOf(sample.km);
       const cy = svgBoundsCache.yOfAlt(sample.alt);
@@ -3452,9 +3591,9 @@
       scrubKmEl.textContent = `Km ${formatKmES(sample.km, 1)}`;
       const gSign = sample.gradePct > 0.05 ? '+' : '';
       scrubGradeEl.textContent = `${gSign}${sample.gradePct.toFixed(1).replace('.', ',')} %`;
-      const gCol = slopeColor(sample.gradePct);
-      scrubGradeEl.style.color = gCol;
-      scrubGradeEl.style.backgroundColor = `${gCol}22`;
+      const gBgCol = slopeColor(sample.gradePct);
+      scrubGradeEl.style.color = slopeTextColor(sample.gradePct);
+      scrubGradeEl.style.backgroundColor = `${gBgCol}22`;
       scrubSectorEl.textContent = sample.sector;
       scrubAltEl.textContent = `${Math.round(sample.alt)} m`;
       scrubPaceEl.textContent = `${formatMS(sample.paceSec)} /km`;
@@ -3463,8 +3602,11 @@
 
       // Posicionar HUD sin salirse de los bordes
       const stageRect = elevStage.getBoundingClientRect();
+      const svgRect = elevSvg.getBoundingClientRect();
       const hudWidth = scrubHud.offsetWidth || 220;
-      const cursorStageX = clientX - stageRect.left;
+      const cursorStageX = overrideClientX !== null
+        ? (overrideClientX - stageRect.left)
+        : ((cx / CHART.w) * svgRect.width + (svgRect.left - stageRect.left));
       let leftPos = cursorStageX + 16;
       if (leftPos + hudWidth > stageRect.width - 10) {
         leftPos = Math.max(10, cursorStageX - hudWidth - 16);
@@ -3473,7 +3615,18 @@
       scrubHud.classList.add('is-visible');
     }
 
+    function updateScrubFromClientX(clientX) {
+      if (!currentPlan || !svgBoundsCache) return;
+      const rect = elevSvg.getBoundingClientRect();
+      if (rect.width <= 0) return;
+
+      const svgX = ((clientX - rect.left) / rect.width) * CHART.w;
+      const relX = clamp((svgX - CHART.padL) / CHART.innerW, 0, 1);
+      updateScrubAtKm(relX * svgBoundsCache.dist, clientX);
+    }
+
     function hideScrub() {
+      currentScrubKm = null;
       const group = document.getElementById('svgCrosshair');
       if (group) group.style.opacity = '0';
       scrubHud.classList.remove('is-visible');
@@ -3485,12 +3638,30 @@
     elevSvg.addEventListener('pointerdown', (e) => {
       updateScrubFromClientX(e.clientX);
     });
+    elevSvg.addEventListener('pointerup', (e) => {
+      if (e.pointerType === 'touch') hideScrub();
+    });
+    elevSvg.addEventListener('pointercancel', hideScrub);
     elevSvg.addEventListener('pointerleave', hideScrub);
-    elevSvg.addEventListener('touchmove', (e) => {
-      if (e.touches && e.touches.length > 0) {
-        updateScrubFromClientX(e.touches[0].clientX);
+    elevSvg.addEventListener('blur', hideScrub);
+    elevSvg.addEventListener('keydown', (e) => {
+      if (!currentPlan) return;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const step = e.shiftKey ? 5 : 1;
+        const base = currentScrubKm === null ? 0 : currentScrubKm;
+        const next = clamp(base + (e.key === 'ArrowRight' ? step : -step), 0, currentPlan.dist);
+        updateScrubAtKm(next);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        updateScrubAtKm(0);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        updateScrubAtKm(currentPlan.dist);
+      } else if (e.key === 'Escape') {
+        hideScrub();
       }
-    }, { passive: true });
+    });
 
     // =========================================================================
     // 9. RENDERIZADO DE TABLA, NUTRICIÓN, EL MURO Y CONTROLES
@@ -3587,6 +3758,7 @@
       } else {
         thSplitCol.textContent = 'Parcial 5K / Km';
         let last5kCum = 0;
+        const usedGels = new Set();
 
         segments.forEach((seg) => {
           const isWhole5 = seg.endKm % 5 === 0 && seg.endKm > 0;
@@ -3595,7 +3767,8 @@
 
           let badges = '';
           const gel = gelMap.get(Math.round(seg.endKm));
-          if (gel && Math.abs(seg.endKm - gel.km) < 0.3) {
+          if (gel && !usedGels.has(gel.index) && Math.abs(seg.endKm - gel.km) < 0.3) {
+            usedGels.add(gel.index);
             badges += gel.hasCaffeine
               ? '<span class="micro-badge mb-caf">⚡ GEL CAF</span>'
               : `<span class="micro-badge mb-gel">GEL #${gel.index}</span>`;
@@ -3651,10 +3824,14 @@
         fuelSummaryPill.textContent = '0 GELES · HIDRATACIÓN';
         choRateValue.textContent = 'No requiere geles en carrera';
         choBarFill.style.width = '18%';
-        choRangeTag.textContent = '< 1h10';
-        gelFormulaSub.textContent = 'Depósitos de glucógeno suficientes para 10K';
+        choRangeTag.textContent = n.is10k ? '≤ 10 km' : '< 1h06';
+        gelFormulaSub.textContent = n.is10k
+          ? 'Depósitos de glucógeno suficientes para 10K'
+          : 'Depósitos de glucógeno suficientes para esfuerzos < 1h06';
         gelCountValue.textContent = '0 geles';
-        gelScheduleChips.innerHTML = '<span class="gel-chip">Solo agua ligera en Km 5 si hace calor</span>';
+        gelScheduleChips.innerHTML = n.is10k
+          ? '<span class="gel-chip">Solo agua ligera en Km 5 si hace calor</span>'
+          : '<span class="gel-chip">Solo agua ligera en avituallamientos si hace calor</span>';
       } else {
         fuelSummaryPill.textContent = `${n.gelCount} GELES · ${n.choRate} G/H`;
         choRateValue.textContent = `${n.choRate} g/h · ${n.totalCho} g total`;
@@ -3699,10 +3876,13 @@
 
       const wallSimTitle = document.getElementById('wallSimTitle');
       const km35BufferBadge = document.getElementById('km35BufferBadge');
+      const wall10Label = document.getElementById('wall10Label');
+      const wall20Label = document.getElementById('wall20Label');
       const wall10Finish = document.getElementById('wall10Finish');
       const wall10Detail = document.getElementById('wall10Detail');
       const wall20Finish = document.getElementById('wall20Finish');
       const wall20Detail = document.getElementById('wall20Detail');
+      const wallVerdictTitle = document.getElementById('wallVerdictTitle');
       const wallVerdictTag = document.getElementById('wallVerdictTag');
       const wallVerdictDesc = document.getElementById('wallVerdictDesc');
 
@@ -3729,8 +3909,15 @@
       gapElevCost.textContent = `Coste desnivel (+${gainM} m D+): +${formatMS(Math.max(0, elevPenaltySec))}`;
 
       // Simulador El Muro
-      wallSimTitle.textContent = `Simulador subida final (Km ${formatKmES(wall.startKm, wall.startKm % 1 === 0 ? 0 : 1)} → ${formatKmES(dist, 1)})`;
-      km35BufferBadge.textContent = `Paso Km ${formatKmES(wall.startKm, 0)}: ${formatHMS(wall.startCumSec)}`;
+      const startKmStr = formatKmES(wall.startKm, wall.startKm % 1 === 0 ? 0 : 1);
+      const wallLenStr = formatKmES(wall.lenKm, 1);
+      const isMarathon = state.presetId === 'marathon';
+
+      wallSimTitle.textContent = `Simulador tramo final (Km ${startKmStr} → ${formatKmES(dist, 1)})`;
+      km35BufferBadge.textContent = `Paso Km ${startKmStr}: ${formatHMS(wall.startCumSec)}`;
+      wall10Label.textContent = `Caída +10 s/km (últ. ${wallLenStr} km)`;
+      wall20Label.textContent = `Caída +20 s/km (últ. ${wallLenStr} km)`;
+      wallVerdictTitle.textContent = `Diagnóstico de margen en Km ${startKmStr}`;
 
       wall10Finish.textContent = formatHMS(wall.finish10Sec);
       wall10Detail.textContent = `+${formatMS(wall.impact10Sec)} · Colchón previo: -${wall.cushionPerKm10.toFixed(1).replace('.', ',')} s/km`;
@@ -3742,23 +3929,27 @@
         riskProfilePill.textContent = 'GAP ÓPTIMO';
         riskProfilePill.className = 'status-pill';
         wallVerdictTag.textContent = wall.bankSec >= 0 ? `+${Math.round(wall.bankSec)}s colchón natural` : `${Math.round(Math.abs(wall.bankSec))}s reserva metabólica`;
-        wallVerdictDesc.textContent = `Al regular en Castellana y Casa de Campo, llegas al Km ${formatKmES(wall.startKm, 0)} con ${wall.bankSec >= 0 ? formatMS(wall.bankSec) + ' de margen natural' : 'glucógeno preservado'} para absorber el desgaste de Ronda de Segovia y Paseo del Prado.`;
+        wallVerdictDesc.textContent = isMarathon
+          ? `Al regular en Castellana y Casa de Campo, llegas al Km ${startKmStr} con ${wall.bankSec >= 0 ? formatMS(wall.bankSec) + ' de margen natural' : 'glucógeno preservado'} para absorber el desgaste de Ronda de Segovia y Paseo del Prado.`
+          : `Al regular el esfuerzo en las subidas, llegas al Km ${startKmStr} con ${wall.bankSec >= 0 ? formatMS(wall.bankSec) + ' de margen natural' : 'glucógeno preservado'} para afrontar los últimos ${wallLenStr} km con solvencia.`;
       } else if (state.strategy === 'negative') {
         riskProfilePill.textContent = 'CONSERVADOR';
         riskProfilePill.className = 'status-pill is-sky';
         wallVerdictTag.textContent = `Reserva ${formatMS(Math.abs(wall.bankSec))}`;
-        wallVerdictDesc.textContent = `Pasas por el Km ${formatKmES(wall.startKm, 0)} ligeramente más lento que la media, pero con las piernas más frescas para acelerar en el tramo final sin sufrir el desplome típico de El Muro.`;
+        wallVerdictDesc.textContent = `Pasas por el Km ${startKmStr} ligeramente más lento que la media, pero con las piernas más frescas para acelerar en el tramo final sin sufrir el desplome típico de El Muro.`;
       } else if (state.strategy === 'positive') {
         const highRisk = state.posPct >= 3.5;
         riskProfilePill.textContent = highRisk ? 'RIESGO ALTO' : 'COLCHÓN ACTIVO';
         riskProfilePill.className = `status-pill ${highRisk ? 'is-rose' : 'is-amber'}`;
         wallVerdictTag.textContent = `+${formatMS(Math.max(0, wall.bankSec))} en el banco`;
-        wallVerdictDesc.textContent = `Llegas al Km ${formatKmES(wall.startKm, 0)} con ${formatMS(Math.max(0, wall.bankSec))} de colchón sobre el objetivo. ${highRisk ? 'Atención: una salida >3,5 % más rápida aumenta mucho el riesgo de pagar factura en Ronda de Segovia.' : 'Margen controlado para amortiguar una pérdida moderada en la subida final.'}`;
+        wallVerdictDesc.textContent = `Llegas al Km ${startKmStr} con ${formatMS(Math.max(0, wall.bankSec))} de colchón sobre el objetivo. ${highRisk ? (isMarathon ? 'Atención: una salida >3,5 % más rápida aumenta mucho el riesgo de pagar factura en Ronda de Segovia.' : 'Atención: una salida >3,5 % más rápida aumenta el riesgo de fatiga prematura en el tramo final.') : 'Margen controlado para amortiguar una pérdida moderada en el tramo final.'}`;
       } else {
         riskProfilePill.textContent = 'EQUILIBRADO';
         riskProfilePill.className = 'status-pill is-indigo';
         wallVerdictTag.textContent = '00:00 margen neutro';
-        wallVerdictDesc.textContent = `Con ritmo constante pasas exacto por el Km ${formatKmES(wall.startKm, 0)}. Ten en cuenta que mantener el mismo ritmo en la cuesta de Km 33–40 exige un esfuerzo fisiológico mayor que en la primera mitad.`;
+        wallVerdictDesc.textContent = isMarathon
+          ? `Con ritmo constante pasas exacto por el Km ${startKmStr}. Ten en cuenta que mantener el mismo ritmo en la cuesta de Km 33–40 exige un esfuerzo fisiológico mayor que en la primera mitad.`
+          : `Con ritmo constante pasas exacto por el Km ${startKmStr}. Ten en cuenta que mantener el mismo ritmo en repechos del tramo final exige un esfuerzo fisiológico mayor que en llano.`;
       }
     }
 
@@ -3777,7 +3968,7 @@
       document.getElementById('elevRangePill').textContent = `${plan.minAlt}–${plan.maxAlt} m`;
 
       // Zona de intensidad
-      const zone = getIntensityZone(plan.avgPaceSec);
+      const zone = getIntensityZone(plan.avgPaceSec, state.presetId);
       document.getElementById('intensityZoneLabel').textContent = zone.label;
       document.getElementById('intensityZoneSub').textContent = zone.sub;
       document.querySelectorAll('#intensityZoneBar .zone-seg').forEach((seg) => {
@@ -3795,7 +3986,9 @@
       // Highlight quick target chips
       document.querySelectorAll('#quickTargets .quick-chip').forEach((btn) => {
         const sec = Number(btn.dataset.sec);
-        btn.classList.toggle('is-active', Math.abs(sec - state.targetSeconds) <= 2);
+        const active = Math.abs(sec - state.targetSeconds) <= 2;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
     }
 
@@ -3813,6 +4006,7 @@
       if (skipSource !== 'timeSlider') {
         document.getElementById('timeSlider').value = String(total);
       }
+      document.getElementById('timeSlider').setAttribute('aria-valuetext', formatHMS(total));
 
       const paceSec = Math.round(state.targetSeconds / state.distanceKm);
       const pm = Math.floor(paceSec / 60);
@@ -3825,8 +4019,10 @@
       if (skipSource !== 'paceSlider') {
         document.getElementById('paceSlider').value = String(paceSec);
       }
+      document.getElementById('paceSlider').setAttribute('aria-valuetext', `${formatMS(paceSec)} por kilómetro`);
     }
 
+    let pendingSkipSource = undefined;
     function updateAll(skipSource = null) {
       syncInputsFromState(skipSource);
       currentPlan = computeRacePlan();
@@ -3838,11 +4034,16 @@
     }
 
     function scheduleUpdate(skipSource = null) {
+      if (pendingSkipSource === undefined || skipSource === null) {
+        pendingSkipSource = skipSource;
+      }
       if (rafPending) return;
       rafPending = true;
       requestAnimationFrame(() => {
+        const src = pendingSkipSource === undefined ? null : pendingSkipSource;
+        pendingSkipSource = undefined;
         rafPending = false;
-        updateAll(skipSource);
+        updateAll(src);
       });
     }
 
@@ -3883,6 +4084,7 @@
       timeSlider.min = String(minSec);
       timeSlider.max = String(maxSec);
       timeSlider.step = state.distanceKm >= 20 ? '5' : '1';
+      inputHours.max = String(Math.max(12, Math.ceil(maxSec / 3600)));
 
       const minPace = Math.floor(minSec / state.distanceKm);
       const maxPace = Math.ceil(maxSec / state.distanceKm);
@@ -3900,6 +4102,7 @@
           b.type = 'button';
           b.className = 'quick-chip';
           b.dataset.sec = String(qt.sec);
+          b.setAttribute('aria-pressed', 'false');
           b.textContent = qt.label;
           b.addEventListener('click', () => {
             state.targetSeconds = qt.sec;
@@ -3918,7 +4121,9 @@
       state.presetId = presetId;
 
       document.querySelectorAll('#distancePresets .preset-btn').forEach((b) => {
-        b.classList.toggle('is-active', b.dataset.preset === presetId);
+        const active = b.dataset.preset === presetId;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
 
       customDistWrap.hidden = presetId !== 'custom';
@@ -3934,6 +4139,14 @@
         configureDistanceBounds('custom', true);
         scheduleUpdate();
       }
+    });
+
+    customDistInput.addEventListener('change', () => {
+      if (state.presetId !== 'custom') return;
+      const val = clamp(parseFloat(customDistInput.value) || 15, 1, 100);
+      customDistInput.value = val.toFixed(1);
+      configureDistanceBounds('custom', true);
+      updateAll();
     });
 
     // Sliders bidireccionales Tiempo <-> Ritmo
@@ -3952,15 +4165,18 @@
 
     // Inputs numéricos precisos de Tiempo (HH:MM:SS)
     function handleTimeInputs(normalize = false) {
-      const h = clamp(parseInt(inputHours.value, 10) || 0, 0, 12);
-      const m = clamp(parseInt(inputMinutes.value, 10) || 0, 0, 59);
-      const s = clamp(parseInt(inputSeconds.value, 10) || 0, 0, 59);
       const minSec = Number(timeSlider.min);
       const maxSec = Number(timeSlider.max);
+      const maxHours = Math.max(12, Math.ceil(maxSec / 3600));
+      const h = clamp(parseInt(inputHours.value, 10) || 0, 0, maxHours);
+      const m = clamp(parseInt(inputMinutes.value, 10) || 0, 0, 59);
+      const s = clamp(parseInt(inputSeconds.value, 10) || 0, 0, 59);
       const rawSec = h * 3600 + m * 60 + s;
       if (rawSec > 0) {
         state.targetSeconds = clamp(rawSec, minSec, maxSec);
         scheduleUpdate(normalize ? null : 'timeInputs');
+      } else if (normalize) {
+        syncInputsFromState(null);
       }
     }
 
@@ -3971,14 +4187,19 @@
 
     // Inputs numéricos precisos de Ritmo (MM:SS /km)
     function handlePaceInputs(normalize = false) {
-      const pm = clamp(parseInt(inputPaceMin.value, 10) || 0, 2, 12);
-      const ps = clamp(parseInt(inputPaceSec.value, 10) || 0, 0, 59);
+      const rawPm = parseInt(inputPaceMin.value, 10);
+      const rawPs = parseInt(inputPaceSec.value, 10);
+      if (!normalize && (Number.isNaN(rawPm) || rawPm < 2)) return;
+      const pm = clamp(Number.isNaN(rawPm) ? 5 : rawPm, 2, 12);
+      const ps = clamp(Number.isNaN(rawPs) ? 0 : rawPs, 0, 59);
       const pSec = pm * 60 + ps;
       const minSec = Number(timeSlider.min);
       const maxSec = Number(timeSlider.max);
       if (pSec >= 120) {
         state.targetSeconds = clamp(Math.round(pSec * state.distanceKm), minSec, maxSec);
         scheduleUpdate(normalize ? null : 'paceInputs');
+      } else if (normalize) {
+        syncInputsFromState(null);
       }
     }
 
@@ -4007,6 +4228,8 @@
         strategySlider.max = '-0.5';
         strategySlider.step = '0.5';
         strategySlider.value = String(state.negPct);
+        strategySlider.setAttribute('aria-label', 'Agresividad Negative Split en porcentaje');
+        strategySlider.setAttribute('aria-valuetext', `${state.negPct.toFixed(1).replace('.', ',')} %`);
         strategySliderVal.textContent = `${state.negPct.toFixed(1).replace('.', ',')} %`;
       } else if (state.strategy === 'positive') {
         strategyParamTitle.textContent = 'Margen Positive Split (1.ª mitad más rápida)';
@@ -4016,6 +4239,8 @@
         strategySlider.max = '5.0';
         strategySlider.step = '0.5';
         strategySlider.value = String(state.posPct);
+        strategySlider.setAttribute('aria-label', 'Margen Positive Split en porcentaje');
+        strategySlider.setAttribute('aria-valuetext', `+${state.posPct.toFixed(1).replace('.', ',')} %`);
         strategySliderVal.textContent = `+${state.posPct.toFixed(1).replace('.', ',')} %`;
       } else {
         strategyParamTitle.textContent = 'Ajuste GAP · Intensidad fisiológica por pendiente';
@@ -4025,6 +4250,8 @@
         strategySlider.max = '120';
         strategySlider.step = '5';
         strategySlider.value = String(state.gapWeight);
+        strategySlider.setAttribute('aria-label', 'Intensidad de ajuste GAP en porcentaje');
+        strategySlider.setAttribute('aria-valuetext', `${state.gapWeight} %`);
         strategySliderVal.textContent = `${state.gapWeight} %`;
       }
     }
@@ -4048,13 +4275,19 @@
       const v = parseFloat(strategySlider.value);
       if (state.strategy === 'negative') {
         state.negPct = v;
-        strategySliderVal.textContent = `${v.toFixed(1).replace('.', ',')} %`;
+        const txt = `${v.toFixed(1).replace('.', ',')} %`;
+        strategySliderVal.textContent = txt;
+        strategySlider.setAttribute('aria-valuetext', txt);
       } else if (state.strategy === 'positive') {
         state.posPct = v;
-        strategySliderVal.textContent = `+${v.toFixed(1).replace('.', ',')} %`;
+        const txt = `+${v.toFixed(1).replace('.', ',')} %`;
+        strategySliderVal.textContent = txt;
+        strategySlider.setAttribute('aria-valuetext', txt);
       } else if (state.strategy === 'gap') {
         state.gapWeight = v;
-        strategySliderVal.textContent = `${v} %`;
+        const txt = `${v} %`;
+        strategySliderVal.textContent = txt;
+        strategySlider.setAttribute('aria-valuetext', txt);
       }
       scheduleUpdate();
     });
@@ -4089,7 +4322,9 @@
       btn.addEventListener('click', () => {
         state.gelCarbsGrams = Number(btn.dataset.gelG);
         document.querySelectorAll('[data-gel-g]').forEach((b) => {
-          b.classList.toggle('is-active', Number(b.dataset.gelG) === state.gelCarbsGrams);
+          const active = Number(b.dataset.gelG) === state.gelCarbsGrams;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
         updateAll();
       });
@@ -4103,8 +4338,8 @@
       const p = currentPlan;
       const stratNames = {
         even: 'Ritmo Constante (0 %)',
-        negative: `Negative Split (${state.negPct.toFixed(1)} %)`,
-        positive: `Positive Split (+${state.posPct.toFixed(1)} %)`,
+        negative: `Negative Split (${state.negPct.toFixed(1).replace('.', ',')} %)`,
+        positive: `Positive Split (+${state.posPct.toFixed(1).replace('.', ',')} %)`,
         gap: `GAP Pendiente Madrid (${state.gapWeight} %)`
       };
 
@@ -4117,11 +4352,22 @@
         'KM     | RITMO  | ACUMULADO | RELOJ    | NOTA'
       ];
 
-      const checkpoints = state.presetId === 'marathon'
-        ? [5, 10, 15, 20, 21.097, 25, 30, 33, 35, 40, 42.195]
-        : (state.presetId === 'half'
-          ? [5, 10, 15, 20, 21.097]
-          : (state.presetId === '10k' ? [2, 4, 5, 8, 10] : [Math.round(p.dist * 0.25), Math.round(p.dist * 0.5), Math.round(p.dist * 0.75), p.dist]));
+      let checkpoints;
+      if (state.presetId === 'marathon') {
+        checkpoints = [5, 10, 15, 20, 21.097, 25, 30, 33, 35, 40, 42.195];
+      } else if (state.presetId === 'half') {
+        checkpoints = [5, 10, 15, 20, 21.097];
+      } else if (state.presetId === '10k') {
+        checkpoints = [2, 4, 5, 8, 10];
+      } else {
+        const rawCps = [
+          Number((p.dist * 0.25).toFixed(1)),
+          Number((p.dist * 0.5).toFixed(1)),
+          Number((p.dist * 0.75).toFixed(1)),
+          p.dist
+        ];
+        checkpoints = Array.from(new Set(rawCps.filter((k) => k > 0 && k <= p.dist))).sort((a, b) => a - b);
+      }
 
       let prevKm = 0;
       let prevCum = 0;
@@ -4129,8 +4375,10 @@
         const s = p.sampleAtKm(km);
         const segLen = km - prevKm;
         const segPace = segLen > 0 ? (s.cumSec - prevCum) / segLen : p.avgPaceSec;
-        const kmTxt = (km === 42.195 || km === 21.097 ? km.toFixed(1) : String(km)).padEnd(6, ' ');
-        const note = km === 21.097 && state.presetId === 'marathon' ? 'MEDIA' : (km === 33 ? 'EL MURO' : (Math.abs(km - p.dist) < 0.01 ? 'META' : ''));
+        const kmTxt = (km % 1 !== 0 ? formatKmES(km, 1) : String(km)).padEnd(6, ' ');
+        const note = km === 21.097 && state.presetId === 'marathon'
+          ? 'MEDIA'
+          : (state.presetId === 'marathon' && km === 33 ? 'EL MURO' : (Math.abs(km - p.dist) < 0.01 ? 'META' : ''));
         lines.push(`${kmTxt} | ${formatMS(segPace)} | ${formatHMS(s.cumSec)}  | ${s.clock} | ${note}`);
         prevKm = km;
         prevCum = s.cumSec;
@@ -4149,13 +4397,15 @@
 
     const copyWristBtn = document.getElementById('copyWristBtn');
     const copyWristText = document.getElementById('copyWristText');
+    let copyWristTimer = null;
 
     async function copyWristCheatSheet() {
       const text = buildWristCheatSheet();
       const ok = await copyTextWithFeedback(text, 'Chuleta de muñeca y parciales copiados al portapapeles');
       if (ok) {
         copyWristText.textContent = '¡Chuleta copiada!';
-        setTimeout(() => {
+        clearTimeout(copyWristTimer);
+        copyWristTimer = setTimeout(() => {
           copyWristText.textContent = 'Copiar tabla / Chuleta de muñeca';
         }, 2000);
       }
@@ -4165,11 +4415,13 @@
 
     const copyUrlBtn = document.getElementById('copyUrlBtn');
     const copyUrlText = document.getElementById('copyUrlText');
+    let copyUrlTimer = null;
     copyUrlBtn.addEventListener('click', async () => {
       const ok = await copyTextWithFeedback('https://sfrutosr.github.io/pace/', 'URL copiada: https://sfrutosr.github.io/pace/');
       if (ok) {
         copyUrlText.textContent = '¡Enlace copiado!';
-        setTimeout(() => {
+        clearTimeout(copyUrlTimer);
+        copyUrlTimer = setTimeout(() => {
           copyUrlText.textContent = 'Copiar enlace /pace';
         }, 2000);
       }
@@ -4264,7 +4516,7 @@
         icon: cmdIcons.llms,
         tag: '.txt',
         keywords: 'llms txt ia ai llm markdown bot agente crawler datos estructurados contexto',
-        action: () => window.open('https://sfrutosr.github.io/llms.txt', '_blank', 'noopener,noreferrer')
+        action: () => window.open('../llms.txt', '_blank', 'noopener,noreferrer')
       },
       {
         id: 'copy-wrist',
@@ -4284,11 +4536,7 @@
         icon: cmdIcons.theme,
         tag: 'T',
         keywords: 'tema oscuro claro dark light apariencia colores sol luna modo',
-        action: () => {
-          toggleTheme();
-          const isLight = document.body.classList.contains('light-theme');
-          showToast(isLight ? 'Modo claro activado' : 'Modo oscuro activado');
-        }
+        action: () => toggleTheme(true)
       },
       {
         id: 'copy-pace-url',
@@ -4306,6 +4554,7 @@
         title: 'Strava (@sergiofrutos)',
         subtitle: 'strava.com/athletes/sergiofrutos',
         icon: cmdIcons.strava,
+        tag: 'Run',
         keywords: 'strava correr running maraton deporte barefoot atletismo madrid',
         action: () => window.open('https://www.strava.com/athletes/sergiofrutos', '_blank', 'noopener,noreferrer')
       },
@@ -4376,6 +4625,7 @@
           currentCategory = cmd.category;
           const label = document.createElement('div');
           label.className = 'cmd-group-label';
+          label.setAttribute('role', 'presentation');
           label.textContent = currentCategory;
           fragment.appendChild(label);
         }
@@ -4384,6 +4634,7 @@
         btn.type = 'button';
         btn.className = 'cmd-item';
         btn.id = `cmd-opt-${cmd.id}`;
+        btn.tabIndex = -1;
         btn.setAttribute('role', 'option');
         btn.setAttribute('aria-selected', index === activeIndex ? 'true' : 'false');
         btn.dataset.index = String(index);
@@ -4395,13 +4646,19 @@
             <span class="cmd-item-subtitle"></span>
           </span>
           <span class="cmd-item-meta" aria-hidden="true">
-            ${cmd.tag ? `<span class="cmd-item-tag">${cmd.tag}</span>` : ''}
             <span class="cmd-item-arrow">↵</span>
           </span>
         `;
 
         btn.querySelector('.cmd-item-title').textContent = cmd.title;
         btn.querySelector('.cmd-item-subtitle').textContent = cmd.subtitle;
+        if (cmd.tag) {
+          const tagEl = document.createElement('span');
+          tagEl.className = 'cmd-item-tag';
+          tagEl.textContent = cmd.tag;
+          const metaEl = btn.querySelector('.cmd-item-meta');
+          metaEl.insertBefore(tagEl, metaEl.firstChild);
+        }
         fragment.appendChild(btn);
       });
 
@@ -4420,6 +4677,8 @@
       renderCommands();
       cmdBackdrop.classList.add('is-open');
       cmdBackdrop.setAttribute('aria-hidden', 'false');
+      cmdInput.setAttribute('aria-expanded', 'true');
+      if (mainEl) mainEl.inert = true;
       document.body.style.overflow = 'hidden';
       requestAnimationFrame(() => cmdInput.focus());
     }
@@ -4428,6 +4687,8 @@
       if (!isPaletteOpen()) return;
       cmdBackdrop.classList.remove('is-open');
       cmdBackdrop.setAttribute('aria-hidden', 'true');
+      cmdInput.setAttribute('aria-expanded', 'false');
+      if (mainEl) mainEl.inert = false;
       document.body.style.overflow = '';
       if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
         lastFocusedElement.focus();
@@ -4472,16 +4733,20 @@
       if (!Number.isNaN(idx)) executeCommand(idx);
     });
 
-    // Atajos de teclado globales (Cmd/Ctrl + K, Esc, B, T)
+    // Atajos de teclado globales (Cmd/Ctrl + K, B, T)
     document.addEventListener('keydown', (e) => {
-      if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === 'k') {
+      if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && (e.key || '').toLowerCase() === 'k') {
         e.preventDefault();
         togglePalette();
         return;
       }
 
       if (isPaletteOpen()) {
-        if (e.key === 'Escape') {
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          if (document.activeElement === cmdInput) cmdEscBtn.focus();
+          else cmdInput.focus();
+        } else if (e.key === 'Escape') {
           e.preventDefault();
           closePalette();
         } else if (e.key === 'ArrowDown') {
@@ -4504,15 +4769,17 @@
         return;
       }
 
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
       const tag = document.activeElement?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.isContentEditable) return;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || document.activeElement?.isContentEditable) return;
 
-      const key = e.key.toLowerCase();
-      if (key === 't') {
+      const key = (e.key || '').toLowerCase();
+      if (e.key === 'Escape') {
+        hideScrub();
+      } else if (key === 't') {
         e.preventDefault();
-        toggleTheme();
-      } else if (key === 'b' || e.key === 'Escape') {
+        toggleTheme(true);
+      } else if (key === 'b') {
         e.preventDefault();
         window.location.href = '../';
       }
