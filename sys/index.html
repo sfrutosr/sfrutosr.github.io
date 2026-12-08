@@ -5,16 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests;">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="robots" content="noindex">
+  <meta name="theme-color" id="themeColorMeta" content="#0b0c0e">
   <title>Diagnóstico del Sistema (/sys) · Sergio Frutos</title>
   <meta name="description" content="Panel de telemetría y diagnóstico del sistema en tiempo real ejecutado 100 % en local en el navegador. Cero APIs externas, cero cookies y cero rastreadores.">
+  <link rel="canonical" href="https://sfrutosr.github.io/sys/">
   <link rel="icon" type="image/jpeg" href="../avatar.jpeg">
   <link rel="apple-touch-icon" href="../avatar.jpeg">
   <link rel="me" href="https://github.com/sfrutosr">
   <link rel="alternate" type="text/plain" href="https://sfrutosr.github.io/llms.txt" title="LLMs.txt">
 
+  <!-- Open Graph / WhatsApp / Mastodon / LinkedIn -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sfrutosr.github.io/sys/">
+  <meta property="og:title" content="Diagnóstico del Sistema (/sys) · Sergio Frutos">
+  <meta property="og:description" content="Panel de telemetría y diagnóstico del sistema en tiempo real ejecutado 100 % en local en el navegador. Cero APIs externas, cero cookies y cero rastreadores.">
+  <meta property="og:image" content="https://sfrutosr.github.io/avatar.jpeg">
+
+  <!-- X (Twitter) -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@sfrutosr">
+  <meta name="twitter:title" content="Diagnóstico del Sistema (/sys) · Sergio Frutos">
+  <meta name="twitter:description" content="Panel de telemetría y diagnóstico del sistema en tiempo real ejecutado 100 % en local en el navegador. Cero APIs externas, cero cookies y cero rastreadores.">
+  <meta name="twitter:image" content="https://sfrutosr.github.io/avatar.jpeg">
+
   <style>
     :root {
+      color-scheme: dark;
       --bg-color: #0b0c0e;
       --mesh-1: rgba(37, 99, 235, 0.14);
       --mesh-2: rgba(99, 102, 241, 0.10);
@@ -59,6 +75,7 @@
     }
 
     body.light-theme {
+      color-scheme: light;
       --bg-color: #f8fafc;
       --mesh-1: rgba(59, 130, 246, 0.10);
       --mesh-2: rgba(99, 102, 241, 0.08);
@@ -66,7 +83,7 @@
       --mesh-4: rgba(14, 165, 233, 0.04);
       --text-primary: #0f172a;
       --text-secondary: #334155;
-      --text-muted: #64748b;
+      --text-muted: #475569;
       --card-bg: rgba(255, 255, 255, 0.75);
       --card-bg-hover: rgba(255, 255, 255, 0.92);
       --card-border: rgba(15, 23, 42, 0.08);
@@ -130,7 +147,17 @@
         radial-gradient(70% 50% at 88% 12%, var(--mesh-2) 0%, transparent 65%),
         radial-gradient(75% 55% at 52% 88%, var(--mesh-3) 0%, transparent 68%),
         radial-gradient(55% 45% at 8% 68%, var(--mesh-4) 0%, transparent 65%);
-      transition: background-color 0.35s ease, opacity 0.35s ease;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid #6366f1;
+      outline-offset: 2px;
+    }
+
+    .cmd-header:focus-within {
+      border-bottom-color: rgba(99, 102, 241, 0.55);
     }
 
     body::after {
@@ -388,6 +415,7 @@
     }
 
     .sys-card {
+      min-width: 0;
       padding: 20px 22px;
       border-radius: 20px;
       background-color: var(--card-bg);
@@ -400,6 +428,11 @@
       flex-direction: column;
       gap: 14px;
       transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .metric-value,
+    .metric-sub {
+      overflow-wrap: anywhere;
     }
 
     .sys-card:nth-child(1) { animation: fadeSlideUp 0.60s ease both; }
@@ -1162,15 +1195,12 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .live-dot,
-      .live-dot.is-warn {
-        animation: none;
-      }
-      .sys-card,
-      header,
-      .top-bar,
-      .tech-footer {
-        animation: none;
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
       }
     }
 
@@ -1225,12 +1255,13 @@
   </style>
 </head>
 <body>
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)){document.body.classList.add('light-theme');}}catch(e){}})();</script>
   <main class="container">
     <div class="top-bar">
       <div class="top-left">
-        <a class="back-link" href="../" aria-label="Volver a inicio (atajo B o Escape)">← Volver a inicio</a>
+        <a class="back-link" href="../" aria-label="Volver a inicio (atajo B)">← Volver a inicio</a>
         <span class="shortcut-hint" aria-hidden="true">
-          <span class="kbd">B</span> / <span class="kbd">Esc</span> inicio · <span class="kbd">T</span> tema
+          <span class="kbd">B</span> inicio · <span class="kbd">T</span> tema
         </span>
       </div>
 
@@ -1243,8 +1274,8 @@
           <span id="cmdTriggerLabel">Cmd + K</span>
         </button>
 
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar tema">
-          <svg id="themeIcon" viewBox="0 0 24 24">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">
+          <svg id="themeIcon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 3a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1zm0 15a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1zm9-6a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zM5 12a1 1 0 0 1-1 1H3a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zm13.364-6.364a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zM7.757 16.243a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zm10.607 1.414a1 1 0 0 1-1.414 0l-.707-.707a1 1 0 1 1 1.414-1.414l.707.707a1 1 0 0 1 0 1.414zM7.757 7.757a1 1 0 0 1-1.414 0l-.707-.707A1 1 0 0 1 7.05 5.636l.707.707a1 1 0 0 1 0 1.414zM12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/>
           </svg>
           <span id="themeText">Modo claro</span>
@@ -1491,7 +1522,7 @@
             </div>
             <div class="metric-sub">
               <span>Escaneo DOM de <code>&lt;script src&gt;</code></span>
-              <span id="cspSub">CSP estricta activa</span>
+              <span id="cspSub">CSP restrictiva activa</span>
             </div>
           </div>
 
@@ -1535,11 +1566,13 @@
           class="cmd-input"
           id="cmdInput"
           type="text"
+          role="combobox"
           autocomplete="off"
           spellcheck="false"
           placeholder="Escribe un comando o busca un enlace..."
           aria-label="Buscar comando o enlace"
           aria-autocomplete="list"
+          aria-expanded="false"
           aria-controls="cmdResults"
         >
         <button class="cmd-esc" id="cmdEscBtn" type="button" aria-label="Cerrar paleta de comandos">ESC</button>
@@ -1551,7 +1584,7 @@
           <span><span class="kbd">↵</span> ejecutar</span>
           <span><span class="kbd">ESC</span> cerrar</span>
         </span>
-        <span id="cmdCount"></span>
+        <span id="cmdCount" aria-live="polite"></span>
       </div>
     </div>
   </div>
@@ -1592,9 +1625,11 @@
     };
 
     // 1. Selector de tema Oscuro / Claro (sincronizado mediante clave 'theme')
+    const mainEl = document.querySelector('main');
     const toggleBtn = document.getElementById('themeToggle');
     const themeText = document.getElementById('themeText');
     const themeIcon = document.getElementById('themeIcon');
+    const themeColorMeta = document.getElementById('themeColorMeta');
 
     const sunPath = 'M12 3a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1zm0 15a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1zm9-6a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zM5 12a1 1 0 0 1-1 1H3a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zm13.364-6.364a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zM7.757 16.243a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zm10.607 1.414a1 1 0 0 1-1.414 0l-.707-.707a1 1 0 1 1 1.414-1.414l.707.707a1 1 0 0 1 0 1.414zM7.757 7.757a1 1 0 0 1-1.414 0l-.707-.707A1 1 0 0 1 7.05 5.636l.707.707a1 1 0 0 1 0 1.414zM12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z';
     const moonPath = 'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z';
@@ -1603,23 +1638,28 @@
       if (theme === 'light') {
         document.body.classList.add('light-theme');
         themeText.textContent = 'Modo oscuro';
+        toggleBtn.setAttribute('aria-pressed', 'true');
         themeIcon.innerHTML = `<path d="${moonPath}"/>`;
+        if (themeColorMeta) themeColorMeta.content = '#f8fafc';
       } else {
         document.body.classList.remove('light-theme');
         themeText.textContent = 'Modo claro';
+        toggleBtn.setAttribute('aria-pressed', 'false');
         themeIcon.innerHTML = `<path d="${sunPath}"/>`;
+        if (themeColorMeta) themeColorMeta.content = '#0b0c0e';
       }
     }
 
     let savedTheme = 'dark';
     try {
-      savedTheme = localStorage.getItem('theme') || 'dark';
+      const stored = localStorage.getItem('theme');
+      savedTheme = stored || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
     } catch {
-      savedTheme = 'dark';
+      savedTheme = document.body.classList.contains('light-theme') ? 'light' : 'dark';
     }
     applyTheme(savedTheme);
 
-    function toggleTheme() {
+    function toggleTheme(notify = false) {
       const nextTheme = document.body.classList.contains('light-theme') ? 'dark' : 'light';
       try {
         localStorage.setItem('theme', nextTheme);
@@ -1628,9 +1668,12 @@
       }
       applyTheme(nextTheme);
       auditPrivacy();
+      if (notify) {
+        showToast(nextTheme === 'light' ? 'Modo claro activado' : 'Modo oscuro activado');
+      }
     }
 
-    toggleBtn.addEventListener('click', toggleTheme);
+    toggleBtn.addEventListener('click', () => toggleTheme(false));
 
     // 2. Toast y copia al portapapeles
     const toastEl = document.getElementById('toast');
@@ -1658,19 +1701,26 @@
       }
 
       if (!copied) {
+        const prevFocus = document.activeElement;
         const helper = document.createElement('textarea');
         helper.value = text;
         helper.setAttribute('readonly', '');
         helper.style.position = 'fixed';
+        helper.style.top = '0';
+        helper.style.left = '0';
         helper.style.opacity = '0';
         document.body.appendChild(helper);
         helper.select();
+        helper.setSelectionRange(0, text.length);
         try {
           copied = document.execCommand('copy');
         } catch {
           copied = false;
         }
         document.body.removeChild(helper);
+        if (prevFocus && typeof prevFocus.focus === 'function') {
+          prevFocus.focus();
+        }
       }
 
       showToast(copied ? label : 'No se pudo acceder al portapapeles');
@@ -1845,7 +1895,9 @@
       // Medición de FPS en ventana móvil de 1 segundo con requestAnimationFrame
       let frameTimestamps = [];
       let windowOrigin = performance.now();
+      let lastFrameTime = windowOrigin;
       let lastPaintUpdate = 0;
+      let fpsRafId = null;
 
       function updateFpsVisual(fps) {
         const tier = classifyRefreshRate(fps);
@@ -1875,35 +1927,69 @@
       }
 
       function measureFrame(now) {
-        if (!document.hidden) {
-          frameTimestamps.push(now);
-          const cutoff = now - 1000;
-          while (frameTimestamps.length > 0 && frameTimestamps[0] <= cutoff) {
-            frameTimestamps.shift();
-          }
+        if (document.hidden) {
+          fpsRafId = null;
+          return;
+        }
 
-          if (now - lastPaintUpdate >= 250) {
-            const elapsed = now - windowOrigin;
-            if (elapsed >= 250 && frameTimestamps.length > 1) {
-              const effectiveWindow = Math.min(1000, elapsed);
-              const measuredFps = Math.round((frameTimestamps.length * 1000) / effectiveWindow);
-              updateFpsVisual(Math.min(360, Math.max(1, measuredFps)));
-              lastPaintUpdate = now;
-            }
+        // Reiniciar ventana si hubo pausa/oclusión prolongada sin disparar visibilitychange
+        if (now - lastFrameTime > 500) {
+          frameTimestamps = [];
+          windowOrigin = now;
+          lastPaintUpdate = 0;
+        }
+        lastFrameTime = now;
+
+        frameTimestamps.push(now);
+        const cutoff = now - 1000;
+        while (frameTimestamps.length > 0 && frameTimestamps[0] <= cutoff) {
+          frameTimestamps.shift();
+        }
+
+        const updateInterval = mqReduced.matches ? 1000 : 250;
+        if (now - lastPaintUpdate >= updateInterval) {
+          const elapsed = now - windowOrigin;
+          if (elapsed >= 250 && frameTimestamps.length > 1) {
+            const effectiveWindow = Math.min(1000, elapsed);
+            const measuredFps = Math.round((frameTimestamps.length * 1000) / effectiveWindow);
+            updateFpsVisual(Math.min(360, Math.max(1, measuredFps)));
+            lastPaintUpdate = now;
           }
         }
-        requestAnimationFrame(measureFrame);
+        fpsRafId = requestAnimationFrame(measureFrame);
+      }
+
+      function startFpsLoop() {
+        if (fpsRafId !== null || document.hidden) return;
+        frameTimestamps = [];
+        windowOrigin = performance.now();
+        lastFrameTime = windowOrigin;
+        lastPaintUpdate = 0;
+        fpsRafId = requestAnimationFrame(measureFrame);
+      }
+
+      function stopFpsLoop() {
+        if (fpsRafId !== null) {
+          cancelAnimationFrame(fpsRafId);
+          fpsRafId = null;
+        }
       }
 
       document.addEventListener('visibilitychange', () => {
-        if (!document.hidden) {
-          frameTimestamps = [];
-          windowOrigin = performance.now();
-          lastPaintUpdate = 0;
+        if (document.hidden) {
+          stopFpsLoop();
+        } else {
+          startFpsLoop();
         }
       });
 
-      requestAnimationFrame(measureFrame);
+      // Gama de color, HDR y preferencia de movimiento reducido (declarado antes del arranque del loop)
+      const mqRec2020 = window.matchMedia('(color-gamut: rec2020)');
+      const mqP3 = window.matchMedia('(color-gamut: p3)');
+      const mqHdr = window.matchMedia('(dynamic-range: high)');
+      const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      startFpsLoop();
 
       // Viewport, resolución física y DPR
       function updateResolution() {
@@ -1925,12 +2011,6 @@
         physicalValue.textContent = telemetry.physical;
         dprBadge.textContent = telemetry.dprLabel;
       }
-
-      // Gama de color, HDR y preferencia de movimiento reducido
-      const mqRec2020 = window.matchMedia('(color-gamut: rec2020)');
-      const mqP3 = window.matchMedia('(color-gamut: p3)');
-      const mqHdr = window.matchMedia('(dynamic-range: high)');
-      const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
       function updateColorCapabilities() {
         const gamut = mqRec2020.matches ? 'Rec.2020' : (mqP3.matches ? 'Display P3' : 'sRGB');
@@ -1977,7 +2057,8 @@
     function formatProtocol(raw, isCached) {
       if (!raw) {
         if (window.location.protocol === 'file:') return 'Local (file://)';
-        return isCached ? 'Caché / HTTPS' : 'HTTPS';
+        const protoLabel = window.location.protocol === 'https:' ? 'HTTPS' : 'HTTP';
+        return isCached ? `Caché / ${protoLabel}` : protoLabel;
       }
       const p = raw.toLowerCase();
       if (p.startsWith('h3')) return `HTTP/3 (${raw})`;
@@ -2006,9 +2087,7 @@
       let loadMs = fallbackTotal;
 
       if (nav) {
-        if (nav.responseStart > 0 && nav.requestStart > 0) {
-          ttfbMs = Math.max(0, Math.round(nav.responseStart - nav.requestStart));
-        } else if (nav.responseStart > 0) {
+        if (nav.responseStart > 0) {
           ttfbMs = Math.max(0, Math.round(nav.responseStart - nav.fetchStart));
         }
 
@@ -2024,9 +2103,11 @@
         }
       }
 
-      const transferBytes = nav && typeof nav.transferSize === 'number' ? nav.transferSize : 0;
-      const isCached = transferBytes === 0;
-      const transferText = isCached ? '0 KB (caché / local)' : `${(transferBytes / 1024).toFixed(1)} KB`;
+      const hasTransfer = nav && typeof nav.transferSize === 'number';
+      const isCached = hasTransfer && nav.transferSize === 0;
+      const transferText = !hasTransfer
+        ? 'No expuesto'
+        : (isCached ? '0 KB (caché / local)' : `${(nav.transferSize / 1024).toFixed(1)} KB`);
       const protocolText = formatProtocol(nav && nav.nextHopProtocol, isCached);
 
       telemetry.ttfbMs = ttfbMs;
@@ -2042,12 +2123,18 @@
       protocolValue.textContent = protocolText;
       transferValue.textContent = transferText;
 
-      // Proporciones de la barra tipo waterfall
+      // Proporciones normalizadas (siempre suman exactamente 100 %)
       const tailMs = Math.max(0, loadMs - ttfbMs - domMs);
       const sum = Math.max(1, ttfbMs + domMs + tailMs);
-      const pTtfb = Math.max(ttfbMs > 0 ? 8 : 4, Math.round((ttfbMs / sum) * 100));
-      const pDom = Math.max(domMs > 0 ? 12 : 6, Math.round((domMs / sum) * 100));
-      const pTail = Math.max(6, 100 - pTtfb - pDom);
+      const raw = [
+        Math.max(ttfbMs > 0 ? 8 : 4, (ttfbMs / sum) * 100),
+        Math.max(domMs > 0 ? 12 : 6, (domMs / sum) * 100),
+        Math.max(tailMs > 0 ? 8 : 4, (tailMs / sum) * 100)
+      ];
+      const rawTotal = raw[0] + raw[1] + raw[2];
+      const pTtfb = Math.round((raw[0] / rawTotal) * 100);
+      const pDom = Math.round((raw[1] / rawTotal) * 100);
+      const pTail = Math.max(0, 100 - pTtfb - pDom);
 
       wfTtfb.style.width = `${pTtfb}%`;
       wfDom.style.width = `${pDom}%`;
@@ -2076,16 +2163,23 @@
       }
 
       if (conn && (conn.effectiveType || typeof conn.downlink === 'number' || typeof conn.rtt === 'number')) {
-        const parts = [];
-        if (conn.effectiveType) parts.push(conn.effectiveType.toUpperCase());
-        if (typeof conn.downlink === 'number' && conn.downlink > 0) parts.push(`${conn.downlink} Mbps`);
-        if (typeof conn.rtt === 'number' && conn.rtt > 0) parts.push(`RTT ${conn.rtt} ms`);
+        const allParts = [];
+        const subParts = [];
+        if (conn.effectiveType) allParts.push(conn.effectiveType.toUpperCase());
+        if (typeof conn.downlink === 'number' && conn.downlink > 0) {
+          allParts.push(`${conn.downlink} Mbps`);
+          subParts.push(`${conn.downlink} Mbps`);
+        }
+        if (typeof conn.rtt === 'number' && conn.rtt > 0) {
+          allParts.push(`RTT ${conn.rtt} ms`);
+          subParts.push(`RTT ${conn.rtt} ms`);
+        }
 
-        const detail = parts.length > 0 ? parts.join(' · ') : 'Activa';
+        const detail = allParts.length > 0 ? allParts.join(' · ') : 'Activa';
         telemetry.connection = `En línea (${detail})`;
         connValue.textContent = `En línea · ${conn.effectiveType ? conn.effectiveType.toUpperCase() : 'Activa'}`;
         connValue.className = 'metric-value is-ok';
-        connSub.textContent = parts.length > 1 ? parts.slice(1).join(' · ') : 'Network Information API activa';
+        connSub.textContent = subParts.length > 0 ? subParts.join(' · ') : 'Network Information API activa';
       } else {
         telemetry.connection = 'En línea (detalles no expuestos por navegador)';
         connValue.textContent = 'En línea ✔';
@@ -2125,18 +2219,33 @@
       const secDot = document.getElementById('secDot');
       const secPillText = document.getElementById('secPillText');
 
-      // Cookies reales en document.cookie
-      const rawCookies = document.cookie ? document.cookie.trim() : '';
-      const cookieCount = rawCookies === '' ? 0 : rawCookies.split(';').filter((c) => c.trim().length > 0).length;
-      telemetry.cookies = `${cookieCount} ${cookieCount === 1 ? 'cookie' : 'cookies'}`;
-      cookiesValue.textContent = telemetry.cookies;
-      cookiesValue.className = `metric-value ${cookieCount === 0 ? 'is-ok' : 'is-warn'}`;
-      cookiesStatus.textContent = cookieCount === 0 ? '✔ Sin cookies' : '⚠ Detectadas';
+      // Cookies reales en document.cookie (protegido frente a sandbox / bloqueo estricto)
+      let cookieCount = 0;
+      let cookiesBlocked = false;
+      try {
+        const rawCookies = document.cookie ? document.cookie.trim() : '';
+        cookieCount = rawCookies === '' ? 0 : rawCookies.split(';').filter((c) => c.trim().length > 0).length;
+      } catch {
+        cookiesBlocked = true;
+      }
 
-      // localStorage y sessionStorage
+      if (cookiesBlocked) {
+        telemetry.cookies = 'Bloqueadas por navegador';
+        cookiesValue.textContent = 'Bloqueadas';
+        cookiesValue.className = 'metric-value is-ok';
+        cookiesStatus.textContent = '✔ Acceso restringido';
+      } else {
+        telemetry.cookies = `${cookieCount} ${cookieCount === 1 ? 'cookie' : 'cookies'}`;
+        cookiesValue.textContent = telemetry.cookies;
+        cookiesValue.className = `metric-value ${cookieCount === 0 ? 'is-ok' : 'is-warn'}`;
+        cookiesStatus.textContent = cookieCount === 0 ? '✔ Sin cookies' : '⚠ Detectadas';
+      }
+
+      // localStorage y sessionStorage (manejo independiente)
       let localKeys = [];
       let sessionKeys = [];
-      let storageBlocked = false;
+      let localBlocked = false;
+      let sessionBlocked = false;
 
       try {
         for (let i = 0; i < localStorage.length; i++) {
@@ -2144,7 +2253,7 @@
           if (k !== null) localKeys.push(k);
         }
       } catch {
-        storageBlocked = true;
+        localBlocked = true;
       }
 
       try {
@@ -2153,34 +2262,30 @@
           if (k !== null) sessionKeys.push(k);
         }
       } catch {
-        // Ignorar si sessionStorage está restringido
+        sessionBlocked = true;
       }
 
-      if (storageBlocked) {
-        telemetry.localStorageText = 'Restringido por navegador';
-        telemetry.sessionStorageText = 'Restringido';
+      const formatKeys = (keys) => {
+        const unit = keys.length === 1 ? 'key' : 'keys';
+        if (keys.length === 0) return `0 ${unit}`;
+        const preview = keys.slice(0, 3).join(', ') + (keys.length > 3 ? ', …' : '');
+        return `${keys.length} ${unit} (${preview})`;
+      };
+
+      const localFmt = localBlocked ? 'restringido' : formatKeys(localKeys);
+      const sessionFmt = sessionBlocked ? 'restringido' : formatKeys(sessionKeys);
+      telemetry.localStorageText = localBlocked ? 'Restringido por navegador' : localFmt;
+      telemetry.sessionStorageText = sessionBlocked ? 'Restringido por navegador' : sessionFmt;
+
+      if (localBlocked && sessionBlocked) {
         storageValue.textContent = 'Bloqueado por navegador';
         storageValue.className = 'metric-value is-muted';
-        storageLocalSub.textContent = 'localStorage: restringido';
-        storageSessionSub.textContent = 'sessionStorage: restringido';
       } else {
-        const formatKeys = (keys) => {
-          const unit = keys.length === 1 ? 'key' : 'keys';
-          if (keys.length === 0) return `0 ${unit}`;
-          const preview = keys.slice(0, 3).join(', ') + (keys.length > 3 ? ', …' : '');
-          return `${keys.length} ${unit} (${preview})`;
-        };
-
-        const localFmt = formatKeys(localKeys);
-        const sessionFmt = formatKeys(sessionKeys);
-        telemetry.localStorageText = localFmt;
-        telemetry.sessionStorageText = sessionFmt;
-
-        storageValue.textContent = localFmt;
+        storageValue.textContent = localBlocked ? `session: ${sessionFmt}` : localFmt;
         storageValue.className = 'metric-value';
-        storageLocalSub.textContent = `localStorage: ${localFmt}`;
-        storageSessionSub.textContent = `sessionStorage: ${sessionFmt}`;
       }
+      storageLocalSub.textContent = `localStorage: ${localFmt}`;
+      storageSessionSub.textContent = `sessionStorage: ${sessionFmt}`;
 
       // Escaneo DOM de <script src="..."> externos
       const externalScripts = Array.from(document.querySelectorAll('script[src]')).filter((s) => {
@@ -2261,13 +2366,15 @@
 
     const copyReportBtn = document.getElementById('copyReportBtn');
     const copyReportText = document.getElementById('copyReportText');
+    let copyReportTimer = null;
 
     async function copyDiagnosticReport() {
       const report = buildDiagnosticReport();
       const ok = await copyTextWithFeedback(report, 'Informe diagnóstico copiado al portapapeles');
       if (ok) {
         copyReportText.textContent = '¡Informe copiado!';
-        setTimeout(() => {
+        clearTimeout(copyReportTimer);
+        copyReportTimer = setTimeout(() => {
           copyReportText.textContent = 'Copiar informe diagnóstico';
         }, 2000);
       }
@@ -2367,7 +2474,7 @@
         icon: cmdIcons.llms,
         tag: '.txt',
         keywords: 'llms txt ia ai llm markdown bot agente crawler datos estructurados contexto',
-        action: () => window.open('https://sfrutosr.github.io/llms.txt', '_blank', 'noopener,noreferrer')
+        action: () => window.open('../llms.txt', '_blank', 'noopener,noreferrer')
       },
       {
         id: 'copy-report',
@@ -2531,6 +2638,7 @@
           currentCategory = cmd.category;
           const label = document.createElement('div');
           label.className = 'cmd-group-label';
+          label.setAttribute('role', 'presentation');
           label.textContent = currentCategory;
           fragment.appendChild(label);
         }
@@ -2539,6 +2647,7 @@
         btn.type = 'button';
         btn.className = 'cmd-item';
         btn.id = `cmd-opt-${cmd.id}`;
+        btn.tabIndex = -1;
         btn.setAttribute('role', 'option');
         btn.setAttribute('aria-selected', index === activeIndex ? 'true' : 'false');
         btn.dataset.index = String(index);
@@ -2550,13 +2659,19 @@
             <span class="cmd-item-subtitle"></span>
           </span>
           <span class="cmd-item-meta" aria-hidden="true">
-            ${cmd.tag ? `<span class="cmd-item-tag">${cmd.tag}</span>` : ''}
             <span class="cmd-item-arrow">↵</span>
           </span>
         `;
 
         btn.querySelector('.cmd-item-title').textContent = cmd.title;
         btn.querySelector('.cmd-item-subtitle').textContent = cmd.subtitle;
+        if (cmd.tag) {
+          const tagEl = document.createElement('span');
+          tagEl.className = 'cmd-item-tag';
+          tagEl.textContent = cmd.tag;
+          const metaEl = btn.querySelector('.cmd-item-meta');
+          metaEl.insertBefore(tagEl, metaEl.firstChild);
+        }
         fragment.appendChild(btn);
       });
 
@@ -2576,6 +2691,8 @@
 
       cmdBackdrop.classList.add('is-open');
       cmdBackdrop.setAttribute('aria-hidden', 'false');
+      cmdInput.setAttribute('aria-expanded', 'true');
+      if (mainEl) mainEl.inert = true;
       document.body.style.overflow = 'hidden';
 
       requestAnimationFrame(() => {
@@ -2587,6 +2704,8 @@
       if (!isPaletteOpen()) return;
       cmdBackdrop.classList.remove('is-open');
       cmdBackdrop.setAttribute('aria-hidden', 'true');
+      cmdInput.setAttribute('aria-expanded', 'false');
+      if (mainEl) mainEl.inert = false;
       document.body.style.overflow = '';
 
       if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
@@ -2643,16 +2762,20 @@
       }
     });
 
-    // 9. Atajos de teclado globales (Cmd/Ctrl + K, Esc, B, T)
+    // 9. Atajos de teclado globales (Cmd/Ctrl + K, B, T)
     document.addEventListener('keydown', (e) => {
-      if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === 'k') {
+      if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && (e.key || '').toLowerCase() === 'k') {
         e.preventDefault();
         togglePalette();
         return;
       }
 
       if (isPaletteOpen()) {
-        if (e.key === 'Escape') {
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          if (document.activeElement === cmdInput) cmdEscBtn.focus();
+          else cmdInput.focus();
+        } else if (e.key === 'Escape') {
           e.preventDefault();
           closePalette();
         } else if (e.key === 'ArrowDown') {
@@ -2678,15 +2801,15 @@
         return;
       }
 
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
       const tag = document.activeElement?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.isContentEditable) return;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || document.activeElement?.isContentEditable) return;
 
-      const key = e.key.toLowerCase();
+      const key = (e.key || '').toLowerCase();
       if (key === 't') {
         e.preventDefault();
-        toggleTheme();
-      } else if (key === 'b' || e.key === 'Escape') {
+        toggleTheme(true);
+      } else if (key === 'b') {
         e.preventDefault();
         window.location.href = '../';
       }
