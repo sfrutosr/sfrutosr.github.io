@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests;">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" id="themeColorMeta" content="#0b0c0e">
   <title>Sergio Frutos · Perfil Profesional</title>
   <meta name="description" content="Responsable de Producción · Logística Farmacéutica y Operaciones. Graduado en Derecho.">
+  <link rel="canonical" href="https://sfrutosr.github.io/pro/">
   <link rel="icon" type="image/jpeg" href="avatar-pro.jpg">
   <link rel="apple-touch-icon" href="avatar-pro.jpg">
   <link rel="alternate" type="text/plain" href="https://sfrutosr.github.io/llms.txt" title="LLMs.txt">
@@ -27,6 +29,7 @@
 
   <style>
     :root {
+      color-scheme: dark;
       --bg-color: #0b0c0e;
       --mesh-1: rgba(37, 99, 235, 0.14);
       --mesh-2: rgba(99, 102, 241, 0.10);
@@ -62,6 +65,7 @@
     }
 
     body.light-theme {
+      color-scheme: light;
       --bg-color: #f8fafc;
       --mesh-1: rgba(59, 130, 246, 0.10);
       --mesh-2: rgba(99, 102, 241, 0.08);
@@ -69,7 +73,7 @@
       --mesh-4: rgba(14, 165, 233, 0.04);
       --text-primary: #0f172a;
       --text-secondary: #334155;
-      --text-muted: #64748b;
+      --text-muted: #475569;
       --card-bg: rgba(255, 255, 255, 0.75);
       --card-bg-hover: rgba(255, 255, 255, 0.92);
       --card-border: rgba(15, 23, 42, 0.08);
@@ -124,7 +128,17 @@
         radial-gradient(70% 50% at 88% 12%, var(--mesh-2) 0%, transparent 65%),
         radial-gradient(75% 55% at 52% 88%, var(--mesh-3) 0%, transparent 68%),
         radial-gradient(55% 45% at 8% 68%, var(--mesh-4) 0%, transparent 65%);
-      transition: background-color 0.35s ease, opacity 0.35s ease;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid #6366f1;
+      outline-offset: 2px;
+    }
+
+    .cmd-header:focus-within {
+      border-bottom-color: rgba(99, 102, 241, 0.55);
     }
 
     body::after {
@@ -164,7 +178,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 10px 12px;
       margin-bottom: 18px;
       animation: fadeSlideUp 0.45s ease both;
     }
@@ -177,6 +192,7 @@
       font-size: 0.74rem;
       color: var(--text-muted);
       text-decoration: none;
+      white-space: nowrap;
       transition: color 0.2s ease;
     }
 
@@ -1022,9 +1038,72 @@
         text-align: center;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media print {
+      body,
+      body.light-theme {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 0 !important;
+        min-height: auto;
+        display: block;
+      }
+      body::before,
+      body::after,
+      .top-bar,
+      .copy-url-btn,
+      .cmd-backdrop,
+      .toast {
+        display: none !important;
+      }
+      .pillar-card,
+      .info-card,
+      .project-card {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .intro p,
+      .pillar-desc,
+      .edu-detail,
+      .project-desc,
+      .tech-specs,
+      .section-label {
+        color: #334155 !important;
+      }
+      .intro h1,
+      .pillar-title,
+      .edu-title,
+      .project-title {
+        color: #0f172a !important;
+      }
+      .competency-tag,
+      .project-badge {
+        background: #f1f5f9 !important;
+        color: #1e293b !important;
+        border-color: #cbd5e1 !important;
+      }
+      .btn-secondary {
+        background: #f8fafc !important;
+        color: #0f172a !important;
+        border-color: #cbd5e1 !important;
+      }
+    }
   </style>
 </head>
 <body>
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)){document.body.classList.add('light-theme');}}catch(e){}})();</script>
   <main class="container">
     <div class="top-bar">
       <a class="back-link" href="../">← sfrutosr.github.io</a>
@@ -1042,8 +1121,8 @@
           <span id="cmdTriggerLabel">Cmd + K</span>
         </button>
 
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar tema">
-          <svg id="themeIcon" viewBox="0 0 24 24">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">
+          <svg id="themeIcon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 3a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1zm0 15a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1zm9-6a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zM5 12a1 1 0 0 1-1 1H3a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zm13.364-6.364a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zM7.757 16.243a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zm10.607 1.414a1 1 0 0 1-1.414 0l-.707-.707a1 1 0 1 1 1.414-1.414l.707.707a1 1 0 0 1 0 1.414zM7.757 7.757a1 1 0 0 1-1.414 0l-.707-.707A1 1 0 0 1 7.05 5.636l.707.707a1 1 0 0 1 0 1.414zM12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/>
           </svg>
           <span id="themeText">Modo claro</span>
@@ -1064,7 +1143,7 @@
           <span class="competency-tag">Automatización &amp; Datos</span>
         </div>
       </div>
-      <img class="avatar" src="avatar-pro.jpg" alt="Sergio Frutos">
+      <img class="avatar" src="avatar-pro.jpg" alt="Sergio Frutos" width="112" height="112" decoding="async" fetchpriority="high">
     </header>
 
     <!-- Pilares profesionales -->
@@ -1121,7 +1200,7 @@
         </div>
         <div class="contact-actions">
           <a class="btn-primary" href="https://www.linkedin.com/in/sergiofrutos" rel="me noopener noreferrer" target="_blank">
-            <svg viewBox="0 0 24 24">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
             </svg>
             Ver perfil en LinkedIn
@@ -1161,8 +1240,8 @@
     <!-- Pie de página -->
     <footer class="tech-footer">
       <span class="tech-specs">Sergio Frutos · Perfil Profesional · 0 cookies · 0 trackers</span>
-      <button class="copy-url-btn" id="copyUrlBtn" type="button" aria-label="Copiar enlace de perfil profesional">
-        <svg viewBox="0 0 24 24">
+      <button class="copy-url-btn" id="copyUrlBtn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
         </svg>
         <span id="copyUrlText">Copiar enlace /pro</span>
@@ -1182,11 +1261,13 @@
           class="cmd-input"
           id="cmdInput"
           type="text"
+          role="combobox"
           autocomplete="off"
           spellcheck="false"
           placeholder="Escribe un comando o busca un enlace..."
           aria-label="Buscar comando o enlace"
           aria-autocomplete="list"
+          aria-expanded="false"
           aria-controls="cmdResults"
         >
         <button class="cmd-esc" id="cmdEscBtn" type="button" aria-label="Cerrar paleta de comandos">ESC</button>
@@ -1198,7 +1279,7 @@
           <span><span class="kbd">↵</span> ejecutar</span>
           <span><span class="kbd">ESC</span> cerrar</span>
         </span>
-        <span id="cmdCount"></span>
+        <span id="cmdCount" aria-live="polite"></span>
       </div>
     </div>
   </div>
@@ -1211,9 +1292,11 @@
 
   <script>
     // Selector de tema Oscuro / Claro (sincronizado con la web principal)
+    const mainEl = document.querySelector('main');
     const toggleBtn = document.getElementById('themeToggle');
     const themeText = document.getElementById('themeText');
     const themeIcon = document.getElementById('themeIcon');
+    const themeColorMeta = document.getElementById('themeColorMeta');
 
     const sunPath = 'M12 3a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1zm0 15a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1zm9-6a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zM5 12a1 1 0 0 1-1 1H3a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zm13.364-6.364a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zM7.757 16.243a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zm10.607 1.414a1 1 0 0 1-1.414 0l-.707-.707a1 1 0 1 1 1.414-1.414l.707.707a1 1 0 0 1 0 1.414zM7.757 7.757a1 1 0 0 1-1.414 0l-.707-.707A1 1 0 0 1 7.05 5.636l.707.707a1 1 0 0 1 0 1.414zM12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z';
     const moonPath = 'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z';
@@ -1222,24 +1305,47 @@
       if (theme === 'light') {
         document.body.classList.add('light-theme');
         themeText.textContent = 'Modo oscuro';
+        toggleBtn.setAttribute('aria-pressed', 'true');
         themeIcon.innerHTML = `<path d="${moonPath}"/>`;
+        if (themeColorMeta) themeColorMeta.content = '#f8fafc';
       } else {
         document.body.classList.remove('light-theme');
         themeText.textContent = 'Modo claro';
+        toggleBtn.setAttribute('aria-pressed', 'false');
         themeIcon.innerHTML = `<path d="${sunPath}"/>`;
+        if (themeColorMeta) themeColorMeta.content = '#0b0c0e';
       }
     }
 
-    const savedTheme = localStorage.getItem('theme') || 'dark';
+    let savedTheme = 'dark';
+    try {
+      const stored = localStorage.getItem('theme');
+      savedTheme = stored || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    } catch {
+      savedTheme = document.body.classList.contains('light-theme') ? 'light' : 'dark';
+    }
     applyTheme(savedTheme);
 
-    function toggleTheme() {
+    function toggleTheme(notify = false) {
       const nextTheme = document.body.classList.contains('light-theme') ? 'dark' : 'light';
-      localStorage.setItem('theme', nextTheme);
+      try {
+        localStorage.setItem('theme', nextTheme);
+      } catch {
+        // Ignorar restricciones de almacenamiento
+      }
       applyTheme(nextTheme);
+      if (notify) {
+        showToast(nextTheme === 'light' ? 'Modo claro activado' : 'Modo oscuro activado');
+      }
     }
 
-    toggleBtn.addEventListener('click', toggleTheme);
+    toggleBtn.addEventListener('click', () => toggleTheme(false));
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'theme') {
+        applyTheme(e.newValue || 'dark');
+      }
+    });
 
     // Atajo de teclado T para alternar tema y paleta Cmd/Ctrl + K
     const cmdTrigger = document.getElementById('cmdTrigger');
@@ -1279,22 +1385,30 @@
       }
 
       if (!copied) {
+        const prevFocus = document.activeElement;
         const helper = document.createElement('textarea');
         helper.value = text;
         helper.setAttribute('readonly', '');
         helper.style.position = 'fixed';
+        helper.style.top = '0';
+        helper.style.left = '0';
         helper.style.opacity = '0';
         document.body.appendChild(helper);
         helper.select();
+        helper.setSelectionRange(0, text.length);
         try {
           copied = document.execCommand('copy');
         } catch {
           copied = false;
         }
         document.body.removeChild(helper);
+        if (prevFocus && typeof prevFocus.focus === 'function') {
+          prevFocus.focus();
+        }
       }
 
       showToast(copied ? label : `Copia manual: ${text}`);
+      return copied;
     }
 
     const cmdIcons = {
@@ -1369,7 +1483,7 @@
         icon: cmdIcons.llms,
         tag: '.txt',
         keywords: 'llms txt ia ai llm markdown bot agente crawler datos estructurados contexto',
-        action: () => window.open('https://sfrutosr.github.io/llms.txt', '_blank', 'noopener,noreferrer')
+        action: () => window.open('../llms.txt', '_blank', 'noopener,noreferrer')
       },
       {
         id: 'theme',
@@ -1379,11 +1493,7 @@
         icon: cmdIcons.theme,
         tag: 'T',
         keywords: 'tema oscuro claro dark light apariencia colores sol luna modo',
-        action: () => {
-          toggleTheme();
-          const isLight = document.body.classList.contains('light-theme');
-          showToast(isLight ? 'Modo claro activado' : 'Modo oscuro activado');
-        }
+        action: () => toggleTheme(true)
       },
       {
         id: 'copy-pro-url',
@@ -1401,6 +1511,7 @@
         title: 'LinkedIn (/in/sergiofrutos)',
         subtitle: 'linkedin.com/in/sergiofrutos',
         icon: cmdIcons.linkedin,
+        tag: 'In',
         keywords: 'linkedin trabajo cv empleo profesional contacto networking',
         action: () => window.open('https://www.linkedin.com/in/sergiofrutos', '_blank', 'noopener,noreferrer')
       },
@@ -1471,6 +1582,7 @@
           currentCategory = cmd.category;
           const label = document.createElement('div');
           label.className = 'cmd-group-label';
+          label.setAttribute('role', 'presentation');
           label.textContent = currentCategory;
           fragment.appendChild(label);
         }
@@ -1479,6 +1591,7 @@
         btn.type = 'button';
         btn.className = 'cmd-item';
         btn.id = `cmd-opt-${cmd.id}`;
+        btn.tabIndex = -1;
         btn.setAttribute('role', 'option');
         btn.setAttribute('aria-selected', index === activeIndex ? 'true' : 'false');
         btn.dataset.index = String(index);
@@ -1490,13 +1603,19 @@
             <span class="cmd-item-subtitle"></span>
           </span>
           <span class="cmd-item-meta" aria-hidden="true">
-            ${cmd.tag ? `<span class="cmd-item-tag">${cmd.tag}</span>` : ''}
             <span class="cmd-item-arrow">↵</span>
           </span>
         `;
 
         btn.querySelector('.cmd-item-title').textContent = cmd.title;
         btn.querySelector('.cmd-item-subtitle').textContent = cmd.subtitle;
+        if (cmd.tag) {
+          const tagEl = document.createElement('span');
+          tagEl.className = 'cmd-item-tag';
+          tagEl.textContent = cmd.tag;
+          const metaEl = btn.querySelector('.cmd-item-meta');
+          metaEl.insertBefore(tagEl, metaEl.firstChild);
+        }
         fragment.appendChild(btn);
       });
 
@@ -1515,6 +1634,8 @@
       renderCommands();
       cmdBackdrop.classList.add('is-open');
       cmdBackdrop.setAttribute('aria-hidden', 'false');
+      cmdInput.setAttribute('aria-expanded', 'true');
+      if (mainEl) mainEl.inert = true;
       document.body.style.overflow = 'hidden';
       requestAnimationFrame(() => cmdInput.focus());
     }
@@ -1523,6 +1644,8 @@
       if (!isPaletteOpen()) return;
       cmdBackdrop.classList.remove('is-open');
       cmdBackdrop.setAttribute('aria-hidden', 'true');
+      cmdInput.setAttribute('aria-expanded', 'false');
+      if (mainEl) mainEl.inert = false;
       document.body.style.overflow = '';
       if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
         lastFocusedElement.focus();
@@ -1568,14 +1691,18 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === 'k') {
+      if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && (e.key || '').toLowerCase() === 'k') {
         e.preventDefault();
         togglePalette();
         return;
       }
 
       if (isPaletteOpen()) {
-        if (e.key === 'Escape') {
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          if (document.activeElement === cmdInput) cmdEscBtn.focus();
+          else cmdInput.focus();
+        } else if (e.key === 'Escape') {
           e.preventDefault();
           closePalette();
         } else if (e.key === 'ArrowDown') {
@@ -1598,30 +1725,29 @@
         return;
       }
 
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
       const tag = document.activeElement?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.isContentEditable) return;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || document.activeElement?.isContentEditable) return;
 
-      if (e.key.toLowerCase() === 't') {
+      if ((e.key || '').toLowerCase() === 't') {
         e.preventDefault();
-        toggleTheme();
+        toggleTheme(true);
       }
     });
 
     // Copiar URL
     const copyUrlBtn = document.getElementById('copyUrlBtn');
     const copyUrlText = document.getElementById('copyUrlText');
+    let copyUrlTimer = null;
 
     copyUrlBtn.addEventListener('click', async () => {
-      const url = window.location.href;
-      try {
-        await navigator.clipboard.writeText(url);
+      const ok = await copyTextWithFeedback('https://sfrutosr.github.io/pro/', 'URL copiada: https://sfrutosr.github.io/pro/');
+      if (ok) {
         copyUrlText.textContent = '¡Enlace copiado!';
-        setTimeout(() => {
+        clearTimeout(copyUrlTimer);
+        copyUrlTimer = setTimeout(() => {
           copyUrlText.textContent = 'Copiar enlace /pro';
         }, 2000);
-      } catch {
-        copyUrlText.textContent = url;
       }
     });
 
