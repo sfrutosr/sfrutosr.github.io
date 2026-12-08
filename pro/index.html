@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests;">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Sergio Frutos · Perfil Profesional</title>
   <meta name="description" content="Responsable de Producción · Logística Farmacéutica y Operaciones. Graduado en Derecho.">
@@ -51,6 +51,8 @@
       --chip-border: rgba(255, 255, 255, 0.11);
       --kbd-bg: rgba(255, 255, 255, 0.11);
       --kbd-border: rgba(255, 255, 255, 0.22);
+      --spotlight-color: rgba(255, 255, 255, 0.07);
+      --avatar-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
       --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
     }
 
@@ -79,6 +81,8 @@
       --chip-border: rgba(15, 23, 42, 0.10);
       --kbd-bg: rgba(15, 23, 42, 0.07);
       --kbd-border: rgba(15, 23, 42, 0.16);
+      --spotlight-color: rgba(59, 130, 246, 0.06);
+      --avatar-shadow: 0 12px 26px rgba(15, 23, 42, 0.14);
     }
 
     * {
@@ -111,6 +115,22 @@
         radial-gradient(75% 55% at 52% 88%, var(--mesh-3) 0%, transparent 68%),
         radial-gradient(55% 45% at 8% 68%, var(--mesh-4) 0%, transparent 65%);
       transition: background-color 0.35s ease, opacity 0.35s ease;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+      opacity: 0.032;
+      transition: opacity 0.35s ease;
+    }
+
+    body.light-theme::after {
+      opacity: 0.025;
     }
 
     @keyframes fadeSlideUp {
@@ -267,9 +287,15 @@
       border-radius: 50%;
       object-fit: cover;
       flex-shrink: 0;
-      border: 2px solid var(--card-border-top);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
-      background-color: #3a3c40;
+      padding: 3px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border-top);
+      box-shadow: 0 0 0 1px var(--card-border), var(--avatar-shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .avatar:hover {
+      transform: scale(1.02);
     }
 
     .section-label {
@@ -534,6 +560,43 @@
     .project-card:hover .project-arrow {
       transform: translateX(3px);
       color: var(--text-primary);
+    }
+
+    /* Brillo direccional en el cursor (Spotlight Hover en tarjetas) */
+    @media (hover: hover) {
+      .pillar-card,
+      .info-card,
+      .project-card {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .pillar-card::before,
+      .info-card::before,
+      .project-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: radial-gradient(260px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--spotlight-color), transparent 72%);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease;
+        z-index: 0;
+      }
+
+      .pillar-card:hover::before,
+      .info-card:hover::before,
+      .project-card:hover::before {
+        opacity: 1;
+      }
+
+      .pillar-card > *,
+      .info-card > *,
+      .project-card > * {
+        position: relative;
+        z-index: 1;
+      }
     }
 
     /* Pie de página */
@@ -822,6 +885,17 @@
         copyUrlText.textContent = url;
       }
     });
+
+    // Brillo direccional en el cursor (Spotlight Hover en tarjetas)
+    if (window.matchMedia('(hover: hover)').matches) {
+      document.querySelectorAll('.pillar-card, .info-card, .project-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        });
+      });
+    }
   </script>
 </body>
 </html>
