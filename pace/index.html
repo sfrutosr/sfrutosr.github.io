@@ -78,6 +78,11 @@
       --grid-line: rgba(255, 255, 255, 0.07);
       --table-row-hover: rgba(255, 255, 255, 0.04);
       --table-row-highlight: rgba(99, 102, 241, 0.09);
+      --sticky-bg: rgba(14, 15, 20, 0.82);
+      --table-sticky-bg: #0f1116;
+      --table-sticky-hover: #171a22;
+      --table-sticky-milestone: #181b2c;
+      --table-sticky-head: #14161c;
       --pace-curve: #38bdf8;
       --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
     }
@@ -131,6 +136,11 @@
       --grid-line: rgba(15, 23, 42, 0.08);
       --table-row-hover: rgba(15, 23, 42, 0.03);
       --table-row-highlight: rgba(65, 78, 198, 0.07);
+      --sticky-bg: rgba(255, 255, 255, 0.86);
+      --table-sticky-bg: #f1f5f9;
+      --table-sticky-hover: #e8eef5;
+      --table-sticky-milestone: #e5e8f8;
+      --table-sticky-head: #eef2f7;
       --pace-curve: #0284c7;
     }
 
@@ -138,6 +148,11 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    html,
+    body {
+      overflow-x: clip;
     }
 
     body {
@@ -224,6 +239,7 @@
     .container {
       width: 100%;
       max-width: 960px;
+      min-width: 0;
     }
 
     .mono {
@@ -434,11 +450,81 @@
       max-width: 760px;
     }
 
+    /* Barra de resumen fija superior (Sticky HUD) */
+    .sticky-summary {
+      position: sticky;
+      top: 10px;
+      z-index: 40;
+      margin-bottom: 18px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background-color: var(--sticky-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-top-color: var(--card-border-top);
+      box-shadow: var(--card-shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .sticky-summary-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.35;
+      min-width: 0;
+    }
+
+    .sticky-summary-main strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .sticky-sep {
+      color: var(--text-muted);
+      opacity: 0.7;
+    }
+
+    .sticky-summary-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .sticky-chip {
+      font-size: 0.69rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background-color: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .sticky-chip.is-accent {
+      background-color: var(--project-badge-bg);
+      border-color: var(--project-badge-border);
+      color: var(--project-badge-text);
+    }
+
     /* Tarjetas Glassmorphism HUD */
     .hud-stack {
       display: flex;
       flex-direction: column;
       gap: 18px;
+      min-width: 0;
     }
 
     .hud-card {
@@ -453,6 +539,7 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
+      min-width: 0;
       transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
       animation: fadeSlideUp 0.62s ease both;
     }
@@ -498,6 +585,60 @@
       padding-bottom: 13px;
       border-bottom: 1px solid var(--card-border);
       flex-wrap: wrap;
+    }
+
+    .card-head-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .reset-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      border-top-color: var(--card-border-top);
+      background-color: var(--toggle-bg);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .reset-btn:hover {
+      background-color: var(--toggle-hover);
+      color: var(--text-primary);
+      border-color: var(--card-border-hover);
+      transform: translateY(-1px);
+    }
+
+    .reset-btn.is-done {
+      background-color: var(--badge-bg);
+      border-color: var(--badge-border);
+      color: var(--badge-text);
+    }
+
+    .reset-btn svg {
+      width: 13px;
+      height: 13px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+      transition: transform 0.35s ease;
+    }
+
+    .reset-btn:hover svg {
+      transform: rotate(-45deg);
     }
 
     .card-title-wrap {
@@ -716,6 +857,7 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
+      min-width: 0;
     }
 
     .sync-top {
@@ -1309,7 +1451,10 @@
 
     .table-scroll {
       width: 100%;
+      max-width: 100%;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
       max-height: 440px;
       overflow-y: auto;
       border-radius: 13px;
@@ -1317,9 +1462,18 @@
       background-color: var(--input-bg);
     }
 
+    .table-scroll-hint {
+      display: none;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-top: -6px;
+    }
+
     .splits-table {
       width: 100%;
-      border-collapse: collapse;
+      border-collapse: separate;
+      border-spacing: 0;
       font-variant-numeric: tabular-nums;
       min-width: 660px;
     }
@@ -1328,7 +1482,7 @@
       position: sticky;
       top: 0;
       z-index: 2;
-      background-color: var(--palette-surface);
+      background-color: var(--table-sticky-head);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       font-family: var(--font-mono);
@@ -1343,18 +1497,22 @@
       white-space: nowrap;
     }
 
+    .splits-table thead th:first-child {
+      left: 0;
+      z-index: 4;
+      background-color: var(--table-sticky-head);
+      border-right: 1px solid var(--card-border);
+    }
+
     .splits-table thead th.is-num,
     .splits-table tbody td.is-num {
       text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
 
     .splits-table tbody tr {
-      border-bottom: 1px solid var(--card-border);
       transition: background-color 0.12s ease;
-    }
-
-    .splits-table tbody tr:last-child {
-      border-bottom: none;
     }
 
     .splits-table tbody tr:hover {
@@ -1370,12 +1528,36 @@
       font-size: 0.8rem;
       color: var(--text-secondary);
       white-space: nowrap;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .splits-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .splits-table tbody td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      background-color: var(--table-sticky-bg);
+      border-right: 1px solid var(--card-border);
+      box-shadow: 4px 0 10px -4px rgba(0, 0, 0, 0.22);
+    }
+
+    .splits-table tbody tr:hover td:first-child {
+      background-color: var(--table-sticky-hover);
+    }
+
+    .splits-table tbody tr.is-milestone td:first-child {
+      background-color: var(--table-sticky-milestone);
     }
 
     .td-km {
       font-family: var(--font-mono);
       font-weight: 700;
+      font-variant-numeric: tabular-nums;
       color: var(--text-primary);
+      white-space: nowrap;
     }
 
     .td-sector {
@@ -2003,6 +2185,32 @@
       }
     }
 
+    @media (max-width: 640px) {
+      .sticky-summary {
+        top: 6px;
+        padding: 9px 12px;
+        border-radius: 12px;
+        gap: 6px 10px;
+      }
+      .sticky-summary-main {
+        font-size: 0.72rem;
+      }
+      .sticky-chip {
+        font-size: 0.65rem;
+        padding: 2px 7px;
+      }
+      .table-scroll-hint {
+        display: block;
+      }
+      .splits-table tbody td,
+      .splits-table thead th {
+        padding: 8px 10px;
+      }
+      .td-sector {
+        min-width: 155px;
+      }
+    }
+
     @media (max-width: 580px) {
       body {
         padding: 20px 14px 36px;
@@ -2023,6 +2231,12 @@
       }
       .strategy-grid {
         grid-template-columns: 1fr;
+      }
+      .strategy-param-left,
+      .strategy-slider-box {
+        min-width: 0;
+        width: 100%;
+        flex: 1 1 100%;
       }
       .split-boxes {
         grid-template-columns: 1fr;
@@ -2068,6 +2282,9 @@
       body::before,
       body::after,
       .top-bar,
+      .sticky-summary,
+      .reset-btn,
+      .table-scroll-hint,
       .hud-slider,
       .quick-targets,
       .table-controls,
@@ -2099,9 +2316,15 @@
         color: #0f172a !important;
         border-color: #e2e8f0 !important;
       }
-      .splits-table thead th {
+      .splits-table thead th,
+      .splits-table tbody td:first-child {
         position: static !important;
+        left: auto !important;
+        box-shadow: none !important;
         background: #f1f5f9 !important;
+      }
+      .splits-table tbody td:first-child {
+        background: #ffffff !important;
       }
       .svg-axis-label,
       .svg-milestone-label {
@@ -2157,6 +2380,20 @@
       <p>Motor de ingeniería de ritmos, perfil altimétrico SVG, estrategia ajustada por pendiente (GAP), protocolo de nutrición y simulador contra El Muro para la <strong>Zurich Rock ’n’ Roll Running Series Madrid 2027</strong>. Ejecutado 100 % en local.</p>
     </header>
 
+    <!-- Resumen superior fijo (Sticky HUD) -->
+    <aside class="sticky-summary" id="stickySummary" aria-label="Resumen en tiempo real del objetivo">
+      <div class="sticky-summary-main">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>Objetivo actual: <strong id="stickyTargetTime">3:30:00</strong></span>
+        <span class="sticky-sep" aria-hidden="true">·</span>
+        <span>Ritmo GAP <strong id="stickyGapPace">4:55</strong> /km</span>
+      </div>
+      <div class="sticky-summary-meta">
+        <span class="sticky-chip" id="stickyAvgPaceChip">Medio 4:59 /km</span>
+        <span class="sticky-chip is-accent" id="stickyStrategyChip">GAP 100 %</span>
+      </div>
+    </aside>
+
     <div class="hud-stack">
       <!-- 00 · Panel de Control Interactivo -->
       <section class="hud-card" aria-label="Panel de control interactivo">
@@ -2169,7 +2406,16 @@
             </div>
             <h2 class="card-title"><span class="card-num">00 ·</span>Panel de Control &amp; Motor de Ritmos</h2>
           </div>
-          <span class="status-pill is-indigo" id="summaryClockPill">META · 12:30:00</span>
+          <div class="card-head-actions">
+            <button class="reset-btn" id="resetDefaultsBtn" type="button" aria-label="Resetear configuración a valores por defecto">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                <path d="M3 3v5h5"/>
+              </svg>
+              <span id="resetDefaultsText">Resetear valores</span>
+            </button>
+            <span class="status-pill is-indigo" id="summaryClockPill">META · 12:30:00</span>
+          </div>
         </div>
 
         <!-- Selector de Distancia -->
@@ -2400,6 +2646,7 @@
             <tbody id="splitsTbody"></tbody>
           </table>
         </div>
+        <p class="table-scroll-hint" aria-hidden="true">← Desliza la tabla horizontalmente · Columna Km fija →</p>
       </section>
 
       <!-- 03 & 04 · Nutrición + Simulador de Riesgo y Colchón contra El Muro -->
@@ -2930,7 +3177,7 @@
     // =========================================================================
     // 5. ESTADO DE LA APLICACIÓN
     // =========================================================================
-    const state = {
+    const DEFAULT_STATE = Object.freeze({
       presetId: 'marathon',
       distanceKm: 42.195,
       targetSeconds: 12600, // 03:30:00
@@ -2941,7 +3188,9 @@
       showPaceCurve: true,
       tableMode: 'summary', // 'summary' | 'full'
       gelCarbsGrams: 30     // 25 | 30 | 40
-    };
+    });
+
+    const state = { ...DEFAULT_STATE };
 
     let currentPlan = null;
     let rafPending = false;
@@ -2970,6 +3219,21 @@
       const m = Math.floor(s / 60);
       const rem = s % 60;
       return `${pad2(m)}:${pad2(rem)}`;
+    }
+
+    function formatCompactHMS(totalSec) {
+      const s = Math.max(0, Math.round(totalSec));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const rem = s % 60;
+      return `${h}:${pad2(m)}:${pad2(rem)}`;
+    }
+
+    function formatCompactMS(totalSec) {
+      const s = Math.max(0, Math.round(totalSec));
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${m}:${pad2(rem)}`;
     }
 
     function formatSignedDelta(sec) {
@@ -3978,10 +4242,28 @@
 
       // Resumen de estrategia
       const sumMini = document.getElementById('strategySummaryMini');
-      if (state.strategy === 'even') sumMini.textContent = 'Even Pace · 0,0 % variación';
-      else if (state.strategy === 'negative') sumMini.textContent = `Negative Split · ${state.negPct.toFixed(1).replace('.', ',')} %`;
-      else if (state.strategy === 'positive') sumMini.textContent = `Positive Split · +${state.posPct.toFixed(1).replace('.', ',')} %`;
-      else sumMini.textContent = `GAP Pendiente · ${state.gapWeight} % intensidad`;
+      let stickyStratLabel = '';
+      if (state.strategy === 'even') {
+        sumMini.textContent = 'Even Pace · 0,0 % variación';
+        stickyStratLabel = 'Even Pace · 0 %';
+      } else if (state.strategy === 'negative') {
+        const negTxt = state.negPct.toFixed(1).replace('.', ',');
+        sumMini.textContent = `Negative Split · ${negTxt} %`;
+        stickyStratLabel = `Neg Split ${negTxt} %`;
+      } else if (state.strategy === 'positive') {
+        const posTxt = state.posPct.toFixed(1).replace('.', ',');
+        sumMini.textContent = `Positive Split · +${posTxt} %`;
+        stickyStratLabel = `Pos Split +${posTxt} %`;
+      } else {
+        sumMini.textContent = `GAP Pendiente · ${state.gapWeight} % intensidad`;
+        stickyStratLabel = `GAP ${state.gapWeight} %`;
+      }
+
+      // Actualizar barra de resumen fija superior (Sticky HUD)
+      document.getElementById('stickyTargetTime').textContent = formatCompactHMS(plan.totalSec);
+      document.getElementById('stickyGapPace').textContent = formatCompactMS(plan.gapEquivPaceSec);
+      document.getElementById('stickyAvgPaceChip').textContent = `Medio ${formatCompactMS(plan.avgPaceSec)} /km`;
+      document.getElementById('stickyStrategyChip').textContent = stickyStratLabel;
 
       // Highlight quick target chips
       document.querySelectorAll('#quickTargets .quick-chip').forEach((btn) => {
@@ -4330,6 +4612,60 @@
       });
     });
 
+    // Resetear configuración a valores por defecto
+    const resetDefaultsBtn = document.getElementById('resetDefaultsBtn');
+    const resetDefaultsText = document.getElementById('resetDefaultsText');
+    let resetFeedbackTimer = null;
+
+    function resetToDefaults() {
+      Object.assign(state, DEFAULT_STATE);
+      customDistInput.value = '15.0';
+      customDistWrap.hidden = true;
+
+      document.querySelectorAll('#distancePresets .preset-btn').forEach((b) => {
+        const active = b.dataset.preset === state.presetId;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      document.querySelectorAll('#strategySelector .strategy-btn').forEach((b) => {
+        const active = b.dataset.strategy === state.strategy;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-checked', active ? 'true' : 'false');
+      });
+
+      document.querySelectorAll('[data-gel-g]').forEach((b) => {
+        const active = Number(b.dataset.gelG) === state.gelCarbsGrams;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      togglePaceCurveBtn.classList.toggle('is-on', state.showPaceCurve);
+      togglePaceCurveBtn.setAttribute('aria-pressed', state.showPaceCurve ? 'true' : 'false');
+
+      tabSummary.classList.add('is-active');
+      tabSummary.setAttribute('aria-selected', 'true');
+      tabFull.classList.remove('is-active');
+      tabFull.setAttribute('aria-selected', 'false');
+
+      configureDistanceBounds(state.presetId, false);
+      syncStrategyParamUi();
+      hideScrub();
+      updateAll();
+
+      resetDefaultsBtn.classList.add('is-done');
+      resetDefaultsText.textContent = 'Valores restaurados';
+      clearTimeout(resetFeedbackTimer);
+      resetFeedbackTimer = setTimeout(() => {
+        resetDefaultsBtn.classList.remove('is-done');
+        resetDefaultsText.textContent = 'Resetear valores';
+      }, 2200);
+
+      showToast('Valores restaurados por defecto (Maratón 3:30:00 · GAP)');
+    }
+
+    resetDefaultsBtn.addEventListener('click', resetToDefaults);
+
     // =========================================================================
     // 11. EXPORTACIÓN DE CHULETA DE MUÑECA / TABLA DE PARCIALES
     // =========================================================================
@@ -4527,6 +4863,16 @@
         tag: 'Chuleta',
         keywords: 'copiar chuleta muñeca parciales tabla maraton ritmos pace madrid 2027 geles imprimir reloj',
         action: () => copyWristCheatSheet()
+      },
+      {
+        id: 'reset-defaults',
+        category: 'Acciones Rápidas',
+        title: 'Resetear a valores por defecto',
+        subtitle: 'Restaura Maratón Madrid (42,195 km), 3:30:00 y estrategia GAP',
+        icon: cmdIcons.pace,
+        tag: 'Reset',
+        keywords: 'reset resetear restaurar valores defecto inicializar reiniciar maraton',
+        action: () => resetToDefaults()
       },
       {
         id: 'theme',
