@@ -6,7 +6,7 @@
 
 - [Web Personal](https://sfrutosr.github.io/): Tarjeta digital minimalista, enlaces verificados y recomendaciones.
 - [Perfil Profesional (/pro/)](https://sfrutosr.github.io/pro/): Trayectoria ejecutiva en operaciones, logística farmacéutica, mejora continua y cumplimiento normativo.
-- [Estrategia Maratón Madrid 2027 (/pace/)](https://sfrutosr.github.io/pace/): Herramienta interactiva y 100 % local de ingeniería de carrera para la Zurich Rock ’n’ Roll Running Series Madrid 2027 con perfil altimétrico SVG, ritmos ajustados por pendiente (GAP), parciales, nutrición y simulador de El Muro.
+- [Calculadora de Maratón y Estrategia Madrid 2027 (/pace/)](https://sfrutosr.github.io/pace/): Herramienta interactiva y 100 % local de ingeniería de carrera para la Zurich Rock ’n’ Roll Running Series Madrid 2027 con telemetría, perfil altimétrico SVG, ritmos ajustados por pendiente (GAP), parciales, nutrición y simulador de El Muro.
 - [Diagnóstico del Sistema (/sys/)](https://sfrutosr.github.io/sys/): Panel de telemetría y diagnóstico en tiempo real ejecutado 100 % en local en el navegador (hardware, pantalla, red y auditoría de privacidad, sin APIs externas ni cookies).
 - [Crypto.com Fiscal ES](https://sfrutosr.github.io/cryptocom-fiscal-es/): Herramienta web open source y 100 % client-side (solo en RAM, cero servidores) para calcular el IRPF en España (criterio FIFO, permutas, staking, cashback y casillas de Renta Web AEAT) a partir de extractos CSV de Crypto.com.
 

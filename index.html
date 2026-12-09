@@ -644,11 +644,13 @@
     }
 
     .now-meta {
-      display: inline-flex;
+      display: flex;
       align-items: center;
+      justify-content: flex-end;
       gap: 8px;
       flex-wrap: wrap;
       flex-shrink: 0;
+      max-width: 340px;
     }
 
     .now-tag {
@@ -665,14 +667,39 @@
       border: 1px solid var(--amber-border);
       white-space: nowrap;
       flex-shrink: 0;
-      text-decoration: none;
-      transition: transform 0.2s ease, border-color 0.2s ease, filter 0.2s ease;
     }
 
-    a.now-tag:hover {
+    .now-pace-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background-color: var(--toggle-bg);
+      color: var(--text-primary);
+      border: 1px solid var(--card-border-top);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .now-pace-link:hover {
       transform: translateY(-1px);
-      filter: brightness(1.08);
-      border-color: var(--amber-text);
+      background-color: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber-text);
+    }
+
+    .now-pace-arrow {
+      transition: transform 0.2s ease;
+    }
+
+    .now-pace-link:hover .now-pace-arrow {
+      transform: translateX(2px);
     }
 
     .now-countdown {
@@ -734,18 +761,21 @@
       }
     }
 
-    /* Bloque inferior en dos columnas: Proyecto propio y Web amiga */
-    .bottom-highlights {
+    /* Bloque de Proyectos (2 columnas simétricas) y Web amiga */
+    .projects-section {
       margin-top: 22px;
+      animation: fadeSlideUp 0.9s ease both;
+    }
+
+    .projects-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 16px;
-      animation: fadeSlideUp 0.92s ease both;
     }
 
-    .highlight-col {
-      display: flex;
-      flex-direction: column;
+    .friend-section {
+      margin-top: 22px;
+      animation: fadeSlideUp 0.94s ease both;
     }
 
     .highlight-card {
@@ -796,6 +826,11 @@
       display: block;
     }
 
+    .icon-pace {
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.26);
+    }
+
     .icon-project {
       background: linear-gradient(135deg, #5260e0 0%, #3d48b8 100%);
       box-shadow: 0 4px 12px rgba(65, 78, 198, 0.28);
@@ -835,6 +870,12 @@
       padding: 2px 9px;
       border-radius: 999px;
       white-space: nowrap;
+    }
+
+    .badge-pace {
+      background-color: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid var(--amber-border);
     }
 
     .badge-project {
@@ -1318,14 +1359,14 @@
         grid-template-columns: 1fr;
         gap: 36px;
       }
-      .bottom-highlights {
-        grid-template-columns: 1fr;
-        gap: 18px;
-      }
       .now-card {
         flex-direction: column;
         align-items: flex-start;
         gap: 12px;
+      }
+      .now-meta {
+        justify-content: flex-start;
+        max-width: none;
       }
       .grid {
         max-width: 420px;
@@ -1333,6 +1374,13 @@
       .shortcut-hint,
       .tile-key {
         display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
       }
     }
 
@@ -1576,19 +1624,41 @@
           <p class="now-text">Preparando mi próximo gran reto deportivo: el maratón en la <strong>Zurich Rock ’n’ Roll Running Series Madrid 2027</strong>.</p>
         </div>
         <div class="now-meta">
-          <a class="now-tag" href="pace/" title="Abrir estrategia de carrera, ritmos y altimetría Madrid 2027 (/pace/)" aria-label="25 abr 2027 · Abrir estrategia Maratón Madrid 2027">25 abr 2027 <span aria-hidden="true">↗</span></a>
+          <span class="now-tag">25 abr 2027</span>
           <span class="now-countdown" id="marathonCountdown" role="button" tabindex="0" hidden>
             <span class="now-pulse" aria-hidden="true"></span>
             <span id="marathonCountdownText"></span>
           </span>
+          <a class="now-pace-link" href="pace/" title="Abrir calculadora de ritmos, parciales y estrategia Madrid 2027 (/pace/)">
+            <span>Calculadora de ritmos /pace</span>
+            <span class="now-pace-arrow" aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- Bloque inferior en dos columnas: Proyecto propio y Web amiga -->
-    <div class="bottom-highlights">
-      <section class="highlight-col" aria-label="Proyecto propio">
-        <h2 class="section-label">Proyecto propio</h2>
+    <!-- Bloque de Proyectos (2 tarjetas simétricas) -->
+    <section class="projects-section" aria-label="Proyectos">
+      <h2 class="section-label">Proyectos</h2>
+      <div class="projects-grid">
+        <!-- Calculadora de Maratón -->
+        <a class="highlight-card" href="pace/">
+          <div class="highlight-icon icon-pace" aria-hidden="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8zm.5-13H11v6l5.2 3.1.8-1.2-4.5-2.7z"/>
+            </svg>
+          </div>
+          <div class="highlight-info">
+            <div class="highlight-header">
+              <div class="highlight-title">Calculadora de Maratón</div>
+              <span class="highlight-badge badge-pace">/pace</span>
+            </div>
+            <p class="highlight-desc">Telemetría, parciales y estrategia de carrera camino a Madrid 2027.</p>
+          </div>
+          <span class="referral-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <!-- Crypto.com Fiscal ES -->
         <a class="highlight-card" href="https://sfrutosr.github.io/cryptocom-fiscal-es/" rel="noopener noreferrer" target="_blank">
           <div class="highlight-icon icon-project" aria-hidden="true">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1600,29 +1670,30 @@
               <div class="highlight-title">Crypto.com Fiscal ES</div>
               <span class="highlight-badge badge-project">Open Source</span>
             </div>
-            <p class="highlight-desc">Herramienta gratuita y 100 % local para calcular el IRPF y casillas de la AEAT (FIFO).</p>
+            <p class="highlight-desc">Cálculo FIFO y casillas del IRPF en España 100 % en local.</p>
           </div>
           <span class="referral-arrow" aria-hidden="true">→</span>
         </a>
-      </section>
+      </div>
+    </section>
 
-      <section class="highlight-col" aria-label="Web amiga">
-        <h2 class="section-label">Web amiga</h2>
-        <a class="highlight-card" href="https://www.dieticia.com" rel="noopener noreferrer" target="_blank">
-          <div class="highlight-icon icon-friend">
-            <img src="dieticia-logo.png" alt="Logo de Dieticia" width="40" height="40" loading="lazy" decoding="async">
+    <!-- Web amiga -->
+    <section class="friend-section" aria-label="Web amiga">
+      <h2 class="section-label">Web amiga</h2>
+      <a class="highlight-card" href="https://www.dieticia.com" rel="noopener noreferrer" target="_blank">
+        <div class="highlight-icon icon-friend">
+          <img src="dieticia-logo.png" alt="Logo de Dieticia" width="40" height="40" loading="lazy" decoding="async">
+        </div>
+        <div class="highlight-info">
+          <div class="highlight-header">
+            <div class="highlight-title">Dieticia</div>
+            <span class="highlight-badge badge-friend">dieticia.com</span>
           </div>
-          <div class="highlight-info">
-            <div class="highlight-header">
-              <div class="highlight-title">Dieticia</div>
-              <span class="highlight-badge badge-friend">dieticia.com</span>
-            </div>
-            <p class="highlight-desc">Divulgación sobre alimentación saludable, nutrición práctica y bienestar.</p>
-          </div>
-          <span class="referral-arrow" aria-hidden="true">→</span>
-        </a>
-      </section>
-    </div>
+          <p class="highlight-desc">Divulgación sobre alimentación saludable, nutrición práctica y bienestar.</p>
+        </div>
+        <span class="referral-arrow" aria-hidden="true">→</span>
+      </a>
+    </section>
 
     <!-- Cita estoica rotativa -->
     <div class="stoic-bar">
@@ -1918,11 +1989,11 @@
       {
         id: 'pace',
         category: 'Navegación y Proyectos',
-        title: 'Estrategia Maratón Madrid 2027 (/pace/)',
-        subtitle: 'Ingeniería de ritmos, altimetría SVG, GAP, geles y El Muro',
+        title: 'Calculadora de Maratón (/pace/)',
+        subtitle: 'Telemetría, ritmos, parciales, altimetría SVG y estrategia Madrid 2027',
         icon: cmdIcons.pace,
         tag: '/pace',
-        keywords: 'maraton ritmos pace madrid 2027 running altimetria geles gap parciales nutricion muro',
+        keywords: 'pace ritmos maraton parciales calculadora estrategia telemetria madrid 2027 running altimetria geles gap nutricion muro',
         action: () => { window.location.href = 'pace/'; }
       },
       {
