@@ -46,9 +46,9 @@
   ],
   "listening": [
     {
-      "name": "Mixx.io",
-      "topic": "Tech / Actualidad",
-      "url": "https://mixx.io/"
+      "name": "Apple Coding Daily",
+      "topic": "Apple / Tech",
+      "url": "https://cuonda.com/apple-coding-daily"
     },
     {
       "name": "Loop Infinito",
@@ -61,9 +61,9 @@
       "url": "https://www.jaimerodriguezdesantiago.com/kaizen"
     },
     {
-      "name": "A tu ritmo",
-      "topic": "Running",
-      "url": "https://podcasts.apple.com/"
+      "name": "Radio Fitness Revolucionario",
+      "topic": "Salud / Entrenamiento",
+      "url": "https://www.fitnessrevolucionario.com/podcast/"
     }
   ],
   "running": {
