@@ -1708,7 +1708,7 @@
 
     <!-- Pie de página técnico -->
     <footer class="tech-footer">
-      <span class="tech-specs">HTML/CSS puro · 0 cookies · 0 trackers<span id="perfSep" hidden> · </span><span class="perf-telemetry" id="perfTelemetry" role="button" tabindex="0" hidden><span class="perf-dot" aria-hidden="true"></span><span id="perfMetricsText"></span></span> · <a class="footer-link" href="uses/">/uses</a> · <a class="footer-link" href="sys/">/sys</a></span>
+      <span class="tech-specs">HTML/CSS puro · 0 cookies · 0 trackers<span id="perfSep" hidden> · </span><span class="perf-telemetry" id="perfTelemetry" role="button" tabindex="0" hidden><span class="perf-dot" aria-hidden="true"></span><span id="perfMetricsText"></span></span> · <a class="footer-link" href="now/">/now</a> · <a class="footer-link" href="uses/">/uses</a> · <a class="footer-link" href="sys/">/sys</a></span>
       <button class="copy-url-btn" id="copyUrlBtn" type="button">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
@@ -1923,6 +1923,7 @@
 
     const cmdIcons = {
       pro: '<svg viewBox="0 0 24 24"><path d="M10 4h4a2 2 0 0 1 2 2v1h4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h4V6a2 2 0 0 1 2-2zm4 3V6h-4v1h4z"/></svg>',
+      now: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8zm0-11a3 3 0 1 0 3 3 3 3 0 0 0-3-3z"/></svg>',
       fiscal: '<svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>',
       uses: '<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10H4V5zm-2 12h20v1a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1z"/></svg>',
       sys: '<svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v12h16V6H4zm2.7 3.3l3.3 2.7-3.3 2.7-1.2-1.5L7 12l-1.5-1.2 1.2-1.5zM11 14h6v2h-6v-2z"/></svg>',
@@ -1965,6 +1966,16 @@
         tag: 'App',
         keywords: 'crypto cryptocom irpf hacienda aeat renta fiscal impuestos cripto criptomonedas fifo open source calculadora proyecto',
         action: () => window.open('https://sfrutosr.github.io/cryptocom-fiscal-es/', '_blank', 'noopener,noreferrer')
+      },
+      {
+        id: 'now',
+        category: 'Navegación y Proyectos',
+        title: 'Ahora (/now/)',
+        subtitle: 'Foco actual, lecturas, series, podcasts y proyectos',
+        icon: cmdIcons.now,
+        tag: '/now',
+        keywords: 'now ahora leyendo libros podcasts series proyectos actualidad foco madrid toledo',
+        action: () => { window.location.href = 'now/'; }
       },
       {
         id: 'uses',

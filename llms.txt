@@ -5,6 +5,7 @@
 ## Páginas y Proyectos Principales
 
 - [Web Personal](https://sfrutosr.github.io/): Tarjeta digital minimalista, enlaces verificados y recomendaciones.
+- [Ahora (/now/)](https://sfrutosr.github.io/now/): Foto fija de en qué tiene puesto el foco actualmente (objetivo maratón Madrid 2027, lecturas, series, podcasts, proyectos en curso y movilidad eléctrica), desacoplada mediante `now/data.json`.
 - [Perfil Profesional (/pro/)](https://sfrutosr.github.io/pro/): Trayectoria ejecutiva en operaciones, logística farmacéutica, mejora continua y cumplimiento normativo.
 - [Calculadora de Maratón y Estrategia Madrid 2027 (/pace/)](https://sfrutosr.github.io/pace/): Herramienta interactiva y 100 % local de ingeniería de carrera para la Zurich Rock ’n’ Roll Running Series Madrid 2027 con telemetría, perfil altimétrico SVG, ritmos ajustados por pendiente (GAP), parciales, nutrición y simulador de El Muro.
 - [Diagnóstico del Sistema (/sys/)](https://sfrutosr.github.io/sys/): Panel de telemetría y diagnóstico en tiempo real ejecutado 100 % en local en el navegador (hardware, pantalla, red y auditoría de privacidad, sin APIs externas ni cookies).
