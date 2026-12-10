@@ -1,1 +1,111 @@
-
+{
+  "updated": "Diciembre 2026",
+  "location": "Madrid / Toledo",
+  "reading": {
+    "previous": {
+      "title": "Libro anterior de ejemplo",
+      "author": "Autor",
+      "note": "Breve impresión tras terminarlo"
+    },
+    "current": {
+      "title": "Meditaciones",
+      "author": "Marco Aurelio",
+      "note": "Releyendo pasajes sobre foco y disciplina"
+    },
+    "next": [
+      {
+        "title": "Cartas a Lucilio",
+        "author": "Séneca",
+        "tag": "En cola"
+      },
+      {
+        "title": "De qué hablo cuando hablo de correr",
+        "author": "Haruki Murakami",
+        "tag": "En cola"
+      },
+      {
+        "title": "Nacidos para correr",
+        "author": "Christopher McDougall",
+        "tag": "En cola"
+      }
+    ]
+  },
+  "watching": [
+    {
+      "title": "Severance (Separación)",
+      "platform": "Apple TV+",
+      "status": "En curso",
+      "note": "Siguiendo los nuevos episodios semana a semana."
+    },
+    {
+      "title": "Silo",
+      "platform": "Apple TV+",
+      "status": "En curso",
+      "note": "Ciencia ficción pausada con gran ambientación y ritmo."
+    },
+    {
+      "title": "Slow Horses",
+      "platform": "Apple TV+",
+      "status": "En cola",
+      "note": "Próxima serie en la lista para ratos de desconexión."
+    }
+  ],
+  "listening": [
+    {
+      "name": "Mixx.io",
+      "topic": "Tech / Actualidad",
+      "url": "https://mixx.io/"
+    },
+    {
+      "name": "Loop Infinito",
+      "topic": "Apple / Tech",
+      "url": "https://cuonda.com/loop-infinito"
+    },
+    {
+      "name": "Kaizen",
+      "topic": "Pensamiento / Actualidad",
+      "url": "https://www.jaimerodriguezdesantiago.com/kaizen"
+    },
+    {
+      "name": "A tu ritmo",
+      "topic": "Running",
+      "url": "https://podcasts.apple.com/"
+    }
+  ],
+  "running": {
+    "goal": "Zurich Rock ’n’ Roll Running Series Madrid 2027",
+    "date": "2027-04-25",
+    "focus": "Construcción de base aeróbica, estrategia GAP y transición barefoot",
+    "paceLink": "/pace/"
+  },
+  "projects": [
+    {
+      "name": "Calculadora de Maratón (/pace/)",
+      "desc": "Ingeniería de carrera, altimetría SVG, ritmos GAP, nutrición y simulador de El Muro para Madrid 2027.",
+      "url": "/pace/",
+      "status": "Activo"
+    },
+    {
+      "name": "sfrutosr.github.io",
+      "desc": "Web personal minimalista en HTML/CSS/JS puro, 0 cookies, 0 trackers y paleta Cmd + K.",
+      "url": "/",
+      "status": "Activo"
+    },
+    {
+      "name": "Crypto.com Fiscal ES",
+      "desc": "Herramienta open source 100 % client-side para el IRPF en España (FIFO, permutas, staking y casillas AEAT).",
+      "url": "https://sfrutosr.github.io/cryptocom-fiscal-es/",
+      "status": "Activo"
+    },
+    {
+      "name": "Diagnóstico del Sistema (/sys/)",
+      "desc": "Panel HUD de telemetría local en tiempo real en el navegador sin APIs externas.",
+      "url": "/sys/",
+      "status": "Activo"
+    }
+  ],
+  "mobility": {
+    "title": "En carretera · Movilidad Eléctrica",
+    "desc": "Seguimiento de eficiencia, rutas y carga con vehículo eléctrico."
+  }
+}
