@@ -3,52 +3,46 @@
   "location": "Madrid / Toledo",
   "reading": {
     "previous": {
-      "title": "Libro anterior de ejemplo",
-      "author": "Autor",
-      "note": "Breve impresión tras terminarlo"
+      "title": "Cerebro",
+      "author": "Robin Cook",
+      "note": "Segunda lectura de uno de mis escritores favoritos de la adolescencia."
     },
     "current": {
-      "title": "Meditaciones",
-      "author": "Marco Aurelio",
-      "note": "Releyendo pasajes sobre foco y disciplina"
+      "title": "Espejismo",
+      "author": "Hugh Howey",
+      "note": "Primera lectura del primer libro de la Trilogía de Silo"
     },
     "next": [
       {
-        "title": "Cartas a Lucilio",
-        "author": "Séneca",
+        "title": "Los tres mundos",
+        "author": "Santiago Posteguillo",
         "tag": "En cola"
       },
       {
-        "title": "De qué hablo cuando hablo de correr",
-        "author": "Haruki Murakami",
+        "title": "La hipótesis más peligrosa",
+        "author": "Arturo Pérez-Reverte",
         "tag": "En cola"
       },
       {
-        "title": "Nacidos para correr",
-        "author": "Christopher McDougall",
+        "title": "Todas las noches, todas las ciudades",
+        "author": "Dolores Redondo",
         "tag": "En cola"
       }
     ]
   },
   "watching": [
     {
-      "title": "Severance (Separación)",
+      "title": "Nocturno",
       "platform": "Apple TV+",
       "status": "En curso",
-      "note": "Siguiendo los nuevos episodios semana a semana."
+      "note": "Por aclamación popular..."
     },
     {
-      "title": "Silo",
-      "platform": "Apple TV+",
+      "title": "The O.C.",
+      "platform": "HBO",
       "status": "En curso",
-      "note": "Ciencia ficción pausada con gran ambientación y ritmo."
+      "note": "Segunda vez que la veo, esta vez acompañado de mi hijo."
     },
-    {
-      "title": "Slow Horses",
-      "platform": "Apple TV+",
-      "status": "En cola",
-      "note": "Próxima serie en la lista para ratos de desconexión."
-    }
   ],
   "listening": [
     {
