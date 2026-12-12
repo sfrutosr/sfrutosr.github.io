@@ -46,10 +46,34 @@
   ],
   "podcasts": [
     {
+      "name": "Apple Coding Daily",
+      "host": "Julio César Fernández",
+      "topic": "Apple / Tech",
+      "url": "https://cuonda.com/apple-coding-daily"
+    },
+    {
+      "name": "Loop Infinito",
+      "host": "Javier Lacort",
+      "topic": "Apple / Tech",
+      "url": "https://cuonda.com/loop-infinito"
+    },
+    {
+      "name": "Kaizen",
+      "host": "Jaime Rodríguez de Santiago",
+      "topic": "Pensamiento / Actualidad",
+      "url": "https://www.jaimerodriguezdesantiago.com/kaizen"
+    },
+    {
+      "name": "Radio Fitness Revolucionario",
+      "host": "Marcos Vázquez",
+      "topic": "Salud / Entrenamiento",
+      "url": "https://www.fitnessrevolucionario.com/podcast/"
+    },
+    {
       "name": "Criminopatía",
       "host": "Clara Tiscar",
       "topic": "True Crime",
-      "url": "https://podcasts.apple.com/es/podcast/criminopat%C3%ADa/id1592684524"
+      "url": "https://criminopatia.com/"
     },
     {
       "name": "Emilcar Daily",
@@ -61,7 +85,7 @@
       "name": "Papá Friki",
       "host": "Papá Friki",
       "topic": "Tech y vida cotidiana",
-      "url": "https://papafriki.com/"
+      "url": "https://papafriki.es/"
     },
     {
       "name": "El Estoico",
