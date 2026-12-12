@@ -44,26 +44,37 @@
       "note": "Segunda vez que la veo, esta vez acompañado de mi hijo."
     }
   ],
-  "listening": [
+  "podcasts": [
     {
-      "name": "Apple Coding Daily",
-      "topic": "Apple / Tech",
-      "url": "https://cuonda.com/apple-coding-daily"
+      "name": "Criminopatía",
+      "host": "Clara Tiscar",
+      "topic": "True Crime",
+      "url": "https://podcasts.apple.com/es/podcast/criminopat%C3%ADa/id1592684524"
     },
     {
-      "name": "Loop Infinito",
-      "topic": "Apple / Tech",
-      "url": "https://cuonda.com/loop-infinito"
+      "name": "Emilcar Daily",
+      "host": "Emilio Cano",
+      "topic": "Tecnología y productividad",
+      "url": "https://emilcar.fm/category/emilcar-daily/"
     },
     {
-      "name": "Kaizen",
-      "topic": "Pensamiento / Actualidad",
-      "url": "https://www.jaimerodriguezdesantiago.com/kaizen"
+      "name": "Papá Friki",
+      "host": "Papá Friki",
+      "topic": "Tech y vida cotidiana",
+      "url": "https://papafriki.com/"
     },
     {
-      "name": "Radio Fitness Revolucionario",
-      "topic": "Salud / Entrenamiento",
-      "url": "https://www.fitnessrevolucionario.com/podcast/"
+      "name": "El Estoico",
+      "host": "Pepe García",
+      "topic": "Filosofía práctica",
+      "url": "https://elestoico.com/podcast/"
+    }
+  ],
+  "music": [
+    {
+      "title": "Metal Industrial / Rock / Indie / Trance / Electrónica",
+      "artist": "Rammstein, Arde Bogotá, The Killers, Armin Van Buuren, Tiësto",
+      "note": "En español e internacional; rotación habitual para entrenar, viajar en carretera y concentrarme"
     }
   ],
   "running": {
