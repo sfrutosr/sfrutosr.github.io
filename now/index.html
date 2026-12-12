@@ -1413,21 +1413,50 @@
     }
 
     .music-artist-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       font-family: var(--font-mono);
       font-size: 0.68rem;
       font-weight: 500;
-      padding: 2px 9px;
+      padding: 3px 9px;
       border-radius: 999px;
       background-color: rgba(139, 92, 246, 0.12);
       border: 1px solid rgba(167, 139, 250, 0.25);
       color: #ddd6fe;
+      text-decoration: none;
       white-space: nowrap;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+
+    a.music-artist-chip:hover {
+      background-color: rgba(139, 92, 246, 0.24);
+      border-color: rgba(196, 181, 253, 0.55);
+      color: #ffffff;
+      transform: translateY(-1px);
     }
 
     body.light-theme .music-artist-chip {
       background-color: rgba(109, 40, 217, 0.08);
       border-color: rgba(109, 40, 217, 0.20);
       color: #5b21b6;
+    }
+
+    body.light-theme a.music-artist-chip:hover {
+      background-color: rgba(109, 40, 217, 0.16);
+      border-color: rgba(109, 40, 217, 0.42);
+      color: #3b0764;
+    }
+
+    .music-chip-arrow {
+      font-size: 0.65rem;
+      opacity: 0.72;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    a.music-artist-chip:hover .music-chip-arrow {
+      transform: translate(1px, -1px);
+      opacity: 1;
     }
 
     .music-note {
@@ -2676,7 +2705,33 @@
 
         const body = createEl('div', 'music-body');
         body.appendChild(createEl('div', 'music-title', track.title));
-        if (track.artist) {
+        if (Array.isArray(track.artists) && track.artists.length > 0) {
+          const chips = createEl('div', 'music-artist-chips');
+          track.artists.forEach((entry) => {
+            const artistName = typeof entry === 'string' ? entry.trim() : (entry && typeof entry.name === 'string' ? entry.name.trim() : '');
+            if (!artistName) return;
+            const linkInfo = entry && typeof entry === 'object' ? sanitizeUrl(entry.url) : null;
+            if (linkInfo) {
+              const a = createEl('a', 'music-artist-chip');
+              a.href = linkInfo.href;
+              if (linkInfo.external) {
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+              }
+              a.title = `Abrir ${artistName} en Apple Music`;
+              a.appendChild(document.createTextNode(artistName));
+              const arrow = createEl('span', 'music-chip-arrow', linkInfo.external ? '↗' : '→');
+              arrow.setAttribute('aria-hidden', 'true');
+              a.appendChild(arrow);
+              chips.appendChild(a);
+            } else {
+              chips.appendChild(createEl('span', 'music-artist-chip', artistName));
+            }
+          });
+          if (chips.childNodes.length > 0) {
+            body.appendChild(chips);
+          }
+        } else if (track.artist) {
           const artists = String(track.artist).split(',').map((a) => a.trim()).filter(Boolean);
           if (artists.length > 1) {
             const chips = createEl('div', 'music-artist-chips');

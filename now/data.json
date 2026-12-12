@@ -97,7 +97,13 @@
   "music": [
     {
       "title": "Metal Industrial / Rock / Indie / Trance / Electrónica",
-      "artist": "Rammstein, Arde Bogotá, The Killers, Armin Van Buuren, Tiësto",
+      "artists": [
+        { "name": "Rammstein", "url": "https://music.apple.com/es/artist/rammstein/408932" },
+        { "name": "Arde Bogotá", "url": "https://music.apple.com/es/artist/arde-bogot%C3%A1/1470251449" },
+        { "name": "The Killers", "url": "https://music.apple.com/es/artist/the-killers/6483093" },
+        { "name": "Armin Van Buuren", "url": "https://music.apple.com/es/artist/armin-van-buuren/17976294" },
+        { "name": "Tiësto", "url": "https://music.apple.com/es/artist/ti%C3%ABsto/4016403" }
+      ],
       "note": "En español e internacional; rotación habitual para entrenar, viajar en carretera y concentrarme"
     }
   ],
