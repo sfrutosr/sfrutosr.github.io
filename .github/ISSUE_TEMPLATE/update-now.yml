@@ -1,0 +1,72 @@
+name: "Actualizar /now"
+description: "Formulario rápido para actualizar libros, series, podcasts, proyectos o fecha en /now"
+title: "[now] Actualización"
+labels:
+  - "update-now"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Rellena solo los campos necesarios según el bloque que quieras actualizar. Al crear el issue, GitHub Actions actualizará `now/data.json`, publicará el cambio y cerrará este issue automáticamente.
+
+  - type: dropdown
+    id: section
+    attributes:
+      label: "¿Qué bloque quieres actualizar?"
+      description: "Selecciona la acción que quieres aplicar en now/data.json."
+      options:
+        - "Solo fecha de actualización"
+        - "Nuevo libro actual (mueve el actual a Anterior)"
+        - "Añadir libro a Próximos en cola"
+        - "Añadir serie o película (Viendo)"
+        - "Eliminar serie o película terminada"
+        - "Añadir podcast"
+        - "Actualizar foco de Running / Madrid 2027"
+        - "Añadir proyecto activo"
+    validations:
+      required: true
+
+  - type: input
+    id: title
+    attributes:
+      label: "Título / Nombre"
+      description: "Título del libro, serie, película, podcast o nombre del proyecto."
+      placeholder: "Ej. Los tres mundos / Severance / Criminopatía"
+    validations:
+      required: false
+
+  - type: input
+    id: subtitle
+    attributes:
+      label: "Autor / Plataforma / Presentador"
+      description: "Autor del libro, plataforma (ej. Apple TV+, HBO) o presentador del podcast."
+      placeholder: "Ej. Santiago Posteguillo / Apple TV+ / Clara Tiscar"
+    validations:
+      required: false
+
+  - type: textarea
+    id: note
+    attributes:
+      label: "Nota, temática o descripción breve"
+      description: "Impresión personal, temática del podcast, descripción del proyecto o nuevo foco de entrenamiento."
+      placeholder: "Ej. True Crime / Ciencia ficción pausada / Construcción de base aeróbica y transición barefoot..."
+    validations:
+      required: false
+
+  - type: input
+    id: url
+    attributes:
+      label: "Enlace opcional (URL)"
+      description: "URL externa (https://...) o ruta interna (/pace/) para podcasts o proyectos."
+      placeholder: "Ej. https://criminopatia.com/ o /pace/"
+    validations:
+      required: false
+
+  - type: input
+    id: updated
+    attributes:
+      label: "Mes y año de actualización (opcional)"
+      description: "Si lo dejas vacío, se calculará automáticamente el mes y año actual en español (ej. Diciembre 2026)."
+      placeholder: "Ej. Enero 2027"
+    validations:
+      required: false
