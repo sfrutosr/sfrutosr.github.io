@@ -614,6 +614,14 @@
       border: 1px solid var(--card-border);
       border-top-color: var(--card-border-top);
       box-shadow: var(--card-shadow);
+      transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .now-card:hover {
+      transform: translateY(-2px);
+      background-color: var(--card-bg-hover);
+      border-color: var(--card-border-hover);
+      box-shadow: var(--card-shadow-hover);
     }
 
     .now-left {
@@ -643,33 +651,7 @@
       font-weight: 600;
     }
 
-    .now-meta {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
-      flex-wrap: wrap;
-      flex-shrink: 0;
-      max-width: 340px;
-    }
-
     .now-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background-color: var(--amber-bg);
-      color: var(--amber-text);
-      border: 1px solid var(--amber-border);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .now-pace-link {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -678,55 +660,30 @@
       font-weight: 600;
       padding: 4px 11px;
       border-radius: 999px;
-      background-color: var(--toggle-bg);
-      color: var(--text-primary);
-      border: 1px solid var(--card-border-top);
+      background-color: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid var(--amber-border);
       text-decoration: none;
       white-space: nowrap;
       flex-shrink: 0;
-      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      transition: border-color 0.2s ease, filter 0.2s ease, transform 0.2s ease;
     }
 
-    .now-pace-link:hover {
+    a.now-tag:hover {
+      border-color: var(--amber-text);
+      filter: brightness(1.08);
       transform: translateY(-1px);
-      background-color: var(--amber-bg);
-      border-color: var(--amber-border);
-      color: var(--amber-text);
     }
 
-    .now-pace-arrow {
-      transition: transform 0.2s ease;
-    }
-
-    .now-pace-link:hover .now-pace-arrow {
-      transform: translateX(2px);
-    }
-
-    .now-countdown {
+    .now-tag-countdown {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
       font-weight: 500;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background-color: var(--chip-bg);
-      color: var(--text-secondary);
-      border: 1px solid var(--chip-border);
-      white-space: nowrap;
-      flex-shrink: 0;
-      cursor: help;
-      transition: border-color 0.2s ease, color 0.2s ease;
     }
 
-    .now-countdown[hidden] {
+    .now-tag-countdown[hidden] {
       display: none;
-    }
-
-    .now-countdown:hover {
-      border-color: var(--card-border-hover);
-      color: var(--text-primary);
     }
 
     .now-pulse {
@@ -739,7 +696,7 @@
       flex-shrink: 0;
     }
 
-    .now-countdown.is-completed .now-pulse {
+    .now-tag.is-completed .now-pulse {
       background-color: #10b981;
       animation: none;
       box-shadow: 0 0 6px rgba(16, 185, 129, 0.65);
@@ -1364,10 +1321,6 @@
         align-items: flex-start;
         gap: 12px;
       }
-      .now-meta {
-        justify-content: flex-start;
-        max-width: none;
-      }
       .grid {
         max-width: 420px;
       }
@@ -1623,17 +1576,9 @@
           <span class="now-dot" aria-hidden="true"></span>
           <p class="now-text">Preparando mi próximo gran reto deportivo: el maratón en la <strong>Zurich Rock ’n’ Roll Running Series Madrid 2027</strong>.</p>
         </div>
-        <div class="now-meta">
-          <span class="now-tag">25 abr 2027</span>
-          <span class="now-countdown" id="marathonCountdown" role="button" tabindex="0" hidden>
-            <span class="now-pulse" aria-hidden="true"></span>
-            <span id="marathonCountdownText"></span>
-          </span>
-          <a class="now-pace-link" href="pace/" title="Abrir calculadora de ritmos, parciales y estrategia Madrid 2027 (/pace/)">
-            <span>Calculadora de ritmos /pace</span>
-            <span class="now-pace-arrow" aria-hidden="true">→</span>
-          </a>
-        </div>
+        <a href="/pace/" class="now-tag" id="marathonLink" title="Abrir calculadora de ritmos y estrategia para Madrid 2027">
+          <span>25 abr 2027</span><span class="now-tag-countdown" id="marathonCountdown" hidden><span aria-hidden="true">·</span><span class="now-pulse" aria-hidden="true"></span><span id="marathonCountdownText"></span></span>
+        </a>
       </div>
     </section>
 
@@ -2478,9 +2423,10 @@
 
     // 6. Cuenta atrás dinámica Maratón Madrid 2027 (25 abr 2027)
     (function initMarathonCountdown() {
+      const marathonLink = document.getElementById('marathonLink');
       const countdownEl = document.getElementById('marathonCountdown');
       const countdownText = document.getElementById('marathonCountdownText');
-      if (!countdownEl || !countdownText) return;
+      if (!marathonLink || !countdownEl || !countdownText) return;
 
       const MS_PER_DAY = 1000 * 60 * 60 * 24;
       // Salida oficial: 2027-04-25T09:00:00+02:00 (normalizado a medianoche local del visitante)
@@ -2505,29 +2451,22 @@
         const parts = [];
         if (weeks > 0) parts.push(`${weeks} ${weeks === 1 ? 'semana' : 'semanas'}`);
         if (remDays > 0) parts.push(`${remDays} ${remDays === 1 ? 'día' : 'días'}`);
-        detailTooltip = `Objetivo: 42,195 km · ${parts.join(' y ')} restantes · Progreso anual: ${progress} %`;
+        detailTooltip = `Abrir calculadora de ritmos y estrategia para Madrid 2027 · ${parts.join(' y ')} restantes (${progress} %)`;
       } else if (days === 1) {
         badgeLabel = '¡Mañana es el día!';
-        detailTooltip = 'Objetivo: 42,195 km · Salida mañana a las 09:00 · Progreso: 99 %';
+        detailTooltip = 'Abrir calculadora de ritmos y estrategia para Madrid 2027 · Salida mañana a las 09:00';
       } else if (days === 0) {
         badgeLabel = '¡Hoy se corre! 🏃‍♂️';
-        detailTooltip = 'Objetivo: 42,195 km · Zurich Rock ’n’ Roll Running Series Madrid 2027 · ¡Día de carrera!';
+        detailTooltip = 'Abrir calculadora de ritmos y estrategia para Madrid 2027 · ¡Día de carrera!';
       } else {
         badgeLabel = 'Completado · 42,195 km';
-        detailTooltip = 'Objetivo: 42,195 km · Zurich Rock ’n’ Roll Running Series Madrid 2027 · Completado (100 %)';
-        countdownEl.classList.add('is-completed');
+        detailTooltip = 'Abrir calculadora de ritmos y estrategia para Madrid 2027 · Completado (42,195 km)';
+        marathonLink.classList.add('is-completed');
       }
 
       countdownText.textContent = badgeLabel;
-      countdownEl.title = detailTooltip;
+      marathonLink.title = detailTooltip;
       countdownEl.hidden = false;
-      countdownEl.addEventListener('click', () => showToast(detailTooltip, 3500));
-      countdownEl.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          showToast(detailTooltip, 3500);
-        }
-      });
     })();
 
     // 7. Cita estoica rotativa en el pie de página
