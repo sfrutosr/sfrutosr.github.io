@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests;">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" id="themeColorMeta" content="#0b0c0e">
   <meta name="google-site-verification" content="DGvWXKEUmCIhKX60HbNffikNdysf1GElYiV58kHZCkU" />
@@ -120,6 +120,10 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -326,6 +330,8 @@
     }
 
     .interest-tag {
+      display: inline-flex;
+      align-items: center;
       font-family: var(--font-mono);
       font-size: 0.72rem;
       font-weight: 500;
@@ -335,6 +341,15 @@
       border: 1px solid var(--chip-border);
       color: var(--text-secondary);
       letter-spacing: -0.01em;
+      text-decoration: none;
+      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+
+    a.interest-tag:hover {
+      transform: translateY(-1px);
+      border-color: var(--card-border-hover);
+      color: var(--text-primary);
+      background-color: var(--card-bg-hover);
     }
 
     .avatar {
@@ -496,10 +511,44 @@
       border: 1px solid var(--badge-border);
     }
 
+    .badge-now-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .now-live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: #10b981;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+      animation: pulse 2.4s ease-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      70% { box-shadow: 0 0 0 5px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
     .highlight-desc {
       font-size: 0.85rem;
       line-height: 1.45;
       color: var(--text-secondary);
+    }
+
+    .now-updated-meta {
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: -0.01em;
+    }
+
+    .now-updated-meta[hidden] {
+      display: none;
     }
 
     .referral-arrow {
@@ -640,6 +689,10 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
       *,
       *::before,
       *::after {
@@ -739,6 +792,7 @@
     /* 4. Sección final discreta: Recomendaciones y referidos (2x2 simétrico) */
     .referrals-section {
       margin-top: 28px;
+      scroll-margin-top: 24px;
       animation: fadeSlideUp 0.88s ease both;
     }
 
@@ -1461,12 +1515,12 @@
       <div class="intro">
         <h1>Sergio Frutos</h1>
         <p>Graduado en Derecho y logístico de profesión en el sector farmacéutico. Corredor aficionado, interesado en el estoicismo, el software open source, las apps nativas de Apple y la movilidad eléctrica.</p>
-        <div class="interest-tags" aria-label="Áreas de interés">
-          <span class="interest-tag">Open Source</span>
-          <span class="interest-tag">Ecosistema Apple</span>
-          <span class="interest-tag">Movilidad Eléctrica</span>
-          <span class="interest-tag">Barefoot Running</span>
-        </div>
+        <nav class="interest-tags" aria-label="Áreas de interés y accesos rápidos">
+          <a class="interest-tag" href="/cryptocom-fiscal-es/">Open Source</a>
+          <a class="interest-tag" href="/uses/">Ecosistema Apple</a>
+          <a class="interest-tag" href="#referidos">Movilidad Eléctrica</a>
+          <a class="interest-tag" href="/pace/">Barefoot Running</a>
+        </nav>
       </div>
       <img class="avatar" src="avatar.jpeg" alt="Sergio Frutos" width="112" height="112" decoding="async" fetchpriority="high">
     </header>
@@ -1510,7 +1564,7 @@
         </a>
 
         <!-- Ahora (/now/) -->
-        <a class="highlight-card" href="now/">
+        <a class="highlight-card" id="nowProjectCard" href="now/">
           <div class="highlight-icon icon-now" aria-hidden="true">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8zm0-11a3 3 0 1 0 3 3 3 3 0 0 0-3-3z"/>
@@ -1519,9 +1573,10 @@
           <div class="highlight-info">
             <div class="highlight-header">
               <div class="highlight-title">Ahora</div>
-              <span class="highlight-badge badge-friend">/now</span>
+              <span class="highlight-badge badge-friend badge-now-live"><span class="now-live-dot" aria-hidden="true"></span>/now</span>
             </div>
             <p class="highlight-desc">Qué estoy leyendo, escuchando y preparando actualmente.</p>
+            <div class="now-updated-meta" id="nowUpdatedMeta" hidden></div>
           </div>
           <span class="referral-arrow" aria-hidden="true">→</span>
         </a>
@@ -1639,7 +1694,7 @@
     </section>
 
     <!-- 4. Sección final discreta: Recomendaciones y referidos -->
-    <section class="referrals-section" aria-label="Recomendaciones y referidos">
+    <section class="referrals-section" id="referidos" aria-label="Recomendaciones y referidos">
       <h2 class="section-label">Recomendaciones y referidos</h2>
       <p class="referrals-note">Enlaces de recomendación: si te registras, ambos podemos obtener una ventaja.</p>
       <div class="referral-grid">
@@ -2605,7 +2660,28 @@
       });
     }
 
-    // 9. Easter egg en consola para curiosos (F12)
+    // 9. Estado en vivo de /now (lectura tolerante a fallos desde now/data.json)
+    (async function initNowLiveStatus() {
+      const nowCard = document.getElementById('nowProjectCard');
+      const nowMeta = document.getElementById('nowUpdatedMeta');
+      if (!nowCard || !nowMeta || typeof fetch !== 'function') return;
+
+      try {
+        const response = await fetch('./now/data.json', { cache: 'no-cache' });
+        if (!response.ok) return;
+        const data = await response.json();
+        const updated = typeof data?.updated === 'string' ? data.updated.trim() : '';
+        if (!updated) return;
+
+        nowMeta.textContent = `Actualizado: ${updated}`;
+        nowMeta.hidden = false;
+        nowCard.title = `Ahora (/now/) · Actualizado: ${updated}`;
+      } catch {
+        // Tolerancia a fallos: si la petición falla, se mantiene el indicador limpio sin fecha
+      }
+    })();
+
+    // 10. Easter egg en consola para curiosos (F12)
     console.log(
       '%c > Sergio Frutos // sfrutosr.github.io ',
       'background:#10b981;color:#111827;font-weight:bold;padding:4px 8px;border-radius:4px;font-family:monospace;'
