@@ -2,14 +2,14 @@
 
 > Graduado en Derecho y logístico de profesión en el sector farmacéutico. Corredor aficionado, interesado en el estoicismo, el software open source, las apps nativas de Apple y la movilidad eléctrica.
 
-## Páginas y Proyectos Principales
+## Proyectos, Herramientas y Páginas Principales
 
-- [Web Personal](https://sfrutosr.github.io/): Tarjeta digital minimalista, enlaces verificados y recomendaciones.
-- [Ahora (/now/)](https://sfrutosr.github.io/now/): Foto fija de en qué tiene puesto el foco actualmente (objetivo maratón Madrid 2027, lecturas, series, podcasts, proyectos en curso y movilidad eléctrica), desacoplada mediante `now/data.json`.
-- [Perfil Profesional (/pro/)](https://sfrutosr.github.io/pro/): Trayectoria ejecutiva en operaciones, logística farmacéutica, mejora continua y cumplimiento normativo.
-- [Calculadora de Maratón y Estrategia Madrid 2027 (/pace/)](https://sfrutosr.github.io/pace/): Herramienta interactiva y 100 % local de ingeniería de carrera para la Zurich Rock ’n’ Roll Running Series Madrid 2027 con telemetría, perfil altimétrico SVG, ritmos ajustados por pendiente (GAP), parciales, nutrición y simulador de El Muro.
-- [Diagnóstico del Sistema (/sys/)](https://sfrutosr.github.io/sys/): Panel de telemetría y diagnóstico en tiempo real ejecutado 100 % en local en el navegador (hardware, pantalla, red y auditoría de privacidad, sin APIs externas ni cookies).
+- [Calculadora de Maratón (/pace/)](https://sfrutosr.github.io/pace/): Herramienta interactiva y 100 % local de ingeniería de carrera para la Zurich Rock ’n’ Roll Running Series Madrid 2027 con telemetría, perfil altimétrico SVG, ritmos ajustados por pendiente (GAP), parciales, nutrición y simulador de El Muro.
 - [Crypto.com Fiscal ES](https://sfrutosr.github.io/cryptocom-fiscal-es/): Herramienta web open source y 100 % client-side (solo en RAM, cero servidores) para calcular el IRPF en España (criterio FIFO, permutas, staking, cashback y casillas de Renta Web AEAT) a partir de extractos CSV de Crypto.com.
+- [Ahora (/now/)](https://sfrutosr.github.io/now/): Estado actual desacoplado en `now/data.json` con lecturas, series, podcasts, proyectos en curso y preparación deportiva.
+- [Perfil Profesional (/pro/)](https://sfrutosr.github.io/pro/): Trayectoria ejecutiva en operaciones, producción, logística farmacéutica (GMP/GDP), mejora continua y cumplimiento normativo.
+- [Diagnóstico del Sistema (/sys/)](https://sfrutosr.github.io/sys/): Panel de telemetría y diagnóstico en tiempo real ejecutado 100 % en local en el navegador (hardware, pantalla, red y auditoría de privacidad, sin APIs externas ni cookies).
+- [Web Personal](https://sfrutosr.github.io/): Portada *Builder First* con acceso a proyectos y herramientas, objetivo deportivo, perfiles verificados y recomendaciones.
 
 ## Perfiles Verificados
 
@@ -28,6 +28,7 @@ Los siguientes son enlaces de referido personales de servicios que utilizo en el
 - [Tesla](https://www.tesla.com/es_es/referral/sergio247347): Enlace de referido personal para obtener 1.000 km de Supercarga gratuita.
 - [Trade Republic](https://refnocode.trade.re/7hxws4q3): Enlace de referido personal (código `7hxws4q3`) para obtener un bono de bienvenida en ahorro e inversión.
 - [Octopus Electroverse](https://electroverse.com/sign-up/magic?referralCode=flax-leaf-11169): Enlace de referido personal (código `flax-leaf-11169`) para obtener 10 € de saldo gratuito en recarga de coche eléctrico.
+- [Crypto.com](https://crypto.com/app/azvfs3y2gg): Enlace de referido personal (código `azvfs3y2gg`) para obtener una recompensa de bienvenida en CRO.
 
 ## Arquitectura Técnica
 

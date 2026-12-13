@@ -20,14 +20,19 @@
   <meta property="og:url" content="https://sfrutosr.github.io/">
   <meta property="og:title" content="Sergio Frutos">
   <meta property="og:description" content="Graduado en Derecho y logístico de profesión en el sector farmacéutico. Corredor aficionado, interesado en el estoicismo, el software open source, las apps nativas de Apple y la movilidad eléctrica.">
-  <meta property="og:image" content="https://sfrutosr.github.io/avatar.jpeg">
+  <meta property="og:image" content="https://sfrutosr.github.io/og-image.jpeg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sergio Frutos — Open Source, Ecosistema Apple, Movilidad Eléctrica y proyectos personales">
 
   <!-- X (Twitter) -->
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@sfrutosr">
   <meta name="twitter:title" content="Sergio Frutos">
   <meta name="twitter:description" content="Graduado en Derecho y logístico de profesión en el sector farmacéutico. Corredor aficionado, interesado en el estoicismo, el software open source, las apps nativas de Apple y la movilidad eléctrica.">
-  <meta name="twitter:image" content="https://sfrutosr.github.io/avatar.jpeg">
+  <meta name="twitter:image" content="https://sfrutosr.github.io/og-image.jpeg">
+  <meta name="twitter:image:alt" content="Sergio Frutos — Open Source, Ecosistema Apple, Movilidad Eléctrica y proyectos personales">
 
   <style>
     :root {
@@ -73,38 +78,38 @@
 
     body.light-theme {
       color-scheme: light;
-      --bg-color: #f8fafc;
-      --mesh-1: rgba(59, 130, 246, 0.10);
-      --mesh-2: rgba(99, 102, 241, 0.08);
-      --mesh-3: rgba(16, 185, 129, 0.05);
-      --mesh-4: rgba(14, 165, 233, 0.04);
-      --text-primary: #0f172a;
+      --bg-color: #f1f5f9;
+      --mesh-1: rgba(59, 130, 246, 0.065);
+      --mesh-2: rgba(99, 102, 241, 0.055);
+      --mesh-3: rgba(16, 185, 129, 0.035);
+      --mesh-4: rgba(14, 165, 233, 0.03);
+      --text-primary: #09090b;
       --text-secondary: #334155;
       --text-muted: #475569;
-      --card-bg: rgba(255, 255, 255, 0.75);
-      --card-bg-hover: rgba(255, 255, 255, 0.92);
-      --card-border: rgba(15, 23, 42, 0.08);
-      --card-border-top: rgba(255, 255, 255, 0.95);
-      --card-border-hover: rgba(15, 23, 42, 0.16);
-      --card-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
-      --card-shadow-hover: 0 14px 28px rgba(15, 23, 42, 0.10);
-      --badge-bg: rgba(16, 185, 129, 0.12);
-      --badge-text: #047857;
-      --badge-border: rgba(16, 185, 129, 0.26);
-      --project-badge-bg: rgba(65, 78, 198, 0.10);
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --card-bg-hover: #ffffff;
+      --card-border: rgba(15, 23, 42, 0.12);
+      --card-border-top: rgba(255, 255, 255, 0.98);
+      --card-border-hover: rgba(15, 23, 42, 0.24);
+      --card-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      --card-shadow-hover: 0 10px 24px rgba(15, 23, 42, 0.09);
+      --badge-bg: #ecfdf5;
+      --badge-text: #065f46;
+      --badge-border: #a7f3d0;
+      --project-badge-bg: #eef2ff;
       --project-badge-text: #3730a3;
-      --project-badge-border: rgba(65, 78, 198, 0.24);
-      --amber-bg: rgba(234, 145, 59, 0.14);
+      --project-badge-border: #c7d2fe;
+      --amber-bg: #fffbeb;
       --amber-text: #b45309;
-      --amber-border: rgba(217, 119, 6, 0.28);
-      --toggle-bg: rgba(15, 23, 42, 0.05);
-      --toggle-hover: rgba(15, 23, 42, 0.10);
-      --chip-bg: rgba(15, 23, 42, 0.045);
-      --chip-border: rgba(15, 23, 42, 0.10);
-      --kbd-bg: rgba(15, 23, 42, 0.07);
+      --amber-border: #fde68a;
+      --toggle-bg: rgba(255, 255, 255, 0.85);
+      --toggle-hover: #ffffff;
+      --chip-bg: rgba(15, 23, 42, 0.05);
+      --chip-border: rgba(15, 23, 42, 0.12);
+      --kbd-bg: rgba(15, 23, 42, 0.06);
       --kbd-border: rgba(15, 23, 42, 0.16);
-      --palette-backdrop: rgba(15, 23, 42, 0.34);
-      --palette-surface: rgba(255, 255, 255, 0.90);
+      --palette-backdrop: rgba(15, 23, 42, 0.36);
+      --palette-surface: rgba(255, 255, 255, 0.96);
       --palette-item-active: rgba(15, 23, 42, 0.06);
       --palette-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
       --spotlight-color: rgba(59, 130, 246, 0.06);
@@ -166,7 +171,7 @@
     }
 
     body.light-theme::after {
-      opacity: 0.025;
+      opacity: 0.015;
     }
 
     @keyframes fadeSlideUp {
@@ -220,40 +225,6 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-    }
-
-    .pro-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 13px;
-      border-radius: 999px;
-      border: 1px solid var(--card-border);
-      border-top-color: var(--card-border-top);
-      background-color: var(--toggle-bg);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      color: var(--text-secondary);
-      font-size: 0.78rem;
-      font-weight: 500;
-      text-decoration: none;
-      transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
-    }
-
-    .pro-link:hover {
-      background-color: var(--toggle-hover);
-      color: var(--text-primary);
-      transform: translateY(-1px);
-    }
-
-    .pro-link-arrow {
-      color: var(--text-muted);
-      transition: transform 0.2s ease, color 0.2s ease;
-    }
-
-    .pro-link:hover .pro-link-arrow {
-      transform: translateX(2px);
-      color: var(--text-primary);
     }
 
     .cmd-trigger {
@@ -383,22 +354,6 @@
       transform: scale(1.02);
     }
 
-    /* Distribución principal en dos columnas */
-    .content-columns {
-      display: grid;
-      grid-template-columns: 380px 1fr;
-      gap: 44px;
-      align-items: start;
-    }
-
-    .col-profiles {
-      animation: fadeSlideUp 0.65s ease both;
-    }
-
-    .col-referrals {
-      animation: fadeSlideUp 0.75s ease both;
-    }
-
     .section-label {
       font-size: 0.76rem;
       text-transform: uppercase;
@@ -408,151 +363,98 @@
       margin-bottom: 14px;
     }
 
-    /* Columna izquierda: iconos con etiqueta inferior y tecla rápida */
-    .grid {
+    /* 1. Sección protagonista: Proyectos y herramientas (2 columnas) */
+    .projects-section {
+      animation: fadeSlideUp 0.62s ease both;
+    }
+
+    .projects-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 16px;
     }
 
-    .tile {
-      position: relative;
-      aspect-ratio: 1 / 1;
-      border-radius: 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      padding: 12px 8px;
-      text-decoration: none;
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-top-color: rgba(255, 255, 255, 0.22);
-      transition: transform 0.22s ease, filter 0.22s ease, box-shadow 0.22s ease;
-      box-shadow: var(--card-shadow);
-    }
-
-    .tile:hover,
-    .tile.key-active {
-      transform: translateY(-3px) scale(1.03);
-      filter: brightness(1.08);
-      box-shadow: var(--card-shadow-hover);
-    }
-
-    .tile-key {
-      position: absolute;
-      top: 9px;
-      left: 10px;
-      font-family: var(--font-mono);
-      font-size: 0.64rem;
-      font-weight: 600;
-      line-height: 1;
-      padding: 3px 5px;
-      border-radius: 5px;
-      background-color: rgba(0, 0, 0, 0.26);
-      color: rgba(255, 255, 255, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .tile:hover .tile-key {
-      background-color: rgba(0, 0, 0, 0.42);
-      color: #ffffff;
-    }
-
-    .tile svg {
-      width: 36%;
-      height: 36%;
-      fill: #ffffff;
-      transition: transform 0.22s ease;
-    }
-
-    .tile:hover svg {
-      transform: scale(1.06);
-    }
-
-    .tile-label {
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-      color: rgba(255, 255, 255, 0.92);
-    }
-
-    .tile-x { background-color: #2c2d30; }
-    .tile-mastodon { background-color: #5492f5; }
-    .tile-instagram { background-color: #e36cb6; }
-    .tile-linkedin { background-color: #414ec6; }
-    .tile-strava { background-color: #ea913b; }
-    .tile-pixelfed { background-color: #d2575d; }
-
-    /* Columna derecha: referidos con glassmorphism y píldora de beneficio */
-    .referral-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .referral-card {
+    .highlight-card {
+      flex: 1;
       display: flex;
       align-items: center;
-      gap: 16px;
-      padding: 16px 20px;
+      gap: 15px;
+      padding: 18px 20px;
       border-radius: 20px;
       background-color: var(--card-bg);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--card-border);
       border-top-color: var(--card-border-top);
+      box-shadow: var(--card-shadow);
       text-decoration: none;
       color: var(--text-primary);
       transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-      box-shadow: var(--card-shadow);
     }
 
-    .referral-card:hover {
+    .highlight-card:hover {
       transform: translateY(-2px);
       background-color: var(--card-bg-hover);
       border-color: var(--card-border-hover);
       box-shadow: var(--card-shadow-hover);
     }
 
-    .referral-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
+    .highlight-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
     }
 
-    .referral-icon svg {
-      width: 26px;
-      height: 26px;
+    .highlight-icon svg {
+      width: 20px;
+      height: 20px;
       fill: #ffffff;
     }
 
-    .icon-tesla {
-      background-color: #e31937;
+    .highlight-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
 
-    .icon-traderepublic {
-      background-color: #111111;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+    .icon-pace {
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.26);
     }
 
-    .icon-electroverse {
-      background: linear-gradient(135deg, #f050f8 0%, #5840ff 100%);
+    .icon-project {
+      background: linear-gradient(135deg, #5260e0 0%, #3d48b8 100%);
+      box-shadow: 0 4px 12px rgba(65, 78, 198, 0.28);
     }
 
-    .referral-info {
+    .icon-now {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+    }
+
+    .icon-pro {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.26);
+    }
+
+    .icon-friend {
+      background-color: #ffffff;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+    }
+
+    .highlight-info {
       flex: 1;
       min-width: 0;
     }
 
-    .referral-header {
+    .highlight-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -561,52 +463,80 @@
       flex-wrap: wrap;
     }
 
-    .referral-title {
-      font-size: 1rem;
+    .highlight-title {
+      font-size: 0.96rem;
       font-weight: 600;
       color: var(--text-primary);
     }
 
-    .referral-badge {
-      font-size: 0.72rem;
+    .highlight-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
       font-weight: 600;
       padding: 2px 9px;
       border-radius: 999px;
-      background-color: var(--badge-bg);
-      color: var(--badge-text);
-      border: 1px solid var(--badge-border);
       white-space: nowrap;
     }
 
-    .referral-desc {
-      font-size: 0.87rem;
-      line-height: 1.42;
+    .badge-pace {
+      background-color: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid var(--amber-border);
+    }
+
+    .badge-project {
+      background-color: var(--project-badge-bg);
+      color: var(--project-badge-text);
+      border: 1px solid var(--project-badge-border);
+    }
+
+    .badge-friend {
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid var(--badge-border);
+    }
+
+    .highlight-desc {
+      font-size: 0.85rem;
+      line-height: 1.45;
       color: var(--text-secondary);
     }
 
     .referral-arrow {
-      font-size: 1.2rem;
+      font-size: 1.1rem;
       color: var(--text-muted);
+      flex-shrink: 0;
       transition: transform 0.2s ease, color 0.2s ease;
     }
 
+    .highlight-card:hover .referral-arrow,
     .referral-card:hover .referral-arrow {
       transform: translateX(3px);
       color: var(--text-primary);
     }
 
-    /* Bloque inferior: En marcha (Now) */
-    .now-section {
+    /* 2. Bloque intermedio: En marcha y Web amiga (2 columnas paralelas) */
+    .mid-columns {
       margin-top: 26px;
-      animation: fadeSlideUp 0.85s ease both;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      animation: fadeSlideUp 0.72s ease both;
+    }
+
+    .mid-col {
+      display: flex;
+      flex-direction: column;
     }
 
     .now-card {
+      flex: 1;
       display: flex;
-      align-items: center;
+      flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
-      padding: 15px 22px;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 18px 20px;
       border-radius: 20px;
       background-color: var(--card-bg);
       backdrop-filter: blur(12px);
@@ -626,14 +556,15 @@
 
     .now-left {
       display: flex;
-      align-items: center;
-      gap: 14px;
+      align-items: flex-start;
+      gap: 12px;
       min-width: 0;
     }
 
     .now-dot {
       width: 10px;
       height: 10px;
+      margin-top: 6px;
       border-radius: 50%;
       background-color: #10b981;
       box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
@@ -641,8 +572,8 @@
     }
 
     .now-text {
-      font-size: 0.92rem;
-      line-height: 1.45;
+      font-size: 0.88rem;
+      line-height: 1.48;
       color: var(--text-secondary);
     }
 
@@ -671,7 +602,7 @@
 
     a.now-tag:hover {
       border-color: var(--amber-text);
-      filter: brightness(1.08);
+      filter: brightness(1.06);
       transform: translateY(-1px);
     }
 
@@ -718,144 +649,210 @@
       }
     }
 
-    /* Bloque de Proyectos (2 columnas simétricas) y Web amiga */
-    .projects-section {
-      margin-top: 22px;
-      animation: fadeSlideUp 0.9s ease both;
+    /* 3. Perfiles sociales compactos (fila de píldoras translúcidas) */
+    .profiles-section {
+      margin-top: 26px;
+      animation: fadeSlideUp 0.8s ease both;
     }
 
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-
-    .friend-section {
-      margin-top: 22px;
-      animation: fadeSlideUp 0.94s ease both;
-    }
-
-    .highlight-card {
-      flex: 1;
+    .profile-pills {
       display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .profile-pill {
+      --brand-color: currentColor;
+      --brand-tint: rgba(148, 163, 184, 0.14);
+      display: inline-flex;
       align-items: center;
-      gap: 14px;
-      padding: 15px 18px;
-      border-radius: 20px;
+      gap: 9px;
+      padding: 9px 14px;
+      border-radius: 14px;
       background-color: var(--card-bg);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--card-border);
       border-top-color: var(--card-border-top);
       box-shadow: var(--card-shadow);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pill-x { --brand-color: currentColor; --brand-tint: rgba(148, 163, 184, 0.14); }
+    .pill-mastodon { --brand-color: #6364ff; --brand-tint: rgba(99, 100, 255, 0.14); }
+    .pill-instagram { --brand-color: #e1306c; --brand-tint: rgba(225, 48, 108, 0.14); }
+    .pill-linkedin { --brand-color: #5492f5; --brand-tint: rgba(10, 102, 194, 0.15); }
+    .pill-strava { --brand-color: #fc4c02; --brand-tint: rgba(252, 76, 2, 0.14); }
+    .pill-pixelfed { --brand-color: #d2575d; --brand-tint: rgba(210, 87, 93, 0.14); }
+
+    body.light-theme .pill-linkedin {
+      --brand-color: #0a66c2;
+    }
+
+    .profile-pill:hover,
+    .profile-pill.key-active {
+      transform: translateY(-2px);
+      background-color: var(--brand-tint);
+      border-color: var(--card-border-hover);
+      border-color: color-mix(in srgb, var(--brand-color) 45%, transparent);
+      box-shadow: var(--card-shadow-hover);
+    }
+
+    .profile-pill svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+      color: var(--brand-color);
+      flex-shrink: 0;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .profile-pill:hover svg,
+    .profile-pill.key-active svg {
+      color: var(--brand-color);
+      transform: scale(1.06);
+    }
+
+    .pill-key {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      line-height: 1;
+      padding: 2px 5px;
+      border-radius: 5px;
+      background-color: var(--kbd-bg);
+      border: 1px solid var(--kbd-border);
+      color: var(--text-muted);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .profile-pill:hover .pill-key,
+    .profile-pill.key-active .pill-key {
+      color: var(--text-primary);
+      border-color: var(--card-border-hover);
+    }
+
+    /* 4. Sección final discreta: Recomendaciones y referidos (2x2 simétrico) */
+    .referrals-section {
+      margin-top: 28px;
+      animation: fadeSlideUp 0.88s ease both;
+    }
+
+    .referrals-section .section-label {
+      margin-bottom: 6px;
+    }
+
+    .referrals-note {
+      font-size: 0.85rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .referral-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .referral-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 15px 16px;
+      border-radius: 18px;
+      background-color: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-top-color: var(--card-border-top);
       text-decoration: none;
       color: var(--text-primary);
       transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      box-shadow: var(--card-shadow);
     }
 
-    .highlight-card:hover {
+    .referral-card:hover {
       transform: translateY(-2px);
       background-color: var(--card-bg-hover);
       border-color: var(--card-border-hover);
       box-shadow: var(--card-shadow-hover);
     }
 
-    .highlight-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+    .referral-top {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .referral-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
     }
 
-    .highlight-icon svg {
-      width: 20px;
-      height: 20px;
+    .referral-icon svg {
+      width: 19px;
+      height: 19px;
       fill: #ffffff;
     }
 
-    .highlight-icon img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
+    .icon-tesla {
+      background-color: #e31937;
     }
 
-    .icon-pace {
-      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
-      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.26);
+    .icon-traderepublic {
+      background-color: #111111;
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
-    .icon-project {
-      background: linear-gradient(135deg, #5260e0 0%, #3d48b8 100%);
-      box-shadow: 0 4px 12px rgba(65, 78, 198, 0.28);
+    .icon-electroverse {
+      background: linear-gradient(135deg, #f050f8 0%, #5840ff 100%);
     }
 
-    .icon-friend {
-      background-color: #ffffff;
-      border: 1px solid var(--card-border);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
-      overflow: hidden;
+    .icon-cryptocom {
+      background: linear-gradient(135deg, #002d74 0%, #1199fa 100%);
     }
 
-    .highlight-info {
+    .referral-info {
       flex: 1;
       min-width: 0;
     }
 
-    .highlight-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 3px;
-      flex-wrap: wrap;
-    }
-
-    .highlight-title {
-      font-size: 0.94rem;
+    .referral-title {
+      font-size: 0.9rem;
       font-weight: 600;
       color: var(--text-primary);
+      line-height: 1.25;
+      margin-bottom: 3px;
     }
 
-    .highlight-badge {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 500;
-      padding: 2px 9px;
+    .referral-badge {
+      display: inline-block;
+      font-size: 0.69rem;
+      font-weight: 600;
+      padding: 1px 8px;
       border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .badge-pace {
-      background-color: var(--amber-bg);
-      color: var(--amber-text);
-      border: 1px solid var(--amber-border);
-    }
-
-    .badge-project {
-      background-color: var(--project-badge-bg);
-      color: var(--project-badge-text);
-      border: 1px solid var(--project-badge-border);
-    }
-
-    .badge-friend {
       background-color: var(--badge-bg);
       color: var(--badge-text);
       border: 1px solid var(--badge-border);
+      white-space: nowrap;
     }
 
-    .highlight-desc {
-      font-size: 0.84rem;
-      line-height: 1.42;
+    .referral-desc {
+      font-size: 0.81rem;
+      line-height: 1.45;
       color: var(--text-secondary);
-    }
-
-    .highlight-card:hover .referral-arrow {
-      transform: translateX(3px);
-      color: var(--text-primary);
     }
 
     /* Brillo direccional en el cursor (Spotlight Hover en tarjetas) */
@@ -1312,33 +1309,28 @@
         flex-wrap: wrap;
         gap: 8px;
       }
-      .content-columns {
-        grid-template-columns: 1fr;
-        gap: 36px;
-      }
-      .now-card {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-      }
-      .grid {
-        max-width: 420px;
-      }
       .shortcut-hint,
-      .tile-key {
+      .pill-key {
         display: none;
       }
     }
 
+    @media (max-width: 768px) {
+      .mid-columns {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+    }
+
     @media (max-width: 640px) {
-      .projects-grid {
+      .projects-grid,
+      .referral-grid {
         grid-template-columns: 1fr;
         gap: 14px;
       }
     }
 
     @media (max-width: 560px) {
-      .pro-link,
       .cmd-trigger,
       .theme-toggle {
         padding: 6px 10px;
@@ -1371,24 +1363,18 @@
         width: 104px;
         height: 104px;
       }
-      .grid {
-        max-width: 100%;
-        gap: 14px;
+      .profile-pills {
+        gap: 8px;
       }
-      .tile {
-        border-radius: 18px;
-        gap: 7px;
-      }
-      .tile-label {
-        font-size: 0.7rem;
+      .profile-pill {
+        padding: 8px 12px;
+        font-size: 0.8rem;
       }
       .referral-card {
-        padding: 16px;
+        padding: 15px 16px;
         border-radius: 18px;
       }
       .now-card {
-        flex-direction: column;
-        align-items: flex-start;
         padding: 16px;
         border-radius: 18px;
       }
@@ -1402,6 +1388,46 @@
         text-align: center;
       }
     }
+    /* Adaptación móvil / táctil para la paleta de comandos */
+    .cmd-trigger-kbd {
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: inherit;
+    }
+
+    .cmd-trigger-mobile {
+      display: none;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 500;
+    }
+
+    @media (max-width: 640px), (hover: none) {
+      .cmd-trigger {
+        padding: 7px 12px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 0.78rem;
+      }
+      .cmd-trigger-kbd {
+        display: none;
+      }
+      .cmd-trigger-mobile {
+        display: inline;
+      }
+      .cmd-input {
+        font-size: 16px;
+      }
+      .cmd-esc {
+        padding: 5px 9px;
+        font-size: 0.7rem;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .cmd-trigger {
+        padding: 6px 10px;
+        font-size: 0.72rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1413,17 +1439,13 @@
       </span>
 
       <div class="top-actions">
-        <a class="pro-link" href="pro/" aria-label="Ir a mi perfil profesional">
-          <span>Perfil pro</span>
-          <span class="pro-link-arrow" aria-hidden="true">→</span>
-        </a>
-
-        <button class="cmd-trigger" id="cmdTrigger" type="button" aria-label="Abrir paleta de comandos" aria-haspopup="dialog" aria-controls="cmdModal">
+        <button class="cmd-trigger" id="cmdTrigger" type="button" aria-label="Buscar o abrir paleta de comandos" aria-haspopup="dialog" aria-controls="cmdModal">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="11" cy="11" r="7"/>
             <path d="M20 20l-3.5-3.5"/>
           </svg>
-          <span id="cmdTriggerLabel">Cmd + K</span>
+          <kbd class="cmd-trigger-kbd" id="cmdTriggerLabel">Cmd + K</kbd>
+          <span class="cmd-trigger-mobile">Buscar</span>
         </button>
 
         <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">
@@ -1449,142 +1471,9 @@
       <img class="avatar" src="avatar.jpeg" alt="Sergio Frutos" width="112" height="112" decoding="async" fetchpriority="high">
     </header>
 
-    <div class="content-columns">
-      <!-- Columna izquierda: Redes sociales -->
-      <section class="col-profiles" aria-label="Redes sociales">
-        <h2 class="section-label">Perfiles</h2>
-        <div class="grid">
-          <!-- 1. X -->
-          <a class="tile tile-x" data-key="1" href="https://x.com/sfrutosr" rel="me noopener noreferrer" target="_blank" aria-label="X (atajo tecla 1)">
-            <span class="tile-key" aria-hidden="true">1</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-            </svg>
-            <span class="tile-label">X</span>
-          </a>
-
-          <!-- 2. Mastodon -->
-          <a class="tile tile-mastodon" data-key="2" href="https://mastodon.social/@sergiofrutos" rel="me noopener noreferrer" target="_blank" aria-label="Mastodon (atajo tecla 2)">
-            <span class="tile-key" aria-hidden="true">2</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M21.327 8.566c0-4.339-2.843-5.61-2.843-5.61-1.433-.658-3.894-.935-6.451-.956h-.063c-2.557.021-5.016.298-6.45.956 0 0-2.843 1.272-2.843 5.61 0 .993-.019 2.181.012 3.441.103 4.243.778 8.425 4.701 9.463 1.809.479 3.362.579 4.612.51 2.268-.126 3.541-.809 3.541-.809l-.075-1.646s-1.621.511-3.441.449c-1.804-.062-3.707-.194-3.999-2.409a4.523 4.523 0 0 1-.04-.621s1.77.433 4.014.536c1.372.063 2.658-.08 3.965-.236 2.506-.299 4.688-1.843 4.962-3.254.434-2.223.398-5.424.398-5.424zm-3.353 5.59h-2.081V9.057c0-1.075-.452-1.62-1.357-1.62-1 0-1.501.647-1.501 1.927v2.791h-2.069V9.364c0-1.28-.501-1.927-1.502-1.927-.905 0-1.357.546-1.357 1.62v5.099H6.026V8.903c0-1.074.273-1.927.823-2.558.566-.631 1.307-.955 2.228-.955 1.065 0 1.872.409 2.405 1.228l.518.869.519-.869c.533-.819 1.34-1.228 2.405-1.228.92 0 1.662.324 2.228.955.55.631.822 1.484.822 2.558v5.253z"/>
-            </svg>
-            <span class="tile-label">Mastodon</span>
-          </a>
-
-          <!-- 3. Instagram -->
-          <a class="tile tile-instagram" data-key="3" href="https://www.instagram.com/sfrutosr" rel="me noopener noreferrer" target="_blank" aria-label="Instagram (atajo tecla 3)">
-            <span class="tile-key" aria-hidden="true">3</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-            </svg>
-            <span class="tile-label">Instagram</span>
-          </a>
-
-          <!-- 4. LinkedIn -->
-          <a class="tile tile-linkedin" data-key="4" href="https://www.linkedin.com/in/sergiofrutos" rel="me noopener noreferrer" target="_blank" aria-label="LinkedIn (atajo tecla 4)">
-            <span class="tile-key" aria-hidden="true">4</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
-            </svg>
-            <span class="tile-label">LinkedIn</span>
-          </a>
-
-          <!-- 5. Strava -->
-          <a class="tile tile-strava" data-key="5" href="https://www.strava.com/athletes/sergiofrutos" rel="me noopener noreferrer" target="_blank" aria-label="Strava (atajo tecla 5)">
-            <span class="tile-key" aria-hidden="true">5</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169"/>
-            </svg>
-            <span class="tile-label">Strava</span>
-          </a>
-
-          <!-- 6. Pixelfed -->
-          <a class="tile tile-pixelfed" data-key="6" href="https://pixelfed.social/@sergiofrutos" rel="me noopener noreferrer" target="_blank" aria-label="Pixelfed (atajo tecla 6)">
-            <span class="tile-key" aria-hidden="true">6</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-.5 13.5H9.2v2.3H7.5V8.2h4.2c2.1 0 3.6 1.3 3.6 3.6 0 2.3-1.5 3.7-3.8 3.7zm.1-5.6H9.2v3.9h2.4c1.2 0 2-.7 2-1.9 0-1.3-.8-2-2-2z"/>
-            </svg>
-            <span class="tile-label">Pixelfed</span>
-          </a>
-        </div>
-      </section>
-
-      <!-- Columna derecha: Referidos y Recomendaciones -->
-      <section class="col-referrals" aria-label="Recomendaciones y referidos">
-        <h2 class="section-label">Recomendaciones y referidos</h2>
-        <div class="referral-list">
-          <!-- Tesla -->
-          <a class="referral-card" href="https://www.tesla.com/es_es/referral/sergio247347" rel="noopener noreferrer sponsored" target="_blank">
-            <div class="referral-icon icon-tesla" aria-hidden="true">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 5.362l2.475-3.026s4.245.09 8.471 2.054c-1.082 1.636-3.231 2.438-3.231 2.438-.146-1.439-1.154-1.79-4.354-1.79L12 24 8.619 5.034c-3.18 0-4.188.354-4.335 1.792 0 0-2.146-.795-3.229-2.43C5.28 2.431 9.525 2.34 9.525 2.34L12 5.362l-.004.002H12v-.002zm0-3.899c3.415-.03 7.326.528 11.328 2.28.535-.968.672-1.395.672-1.395C19.625.612 15.528.015 12 0 8.472.015 4.375.61 0 2.349c0 0 .195.525.672 1.396C4.674 1.989 8.585 1.435 12 1.46v.003z"/>
-              </svg>
-            </div>
-            <div class="referral-info">
-              <div class="referral-header">
-                <div class="referral-title">Tesla</div>
-                <span class="referral-badge">1.000 km gratis</span>
-              </div>
-              <div class="referral-desc">Consigue Supercarga gratis para 1.000 kilómetros con mi enlace de recomendación.</div>
-            </div>
-            <span class="referral-arrow" aria-hidden="true">→</span>
-          </a>
-
-          <!-- Trade Republic -->
-          <a class="referral-card" href="https://refnocode.trade.re/7hxws4q3" rel="noopener noreferrer sponsored" target="_blank">
-            <div class="referral-icon icon-traderepublic" aria-hidden="true">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M4 5h16v3.2h-6.3V19h-3.4V8.2H4V5z"/>
-              </svg>
-            </div>
-            <div class="referral-info">
-              <div class="referral-header">
-                <div class="referral-title">Trade Republic</div>
-                <span class="referral-badge">Bono bienvenida</span>
-              </div>
-              <div class="referral-desc">Únete a Trade Republic. La forma más inteligente de ahorrar, invertir y gastar. Acepta mi invitación a través del enlace para obtener una recompensa de bienvenida.</div>
-            </div>
-            <span class="referral-arrow" aria-hidden="true">→</span>
-          </a>
-
-          <!-- Octopus Electroverse -->
-          <a class="referral-card" href="https://electroverse.com/sign-up/magic?referralCode=flax-leaf-11169" rel="noopener noreferrer sponsored" target="_blank">
-            <div class="referral-icon icon-electroverse" aria-hidden="true">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M13 2L4.5 13.5H11L10 22L19.5 10.5H13L13 2Z"/>
-              </svg>
-            </div>
-            <div class="referral-info">
-              <div class="referral-header">
-                <div class="referral-title">Octopus Electroverse</div>
-                <span class="referral-badge">10 € de saldo</span>
-              </div>
-              <div class="referral-desc">Regístrate con mi enlace de invitación en Electroverse y ambos obtendremos crédito gratis para recargar nuestro coche eléctrico.</div>
-            </div>
-            <span class="referral-arrow" aria-hidden="true">→</span>
-          </a>
-        </div>
-      </section>
-    </div>
-
-    <!-- Bloque inferior: En marcha -->
-    <section class="now-section" aria-label="En marcha">
-      <h2 class="section-label">En marcha</h2>
-      <div class="now-card">
-        <div class="now-left">
-          <span class="now-dot" aria-hidden="true"></span>
-          <p class="now-text">Preparando mi próximo gran reto deportivo: el maratón en la <strong>Zurich Rock ’n’ Roll Running Series Madrid 2027</strong>.</p>
-        </div>
-        <a href="/pace/" class="now-tag" id="marathonLink" title="Abrir calculadora de ritmos y estrategia para Madrid 2027">
-          <span>25 abr 2027</span><span class="now-tag-countdown" id="marathonCountdown" hidden><span aria-hidden="true">·</span><span class="now-pulse" aria-hidden="true"></span><span id="marathonCountdownText"></span></span>
-        </a>
-      </div>
-    </section>
-
-    <!-- Bloque de Proyectos (2 tarjetas simétricas) -->
-    <section class="projects-section" aria-label="Proyectos">
-      <h2 class="section-label">Proyectos</h2>
+    <!-- 1. Sección protagonista: Proyectos y herramientas -->
+    <section class="projects-section" aria-label="Proyectos y herramientas">
+      <h2 class="section-label">Proyectos y herramientas</h2>
       <div class="projects-grid">
         <!-- Calculadora de Maratón -->
         <a class="highlight-card" href="pace/">
@@ -1598,7 +1487,7 @@
               <div class="highlight-title">Calculadora de Maratón</div>
               <span class="highlight-badge badge-pace">/pace</span>
             </div>
-            <p class="highlight-desc">Telemetría, parciales y estrategia de carrera camino a Madrid 2027.</p>
+            <p class="highlight-desc">Telemetría, parciales, altimetría y estrategia de carrera camino a Madrid 2027.</p>
           </div>
           <span class="referral-arrow" aria-hidden="true">→</span>
         </a>
@@ -1615,29 +1504,213 @@
               <div class="highlight-title">Crypto.com Fiscal ES</div>
               <span class="highlight-badge badge-project">Open Source</span>
             </div>
-            <p class="highlight-desc">Cálculo FIFO y casillas del IRPF en España 100 % en local.</p>
+            <p class="highlight-desc">Cálculo FIFO y mapeo de casillas del IRPF en España ejecutado 100 % en local.</p>
+          </div>
+          <span class="referral-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <!-- Ahora (/now/) -->
+        <a class="highlight-card" href="now/">
+          <div class="highlight-icon icon-now" aria-hidden="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8zm0-11a3 3 0 1 0 3 3 3 3 0 0 0-3-3z"/>
+            </svg>
+          </div>
+          <div class="highlight-info">
+            <div class="highlight-header">
+              <div class="highlight-title">Ahora</div>
+              <span class="highlight-badge badge-friend">/now</span>
+            </div>
+            <p class="highlight-desc">Qué estoy leyendo, escuchando y preparando actualmente (alimentado desde JSON).</p>
+          </div>
+          <span class="referral-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <!-- Perfil Profesional (/pro/) -->
+        <a class="highlight-card" href="pro/">
+          <div class="highlight-icon icon-pro" aria-hidden="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10 4h4a2 2 0 0 1 2 2v1h4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h4V6a2 2 0 0 1 2-2zm4 3V6h-4v1h4z"/>
+            </svg>
+          </div>
+          <div class="highlight-info">
+            <div class="highlight-header">
+              <div class="highlight-title">Perfil Profesional</div>
+              <span class="highlight-badge badge-project">/pro</span>
+            </div>
+            <p class="highlight-desc">Trayectoria en operaciones, producción y logística farmacéutica.</p>
           </div>
           <span class="referral-arrow" aria-hidden="true">→</span>
         </a>
       </div>
     </section>
 
-    <!-- Web amiga -->
-    <section class="friend-section" aria-label="Web amiga">
-      <h2 class="section-label">Web amiga</h2>
-      <a class="highlight-card" href="https://www.dieticia.com" rel="noopener noreferrer" target="_blank">
-        <div class="highlight-icon icon-friend">
-          <img src="dieticia-logo.png" alt="Logo de Dieticia" width="40" height="40" loading="lazy" decoding="async">
-        </div>
-        <div class="highlight-info">
-          <div class="highlight-header">
-            <div class="highlight-title">Dieticia</div>
-            <span class="highlight-badge badge-friend">dieticia.com</span>
+    <!-- 2. Bloque intermedio: En marcha y Web amiga (2 columnas paralelas) -->
+    <div class="mid-columns">
+      <section class="mid-col" aria-label="En marcha">
+        <h2 class="section-label">En marcha</h2>
+        <div class="now-card">
+          <div class="now-left">
+            <span class="now-dot" aria-hidden="true"></span>
+            <p class="now-text">Preparando mi próximo gran reto deportivo: el maratón en la <strong>Zurich Rock ’n’ Roll Running Series Madrid 2027</strong>.</p>
           </div>
-          <p class="highlight-desc">Divulgación sobre alimentación saludable, nutrición práctica y bienestar.</p>
+          <a href="/pace/" class="now-tag" id="marathonLink" title="Abrir calculadora de ritmos y estrategia para Madrid 2027">
+            <span>25 abr 2027</span><span class="now-tag-countdown" id="marathonCountdown" hidden><span aria-hidden="true">·</span><span class="now-pulse" aria-hidden="true"></span><span id="marathonCountdownText"></span></span>
+          </a>
         </div>
-        <span class="referral-arrow" aria-hidden="true">→</span>
-      </a>
+      </section>
+
+      <section class="mid-col" aria-label="Web amiga">
+        <h2 class="section-label">Web amiga</h2>
+        <a class="highlight-card" href="https://www.dieticia.com" rel="noopener noreferrer" target="_blank">
+          <div class="highlight-icon icon-friend">
+            <img src="dieticia-logo.png" alt="Logo de Dieticia" width="42" height="42" loading="lazy" decoding="async">
+          </div>
+          <div class="highlight-info">
+            <div class="highlight-header">
+              <div class="highlight-title">Dieticia</div>
+              <span class="highlight-badge badge-friend">dieticia.com</span>
+            </div>
+            <p class="highlight-desc">Divulgación sobre alimentación saludable, nutrición práctica y bienestar.</p>
+          </div>
+          <span class="referral-arrow" aria-hidden="true">→</span>
+        </a>
+      </section>
+    </div>
+
+    <!-- 3. Perfiles sociales compactos -->
+    <section class="profiles-section" aria-label="Perfiles">
+      <h2 class="section-label">Perfiles</h2>
+      <div class="profile-pills">
+        <!-- 1. X -->
+        <a class="profile-pill pill-x" data-key="1" href="https://x.com/sfrutosr" rel="me noopener noreferrer" target="_blank" aria-label="X (atajo tecla 1)">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          <span>X</span>
+          <span class="pill-key" aria-hidden="true">1</span>
+        </a>
+
+        <!-- 2. Mastodon -->
+        <a class="profile-pill pill-mastodon" data-key="2" href="https://mastodon.social/@sergiofrutos" rel="me noopener noreferrer" target="_blank" aria-label="Mastodon (atajo tecla 2)">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21.327 8.566c0-4.339-2.843-5.61-2.843-5.61-1.433-.658-3.894-.935-6.451-.956h-.063c-2.557.021-5.016.298-6.45.956 0 0-2.843 1.272-2.843 5.61 0 .993-.019 2.181.012 3.441.103 4.243.778 8.425 4.701 9.463 1.809.479 3.362.579 4.612.51 2.268-.126 3.541-.809 3.541-.809l-.075-1.646s-1.621.511-3.441.449c-1.804-.062-3.707-.194-3.999-2.409a4.523 4.523 0 0 1-.04-.621s1.77.433 4.014.536c1.372.063 2.658-.08 3.965-.236 2.506-.299 4.688-1.843 4.962-3.254.434-2.223.398-5.424.398-5.424zm-3.353 5.59h-2.081V9.057c0-1.075-.452-1.62-1.357-1.62-1 0-1.501.647-1.501 1.927v2.791h-2.069V9.364c0-1.28-.501-1.927-1.502-1.927-.905 0-1.357.546-1.357 1.62v5.099H6.026V8.903c0-1.074.273-1.927.823-2.558.566-.631 1.307-.955 2.228-.955 1.065 0 1.872.409 2.405 1.228l.518.869.519-.869c.533-.819 1.34-1.228 2.405-1.228.92 0 1.662.324 2.228.955.55.631.822 1.484.822 2.558v5.253z"/>
+          </svg>
+          <span>Mastodon</span>
+          <span class="pill-key" aria-hidden="true">2</span>
+        </a>
+
+        <!-- 3. Instagram -->
+        <a class="profile-pill pill-instagram" data-key="3" href="https://www.instagram.com/sfrutosr" rel="me noopener noreferrer" target="_blank" aria-label="Instagram (atajo tecla 3)">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          <span>Instagram</span>
+          <span class="pill-key" aria-hidden="true">3</span>
+        </a>
+
+        <!-- 4. LinkedIn -->
+        <a class="profile-pill pill-linkedin" data-key="4" href="https://www.linkedin.com/in/sergiofrutos" rel="me noopener noreferrer" target="_blank" aria-label="LinkedIn (atajo tecla 4)">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+          </svg>
+          <span>LinkedIn</span>
+          <span class="pill-key" aria-hidden="true">4</span>
+        </a>
+
+        <!-- 5. Strava -->
+        <a class="profile-pill pill-strava" data-key="5" href="https://www.strava.com/athletes/sergiofrutos" rel="me noopener noreferrer" target="_blank" aria-label="Strava (atajo tecla 5)">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169"/>
+          </svg>
+          <span>Strava</span>
+          <span class="pill-key" aria-hidden="true">5</span>
+        </a>
+
+        <!-- 6. Pixelfed -->
+        <a class="profile-pill pill-pixelfed" data-key="6" href="https://pixelfed.social/@sergiofrutos" rel="me noopener noreferrer" target="_blank" aria-label="Pixelfed (atajo tecla 6)">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-.5 13.5H9.2v2.3H7.5V8.2h4.2c2.1 0 3.6 1.3 3.6 3.6 0 2.3-1.5 3.7-3.8 3.7zm.1-5.6H9.2v3.9h2.4c1.2 0 2-.7 2-1.9 0-1.3-.8-2-2-2z"/>
+          </svg>
+          <span>Pixelfed</span>
+          <span class="pill-key" aria-hidden="true">6</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. Sección final discreta: Recomendaciones y referidos -->
+    <section class="referrals-section" aria-label="Recomendaciones y referidos">
+      <h2 class="section-label">Recomendaciones y referidos</h2>
+      <p class="referrals-note">Enlaces de recomendación: si te registras, ambos podemos obtener una ventaja.</p>
+      <div class="referral-grid">
+        <!-- Tesla -->
+        <a class="referral-card" href="https://www.tesla.com/es_es/referral/sergio247347" rel="noopener noreferrer sponsored" target="_blank">
+          <div class="referral-top">
+            <div class="referral-icon icon-tesla" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5.362l2.475-3.026s4.245.09 8.471 2.054c-1.082 1.636-3.231 2.438-3.231 2.438-.146-1.439-1.154-1.79-4.354-1.79L12 24 8.619 5.034c-3.18 0-4.188.354-4.335 1.792 0 0-2.146-.795-3.229-2.43C5.28 2.431 9.525 2.34 9.525 2.34L12 5.362l-.004.002H12v-.002zm0-3.899c3.415-.03 7.326.528 11.328 2.28.535-.968.672-1.395.672-1.395C19.625.612 15.528.015 12 0 8.472.015 4.375.61 0 2.349c0 0 .195.525.672 1.396C4.674 1.989 8.585 1.435 12 1.46v.003z"/>
+              </svg>
+            </div>
+            <div class="referral-info">
+              <div class="referral-title">Tesla</div>
+              <span class="referral-badge">1.000 km gratis</span>
+            </div>
+            <span class="referral-arrow" aria-hidden="true">→</span>
+          </div>
+          <p class="referral-desc">Supercarga gratis para 1.000 kilómetros con mi enlace de recomendación.</p>
+        </a>
+
+        <!-- Trade Republic -->
+        <a class="referral-card" href="https://refnocode.trade.re/7hxws4q3" rel="noopener noreferrer sponsored" target="_blank">
+          <div class="referral-top">
+            <div class="referral-icon icon-traderepublic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 5h16v3.2h-6.3V19h-3.4V8.2H4V5z"/>
+              </svg>
+            </div>
+            <div class="referral-info">
+              <div class="referral-title">Trade Republic</div>
+              <span class="referral-badge">Bono bienvenida</span>
+            </div>
+            <span class="referral-arrow" aria-hidden="true">→</span>
+          </div>
+          <p class="referral-desc">Ahorra, invierte y gasta con recompensa de bienvenida aceptando mi invitación.</p>
+        </a>
+
+        <!-- Octopus Electroverse -->
+        <a class="referral-card" href="https://electroverse.com/sign-up/magic?referralCode=flax-leaf-11169" rel="noopener noreferrer sponsored" target="_blank">
+          <div class="referral-top">
+            <div class="referral-icon icon-electroverse" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M13 2L4.5 13.5H11L10 22L19.5 10.5H13L13 2Z"/>
+              </svg>
+            </div>
+            <div class="referral-info">
+              <div class="referral-title">Octopus Electroverse</div>
+              <span class="referral-badge">10 € de saldo</span>
+            </div>
+            <span class="referral-arrow" aria-hidden="true">→</span>
+          </div>
+          <p class="referral-desc">Crédito gratis para recargar el coche eléctrico al registrarte con mi enlace.</p>
+        </a>
+
+        <!-- Crypto.com -->
+        <a class="referral-card" href="https://crypto.com/app/azvfs3y2gg" rel="noopener noreferrer sponsored" target="_blank">
+          <div class="referral-top">
+            <div class="referral-icon icon-cryptocom" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2L3.5 7v10L12 22l8.5-5V7L12 2zm0 2.3L18.5 8v8L12 19.7 5.5 16V8L12 4.3zm0 3.2L8 9.8v4.4l4 2.3 4-2.3V9.8l-4-2.3z"/>
+              </svg>
+            </div>
+            <div class="referral-info">
+              <div class="referral-title">Crypto.com</div>
+              <span class="referral-badge">Bono en CRO</span>
+            </div>
+            <span class="referral-arrow" aria-hidden="true">→</span>
+          </div>
+          <p class="referral-desc">Regístrate en Crypto.com con mi enlace de invitación para comprar o gestionar criptomonedas y obtén una recompensa de bienvenida en CRO.</p>
+        </a>
+      </div>
     </section>
 
     <!-- Cita estoica rotativa -->
@@ -1721,7 +1794,7 @@
         themeText.textContent = 'Modo oscuro';
         toggleBtn.setAttribute('aria-pressed', 'true');
         themeIcon.innerHTML = `<path d="${moonPath}"/>`;
-        if (themeColorMeta) themeColorMeta.content = '#f8fafc';
+        if (themeColorMeta) themeColorMeta.content = '#f1f5f9';
       } else {
         document.body.classList.remove('light-theme');
         themeText.textContent = 'Modo claro';
@@ -1776,12 +1849,12 @@
       }
 
       if (/^[1-6]$/.test(key)) {
-        const tile = document.querySelector(`.tile[data-key="${key}"]`);
-        if (tile) {
+        const profileLink = document.querySelector(`.profile-pill[data-key="${key}"]`);
+        if (profileLink) {
           e.preventDefault();
-          tile.classList.add('key-active');
-          setTimeout(() => tile.classList.remove('key-active'), 180);
-          window.open(tile.href, '_blank', 'noopener,noreferrer');
+          profileLink.classList.add('key-active');
+          setTimeout(() => profileLink.classList.remove('key-active'), 180);
+          window.open(profileLink.href, '_blank', 'noopener,noreferrer');
         }
       }
     });
@@ -1887,6 +1960,7 @@
       bolt: '<svg viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L10 22L19.5 10.5H13L13 2Z"/></svg>',
       perf: '<svg viewBox="0 0 24 24"><path d="M12 4a9 9 0 0 0-9 9c0 2.5 1 4.8 2.7 6.4l1.4-1.4A7 7 0 1 1 19 13a6.9 6.9 0 0 1-2.1 5l1.4 1.4A9 9 0 0 0 12 4zm0 5a1 1 0 0 0-1 1v3.6l2.8 1.7a1 1 0 1 0 1-1.7L13 12.4V10a1 1 0 0 0-1-1z"/></svg>',
       quote: '<svg viewBox="0 0 24 24"><path d="M7.17 17c.51 0 .98-.29 1.2-.74l1.42-2.84c.14-.28.21-.58.21-.89V8c0-.55-.45-1-1-1H5c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1h2l-1.03 2.06c-.45.89.2 1.94 1.2 1.94zm10 0c.51 0 .98-.29 1.2-.74l1.42-2.84c.14-.28.21-.58.21-.89V8c0-.55-.45-1-1-1h-4c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1h2l-1.03 2.06c-.45.89.2 1.94 1.2 1.94z"/></svg>',
+      cryptocom: '<svg viewBox="0 0 24 24"><path d="M12 2L3.5 7v10L12 22l8.5-5V7L12 2zm0 2.3L18.5 8v8L12 19.7 5.5 16V8L12 4.3zm0 3.2L8 9.8v4.4l4 2.3 4-2.3V9.8l-4-2.3z"/></svg>',
       tesla: '<svg viewBox="0 0 24 24"><path d="M12 5.362l2.475-3.026s4.245.09 8.471 2.054c-1.082 1.636-3.231 2.438-3.231 2.438-.146-1.439-1.154-1.79-4.354-1.79L12 24 8.619 5.034c-3.18 0-4.188.354-4.335 1.792 0 0-2.146-.795-3.229-2.43C5.28 2.431 9.525 2.34 9.525 2.34L12 5.362l-.004.002H12v-.002zm0-3.899c3.415-.03 7.326.528 11.328 2.28.535-.968.672-1.395.672-1.395C19.625.612 15.528.015 12 0 8.472.015 4.375.61 0 2.349c0 0 .195.525.672 1.396C4.674 1.989 8.585 1.435 12 1.46v.003z"/></svg>'
     };
 
@@ -2109,6 +2183,16 @@
         tag: 'Abrir',
         keywords: 'tesla coche electrico ev carga supercharger supercarga referido invitacion kilometros movilidad',
         action: () => window.open('https://www.tesla.com/es_es/referral/sergio247347', '_blank', 'noopener,noreferrer')
+      },
+      {
+        id: 'open-cryptocom',
+        category: 'Acciones Rápidas y Referidos',
+        title: 'Abrir invitación Crypto.com (Bono en CRO)',
+        subtitle: 'Recompensa de bienvenida en CRO · Código azvfs3y2gg',
+        icon: cmdIcons.cryptocom,
+        tag: 'Abrir',
+        keywords: 'crypto cryptocom cro referido invitacion bono criptomonedas azvfs3y2gg',
+        action: () => window.open('https://crypto.com/app/azvfs3y2gg', '_blank', 'noopener,noreferrer')
       }
     ];
 
@@ -2231,6 +2315,7 @@
       if (mainEl) mainEl.inert = true;
       document.body.style.overflow = 'hidden';
 
+      cmdInput.focus({ preventScroll: true });
       requestAnimationFrame(() => {
         cmdInput.focus();
       });

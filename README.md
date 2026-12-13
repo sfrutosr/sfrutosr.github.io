@@ -6,13 +6,13 @@ Sitio web personal, perfil profesional y herramientas estáticas de **Sergio Fru
 
 | Ruta | Descripción |
 |---|---|
-| [`/`](https://sfrutosr.github.io/) | Web personal: tarjeta digital, perfiles verificados, recomendaciones, proyectos y citas estoicas. |
-| [`/pro/`](https://sfrutosr.github.io/pro/) | Perfil profesional orientado a LinkedIn (logística farmacéutica, producción, GMP/GDP y formación). |
-| [`/now/`](https://sfrutosr.github.io/now/) | Página dinámica de estado actual (*now page*) alimentada desde `now/data.json`: lecturas, series/cine, podcasts, proyectos y preparación deportiva. |
+| [`/`](https://sfrutosr.github.io/) | Web personal (*Builder First*): proyectos y herramientas en primer plano, objetivo deportivo, perfiles compactos, recomendaciones y citas estoicas. |
 | [`/pace/`](https://sfrutosr.github.io/pace/) | Calculadora de ritmos y estrategia para la Zurich Rock ’n’ Roll Running Series Madrid 2027 (altimetría SVG, ritmos GAP, parciales, nutrición y simulador de El Muro). |
+| [`/cryptocom-fiscal-es/`](https://sfrutosr.github.io/cryptocom-fiscal-es/) | Proyecto independiente open source (100 % local en el navegador) para calcular FIFO y casillas del IRPF de Crypto.com en España. |
+| [`/now/`](https://sfrutosr.github.io/now/) | Página dinámica de estado actual (*now page*) alimentada desde `now/data.json`: lecturas, series/cine, podcasts, proyectos y preparación deportiva. |
+| [`/pro/`](https://sfrutosr.github.io/pro/) | Perfil profesional orientado a LinkedIn (logística farmacéutica, producción, GMP/GDP y formación). |
 | [`/sys/`](https://sfrutosr.github.io/sys/) | Panel local de telemetría y diagnóstico en vivo del navegador (hardware, pantalla, red y auditoría de privacidad). |
 | [`/uses/`](https://sfrutosr.github.io/uses/) | Inventario de hardware, software, movilidad eléctrica y equipamiento deportivo (`noindex, nofollow`). |
-| [`/cryptocom-fiscal-es/`](https://sfrutosr.github.io/cryptocom-fiscal-es/) | Proyecto independiente open source (100 % local en el navegador) para calcular FIFO y casillas del IRPF de Crypto.com en España. |
 | [`/llms.txt`](https://sfrutosr.github.io/llms.txt) | Resumen estructurado en Markdown siguiendo la especificación `llmstxt.org`. |
 
 ## Características técnicas
@@ -33,6 +33,7 @@ Sitio web personal, perfil profesional y herramientas estáticas de **Sergio Fru
 .
 ├── index.html          # Web personal
 ├── avatar.jpeg         # Avatar principal (sin metadatos EXIF)
+├── og-image.jpeg       # Tarjeta panorámica Open Graph / X (1200×630, sin EXIF)
 ├── dieticia-logo.png   # Logo local de web amiga
 ├── llms.txt            # Especificación llmstxt.org
 ├── sitemap.xml         # Mapa del sitio para buscadores
