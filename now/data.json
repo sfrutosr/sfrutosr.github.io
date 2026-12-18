@@ -38,8 +38,8 @@
       "note": "Por aclamación popular..."
     },
     {
-      "title": "Lost",
-      "platform": "Disney +",
+      "title": "The O.C.",
+      "platform": "HBO",
       "status": "En curso",
       "note": "Segunda vez que la veo, esta vez acompañado de mi hijo."
     }
@@ -121,7 +121,7 @@
       "status": "Activo"
     },
     {
-      "name": "sfrutosr.github.io",
+      "name": "sergiofrutos.es",
       "desc": "Web personal minimalista en HTML/CSS/JS puro, 0 cookies, 0 trackers y paleta Cmd + K.",
       "url": "/",
       "status": "Activo"
@@ -129,7 +129,7 @@
     {
       "name": "Crypto.com Fiscal ES",
       "desc": "Herramienta open source 100 % client-side para el IRPF en España (FIFO, permutas, staking y casillas AEAT).",
-      "url": "https://sfrutosr.github.io/cryptocom-fiscal-es/",
+      "url": "https://sergiofrutos.es/cryptocom-fiscal-es/",
       "status": "Activo"
     },
     {
