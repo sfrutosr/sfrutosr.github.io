@@ -115,8 +115,8 @@
   },
   "projects": [
     {
-      "name": "Blog (blog.sergiofrutos.es)",
-      "desc": "Recién lanzado: blog estático con Hugo + PaperMod (0 cookies y 0 trackers) sobre tecnología cotidiana, privacidad, operaciones, running y movilidad eléctrica.",
+      "name": "Blog personal",
+      "desc": "Apuntes sobre operaciones, tecnología cotidiana, privacidad, running y movilidad eléctrica. Estático con Hugo + PaperMod, 0 cookies y 0 trackers.",
       "url": "https://blog.sergiofrutos.es/",
       "status": "Activo"
     },

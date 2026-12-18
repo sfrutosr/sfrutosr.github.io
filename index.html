@@ -58,6 +58,9 @@
       --project-badge-bg: rgba(99, 102, 241, 0.16);
       --project-badge-text: #a5b4fc;
       --project-badge-border: rgba(129, 140, 248, 0.30);
+      --blog-badge-bg: rgba(14, 165, 233, 0.14);
+      --blog-badge-text: #7dd3fc;
+      --blog-badge-border: rgba(56, 189, 248, 0.28);
       --amber-bg: rgba(234, 145, 59, 0.16);
       --amber-text: #f59e0b;
       --amber-border: rgba(234, 145, 59, 0.30);
@@ -99,6 +102,9 @@
       --project-badge-bg: #eef2ff;
       --project-badge-text: #3730a3;
       --project-badge-border: #c7d2fe;
+      --blog-badge-bg: #f0f9ff;
+      --blog-badge-text: #0369a1;
+      --blog-badge-border: #bae6fd;
       --amber-bg: #fffbeb;
       --amber-text: #b45309;
       --amber-border: #fde68a;
@@ -437,6 +443,11 @@
       display: block;
     }
 
+    .icon-blog {
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.26);
+    }
+
     .icon-pace {
       background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
       box-shadow: 0 4px 12px rgba(245, 158, 11, 0.26);
@@ -478,6 +489,37 @@
       flex-wrap: wrap;
     }
 
+    .highlight-header-inline {
+      justify-content: flex-start;
+      gap: 10px;
+    }
+
+    .highlight-card-featured {
+      grid-column: 1 / -1;
+    }
+
+    .highlight-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 0.2s ease;
+    }
+
+    .highlight-card:hover .highlight-cta {
+      color: var(--text-primary);
+    }
+
+    .highlight-cta .referral-arrow {
+      font-size: 0.95rem;
+      line-height: 1;
+    }
+
     .highlight-title {
       font-size: 0.96rem;
       font-weight: 600;
@@ -491,6 +533,12 @@
       padding: 2px 9px;
       border-radius: 999px;
       white-space: nowrap;
+    }
+
+    .badge-blog {
+      background-color: var(--blog-badge-bg);
+      color: var(--blog-badge-text);
+      border: 1px solid var(--blog-badge-border);
     }
 
     .badge-pace {
@@ -1382,6 +1430,14 @@
         grid-template-columns: 1fr;
         gap: 14px;
       }
+      .highlight-card-featured {
+        flex-wrap: wrap;
+      }
+      .highlight-card-featured .highlight-cta {
+        width: 100%;
+        padding-left: 57px;
+        margin-top: -4px;
+      }
     }
 
     @media (max-width: 560px) {
@@ -1529,6 +1585,23 @@
     <section class="projects-section" aria-label="Proyectos y herramientas">
       <h2 class="section-label">Proyectos y herramientas</h2>
       <div class="projects-grid">
+        <!-- Blog (blog.sergiofrutos.es) -->
+        <a class="highlight-card highlight-card-featured" href="https://blog.sergiofrutos.es/" rel="noopener noreferrer" target="_blank">
+          <div class="highlight-icon icon-blog" aria-hidden="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+            </svg>
+          </div>
+          <div class="highlight-info">
+            <div class="highlight-header highlight-header-inline">
+              <div class="highlight-title">Blog</div>
+              <span class="highlight-badge badge-blog">Hugo · RSS</span>
+            </div>
+            <p class="highlight-desc">Apuntes sobre operaciones, tecnología cotidiana, privacidad, running y movilidad eléctrica.</p>
+          </div>
+          <span class="highlight-cta" aria-hidden="true">blog.sergiofrutos.es <span class="referral-arrow">→</span></span>
+        </a>
+
         <!-- Calculadora de Maratón -->
         <a class="highlight-card" href="pace/">
           <div class="highlight-icon icon-pace" aria-hidden="true">
