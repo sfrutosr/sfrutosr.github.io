@@ -1781,7 +1781,7 @@
 
     <!-- Pie de página técnico -->
     <footer class="tech-footer">
-      <span class="tech-specs">HTML/CSS puro · 0 cookies · 0 trackers<span id="perfSep" hidden> · </span><span class="perf-telemetry" id="perfTelemetry" role="button" tabindex="0" hidden><span class="perf-dot" aria-hidden="true"></span><span id="perfMetricsText"></span></span> · <a class="footer-link" href="now/">/now</a> · <a class="footer-link" href="uses/">/uses</a> · <a class="footer-link" href="sys/">/sys</a></span>
+      <span class="tech-specs">HTML/CSS puro · 0 cookies · 0 trackers<span id="perfSep" hidden> · </span><span class="perf-telemetry" id="perfTelemetry" role="button" tabindex="0" hidden><span class="perf-dot" aria-hidden="true"></span><span id="perfMetricsText"></span></span> · <a class="footer-link" href="now/">/now</a> · <a class="footer-link" href="uses/">/uses</a> · <a class="footer-link" href="sys/">/sys</a> · <a class="footer-link" href="https://blog.sergiofrutos.es/" rel="noopener noreferrer" target="_blank">Blog</a></span>
       <button class="copy-url-btn" id="copyUrlBtn" type="button">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
@@ -1995,6 +1995,7 @@
     }
 
     const cmdIcons = {
+      blog: '<svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>',
       pro: '<svg viewBox="0 0 24 24"><path d="M10 4h4a2 2 0 0 1 2 2v1h4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h4V6a2 2 0 0 1 2-2zm4 3V6h-4v1h4z"/></svg>',
       now: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8zm0-11a3 3 0 1 0 3 3 3 3 0 0 0-3-3z"/></svg>',
       fiscal: '<svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>',
@@ -2021,6 +2022,16 @@
 
     const commands = [
       // Navegación y Proyectos
+      {
+        id: 'blog',
+        category: 'Navegación y Proyectos',
+        title: 'Blog',
+        subtitle: 'blog.sergiofrutos.es · Artículos y notas (Hugo + PaperMod, 0 cookies)',
+        icon: cmdIcons.blog,
+        tag: 'Blog',
+        keywords: 'blog articulos posts notas textos escribir hugo papermod tecnologia privacidad operaciones running movilidad electrica',
+        action: () => window.open('https://blog.sergiofrutos.es/', '_blank', 'noopener,noreferrer')
+      },
       {
         id: 'pro',
         category: 'Navegación y Proyectos',

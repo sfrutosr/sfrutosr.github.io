@@ -115,6 +115,12 @@
   },
   "projects": [
     {
+      "name": "Blog (blog.sergiofrutos.es)",
+      "desc": "Recién lanzado: blog estático con Hugo + PaperMod (0 cookies y 0 trackers) sobre tecnología cotidiana, privacidad, operaciones, running y movilidad eléctrica.",
+      "url": "https://blog.sergiofrutos.es/",
+      "status": "Activo"
+    },
+    {
       "name": "Calculadora de Maratón (/pace/)",
       "desc": "Ingeniería de carrera, altimetría SVG, ritmos GAP, nutrición y simulador de El Muro para Madrid 2027.",
       "url": "/pace/",
