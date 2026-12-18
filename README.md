@@ -1,4 +1,4 @@
-# sfrutosr.github.io
+# sergiofrutos.es
 
 Sitio web personal, perfil profesional y herramientas estáticas de **Sergio Frutos**, construido en HTML5, CSS3 y Vanilla JS puro sin dependencias externas y alojado en GitHub Pages.
 
@@ -6,14 +6,14 @@ Sitio web personal, perfil profesional y herramientas estáticas de **Sergio Fru
 
 | Ruta | Descripción |
 |---|---|
-| [`/`](https://sfrutosr.github.io/) | Web personal (*Builder First*): proyectos y herramientas en primer plano, objetivo deportivo, perfiles compactos, recomendaciones y citas estoicas. |
-| [`/pace/`](https://sfrutosr.github.io/pace/) | Calculadora de ritmos y estrategia para la Zurich Rock ’n’ Roll Running Series Madrid 2027 (altimetría SVG, ritmos GAP, parciales, nutrición y simulador de El Muro). |
-| [`/cryptocom-fiscal-es/`](https://sfrutosr.github.io/cryptocom-fiscal-es/) | Proyecto independiente open source (100 % local en el navegador) para calcular FIFO y casillas del IRPF de Crypto.com en España. |
-| [`/now/`](https://sfrutosr.github.io/now/) | Página dinámica de estado actual (*now page*) alimentada desde `now/data.json`: lecturas, series/cine, podcasts, proyectos y preparación deportiva. |
-| [`/pro/`](https://sfrutosr.github.io/pro/) | Perfil profesional orientado a LinkedIn (logística farmacéutica, producción, GMP/GDP y formación). |
-| [`/sys/`](https://sfrutosr.github.io/sys/) | Panel local de telemetría y diagnóstico en vivo del navegador (hardware, pantalla, red y auditoría de privacidad). |
-| [`/uses/`](https://sfrutosr.github.io/uses/) | Inventario de hardware, software, movilidad eléctrica y equipamiento deportivo (`noindex, nofollow`). |
-| [`/llms.txt`](https://sfrutosr.github.io/llms.txt) | Resumen estructurado en Markdown siguiendo la especificación `llmstxt.org`. |
+| [`/`](https://sergiofrutos.es/) | Web personal (*Builder First*): proyectos y herramientas en primer plano, objetivo deportivo, perfiles compactos, recomendaciones y citas estoicas. |
+| [`/pace/`](https://sergiofrutos.es/pace/) | Calculadora de ritmos y estrategia para la Zurich Rock ’n’ Roll Running Series Madrid 2027 (altimetría SVG, ritmos GAP, parciales, nutrición y simulador de El Muro). |
+| [`/cryptocom-fiscal-es/`](https://sergiofrutos.es/cryptocom-fiscal-es/) | Proyecto independiente open source (100 % local en el navegador) para calcular FIFO y casillas del IRPF de Crypto.com en España. |
+| [`/now/`](https://sergiofrutos.es/now/) | Página dinámica de estado actual (*now page*) alimentada desde `now/data.json`: lecturas, series/cine, podcasts, proyectos y preparación deportiva. |
+| [`/pro/`](https://sergiofrutos.es/pro/) | Perfil profesional orientado a LinkedIn (logística farmacéutica, producción, GMP/GDP y formación). |
+| [`/sys/`](https://sergiofrutos.es/sys/) | Panel local de telemetría y diagnóstico en vivo del navegador (hardware, pantalla, red y auditoría de privacidad). |
+| [`/uses/`](https://sergiofrutos.es/uses/) | Inventario de hardware, software, movilidad eléctrica y equipamiento deportivo (`noindex, nofollow`). |
+| [`/llms.txt`](https://sergiofrutos.es/llms.txt) | Resumen estructurado en Markdown siguiendo la especificación `llmstxt.org`. |
 
 ## Características técnicas
 
@@ -31,11 +31,13 @@ Sitio web personal, perfil profesional y herramientas estáticas de **Sergio Fru
 
 ```text
 .
+├── CNAME               # Dominio propio (sergiofrutos.es)
 ├── index.html          # Web personal
 ├── avatar.jpeg         # Avatar principal (sin metadatos EXIF)
 ├── og-image.jpeg       # Tarjeta panorámica Open Graph / X (1200×630, sin EXIF)
 ├── dieticia-logo.png   # Logo local de web amiga
 ├── llms.txt            # Especificación llmstxt.org
+├── robots.txt          # Directivas para rastreadores y referencia al sitemap
 ├── sitemap.xml         # Mapa del sitio para buscadores
 ├── pro/
 │   ├── index.html      # Perfil profesional orientado a LinkedIn
