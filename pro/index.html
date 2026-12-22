@@ -333,6 +333,53 @@
       margin-bottom: 14px;
     }
 
+    /* Tira de métricas ejecutivas (Trayectoria en perspectiva) */
+    .metrics-section {
+      margin-bottom: 26px;
+      animation: fadeSlideUp 0.6s ease both;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .metric-card {
+      padding: 18px 20px;
+      border-radius: 18px;
+      background-color: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-top-color: var(--card-border-top);
+      box-shadow: var(--card-shadow);
+      transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .metric-card:hover {
+      transform: translateY(-2px);
+      background-color: var(--card-bg-hover);
+      border-color: var(--card-border-hover);
+      box-shadow: var(--card-shadow-hover);
+    }
+
+    .metric-value {
+      font-size: clamp(1.22rem, 2.2vw, 1.46rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .metric-label {
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
     /* Pilares de experiencia */
     .pillars-section {
       margin-bottom: 26px;
@@ -590,6 +637,7 @@
 
     /* Brillo direccional en el cursor (Spotlight Hover en tarjetas) */
     @media (hover: hover) {
+      .metric-card,
       .pillar-card,
       .info-card,
       .project-card {
@@ -597,6 +645,7 @@
         overflow: hidden;
       }
 
+      .metric-card::before,
       .pillar-card::before,
       .info-card::before,
       .project-card::before {
@@ -611,12 +660,14 @@
         z-index: 0;
       }
 
+      .metric-card:hover::before,
       .pillar-card:hover::before,
       .info-card:hover::before,
       .project-card:hover::before {
         opacity: 1;
       }
 
+      .metric-card > *,
       .pillar-card > *,
       .info-card > *,
       .project-card > * {
@@ -1022,6 +1073,14 @@
         width: 104px;
         height: 104px;
       }
+      .metrics-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .metric-card {
+        padding: 16px;
+        border-radius: 16px;
+      }
       .project-card {
         flex-direction: column;
         align-items: flex-start;
@@ -1066,6 +1125,7 @@
       .toast {
         display: none !important;
       }
+      .metric-card,
       .pillar-card,
       .info-card,
       .project-card {
@@ -1075,6 +1135,7 @@
         break-inside: avoid;
       }
       .intro p,
+      .metric-label,
       .pillar-desc,
       .edu-detail,
       .project-desc,
@@ -1083,6 +1144,7 @@
         color: #334155 !important;
       }
       .intro h1,
+      .metric-value,
       .pillar-title,
       .edu-title,
       .project-title {
@@ -1187,6 +1249,25 @@
       <img class="avatar" src="avatar-pro.jpg" alt="Sergio Frutos" width="112" height="112" decoding="async" fetchpriority="high">
     </header>
 
+    <!-- Trayectoria en perspectiva (métricas ejecutivas) -->
+    <section class="metrics-section" aria-label="Trayectoria en perspectiva">
+      <div class="section-label">Trayectoria en perspectiva</div>
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-value">+15 años</div>
+          <p class="metric-label">Operaciones y producción en sector farmacéutico</p>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">GMP / GDP</div>
+          <p class="metric-label">Entornos regulados y cadena de suministro</p>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">Derecho + Lean</div>
+          <p class="metric-label">Enfoque analítico, normativo y mejora continua</p>
+        </div>
+      </div>
+    </section>
+
     <!-- Pilares profesionales -->
     <section class="pillars-section" aria-label="Áreas de especialización">
       <div class="section-label">Áreas de especialización</div>
@@ -1257,8 +1338,8 @@
     </section>
 
     <!-- Proyecto destacado -->
-    <section class="project-section" aria-label="Proyecto destacado">
-      <div class="section-label">Proyecto destacado · Automatización y normativa</div>
+    <section class="project-section" aria-label="Laboratorio · Automatización y normativa">
+      <div class="section-label">Laboratorio · Automatización y normativa</div>
       <a class="project-card" href="https://sergiofrutos.es/cryptocom-fiscal-es/" rel="noopener noreferrer" target="_blank">
         <div class="project-left">
           <div class="project-icon" aria-hidden="true">
@@ -1268,7 +1349,7 @@
           </div>
           <div>
             <div class="project-title">Crypto.com Fiscal ES · Motor FIFO para IRPF</div>
-            <p class="project-desc">Aplicación web open source desarrollada para automatizar el cálculo de plusvalías y casillas de la AEAT (criterio FIFO) ejecutándose 100 % en local sin servidores.</p>
+            <p class="project-desc">Aplicación web open source que traduce normativa fiscal española (criterio FIFO de la AEAT) a código limpio, ejecutándose 100 % en local sin servidores ni rastreo.</p>
           </div>
         </div>
         <div class="project-right">
@@ -1806,7 +1887,7 @@
 
     // Brillo direccional en el cursor (Spotlight Hover en tarjetas)
     if (window.matchMedia('(hover: hover)').matches) {
-      document.querySelectorAll('.pillar-card, .info-card, .project-card').forEach((card) => {
+      document.querySelectorAll('.metric-card, .pillar-card, .info-card, .project-card').forEach((card) => {
         card.addEventListener('mousemove', (e) => {
           const rect = card.getBoundingClientRect();
           card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
