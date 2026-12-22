@@ -1515,15 +1515,19 @@
 
     @media (max-width: 640px), (hover: none) {
       .cmd-trigger {
-        padding: 7px 12px;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        font-size: 0.78rem;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        gap: 0;
+        justify-content: center;
       }
-      .cmd-trigger-kbd {
-        display: none;
+      .cmd-trigger svg {
+        width: 15px;
+        height: 15px;
       }
+      .cmd-trigger-kbd,
       .cmd-trigger-mobile {
-        display: inline;
+        display: none;
       }
       .cmd-input {
         font-size: 16px;
@@ -1536,8 +1540,9 @@
 
     @media (max-width: 560px) {
       .cmd-trigger {
-        padding: 6px 10px;
-        font-size: 0.72rem;
+        width: 32px;
+        height: 32px;
+        padding: 0;
       }
     }
   </style>
