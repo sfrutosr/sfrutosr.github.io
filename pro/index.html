@@ -390,7 +390,7 @@
 
     .pillars-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 16px;
     }
 
@@ -403,13 +403,14 @@
       border: 1px solid var(--card-border);
       border-top-color: var(--card-border-top);
       box-shadow: var(--card-shadow);
-      transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+      transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
     .pillar-card:hover {
       transform: translateY(-2px);
       background-color: var(--card-bg-hover);
       border-color: var(--card-border-hover);
+      box-shadow: var(--card-shadow-hover);
     }
 
     .pillar-icon {
@@ -442,6 +443,34 @@
       font-size: 0.86rem;
       line-height: 1.5;
       color: var(--text-secondary);
+    }
+
+    .pillar-list {
+      list-style: none;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .pillar-list li {
+      position: relative;
+      padding-left: 15px;
+    }
+
+    .pillar-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.58em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--accent-text);
+      opacity: 0.85;
     }
 
     /* Principios operativos (Cómo trabajo) */
@@ -1110,9 +1139,6 @@
     }
 
     @media (max-width: 820px) {
-      .pillars-grid {
-        grid-template-columns: 1fr;
-      }
       .bottom-grid {
         grid-template-columns: 1fr;
       }
@@ -1122,6 +1148,7 @@
     }
 
     @media (max-width: 640px) {
+      .pillars-grid,
       .principles-grid {
         grid-template-columns: 1fr;
         gap: 12px;
@@ -1207,6 +1234,7 @@
       .intro p,
       .metric-label,
       .pillar-desc,
+      .pillar-list,
       .principle-desc,
       .edu-detail,
       .project-desc,
@@ -1355,8 +1383,13 @@
               <path d="M12 2L2 7l10 5 10-5-10-5zm0 7.5L4.5 6 12 2.5 19.5 6 12 9.5zm-10 3.5l10 5 10-5v2.2l-10 5-10-5V13zm0 4.5l10 5 10-5v2.2l-10 5-10-5v-2.2z"/>
             </svg>
           </div>
-          <h2 class="pillar-title">Producción y Logística Farma</h2>
-          <p class="pillar-desc">Dirección de operaciones en entornos altamente regulados, garantizando trazabilidad integral, seguridad de suministro y estricto cumplimiento de estándares GMP y GDP.</p>
+          <h2 class="pillar-title">Dirección de Producción y Logística Farma</h2>
+          <p class="pillar-desc">Gestión integral de operativas de alta exigencia dentro de la cadena de suministro regulada.</p>
+          <ul class="pillar-list">
+            <li>Planificación de la producción, control de turnos y estabilidad del nivel de servicio.</li>
+            <li>Trazabilidad completa y rigor en entornos sensibles bajo normativas GMP/GDP.</li>
+            <li>Coordinación de flujos de entrada, preparación y expedición en escenarios cambiantes.</li>
+          </ul>
         </article>
 
         <article class="pillar-card">
@@ -1365,8 +1398,28 @@
               <path d="M3 17h4v-7H3v7zm6 0h4V7H9v10zm6 0h4v-4h-4v4zm-12 2h18v2H3v-2z"/>
             </svg>
           </div>
-          <h2 class="pillar-title">Eficiencia y Mejora Continua</h2>
-          <p class="pillar-desc">Optimización de flujos de planta y almacén, definición y seguimiento de KPIs operativos, reducción de mermas y coordinación transversal de equipos de trabajo.</p>
+          <h2 class="pillar-title">Mejora Continua y Lean Six Sigma</h2>
+          <p class="pillar-desc">Optimización basada en datos reales y metodología estructurada (Yellow Belt Lean Six Sigma).</p>
+          <ul class="pillar-list">
+            <li>Análisis empírico de indicadores (KPIs), cargas de trabajo y cuellos de botella.</li>
+            <li>Estandarización de procedimientos operativos y reducción de variabilidad y tiempos muertos.</li>
+            <li>Escalabilidad de procesos y adaptación de infraestructuras a nuevos volúmenes.</li>
+          </ul>
+        </article>
+
+        <article class="pillar-card">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1.5 14.5l-3.5-3.5 1.41-1.41L10.5 12.67l5.09-5.09L17 9l-6.5 6.5z"/>
+            </svg>
+          </div>
+          <h2 class="pillar-title">Criterio Regulatorio y Gestión del Riesgo</h2>
+          <p class="pillar-desc">Integración de la base jurídica (Graduado en Derecho) y normativa sanitaria en la operativa diaria.</p>
+          <ul class="pillar-list">
+            <li>Visión preventiva que alinea requisitos regulatorios con agilidad y eficiencia en planta.</li>
+            <li>Solidez documental y trazabilidad de decisiones ante auditorías internas y externas.</li>
+            <li>Gestión estructurada del riesgo operativo y criterio en relaciones laborales.</li>
+          </ul>
         </article>
 
         <article class="pillar-card">
@@ -1375,8 +1428,13 @@
               <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/>
             </svg>
           </div>
-          <h2 class="pillar-title">Tecnología y Análisis Aplicado</h2>
-          <p class="pillar-desc">Integración de herramientas digitales, automatización de tareas administrativas y explotación de datos para agilizar la toma de decisiones operativas.</p>
+          <h2 class="pillar-title">Tecnología y Digitalización Operativa</h2>
+          <p class="pillar-desc">Aplicación práctica de herramientas tecnológicas para simplificar el día a día de planta.</p>
+          <ul class="pillar-list">
+            <li>Integración y soporte operativo en entornos de automatización de almacenes.</li>
+            <li>Mejora del etiquetado industrial, la captura de datos y la gestión documental.</li>
+            <li>Automatización de tareas repetitivas para liberar foco hacia el control y el análisis.</li>
+          </ul>
         </article>
       </div>
     </section>
