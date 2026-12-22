@@ -13,6 +13,7 @@
   <link rel="icon" type="image/jpeg" href="avatar.jpeg">
   <link rel="apple-touch-icon" href="avatar.jpeg">
   <link rel="me" href="https://github.com/sfrutosr">
+  <link rel="me" href="https://www.threads.net/@sfrutosr">
   <link rel="alternate" type="text/plain" href="https://sergiofrutos.es/llms.txt" title="LLMs.txt">
 
   <!-- Open Graph / WhatsApp / Mastodon / LinkedIn -->
@@ -759,7 +760,7 @@
     .profile-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 9px;
     }
 
     .profile-pill {
@@ -767,8 +768,8 @@
       --brand-tint: rgba(148, 163, 184, 0.14);
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      padding: 9px 14px;
+      gap: 8px;
+      padding: 9px 13px;
       border-radius: 14px;
       background-color: var(--card-bg);
       backdrop-filter: blur(12px);
@@ -789,6 +790,7 @@
     .pill-linkedin { --brand-color: #5492f5; --brand-tint: rgba(10, 102, 194, 0.15); }
     .pill-strava { --brand-color: #fc4c02; --brand-tint: rgba(252, 76, 2, 0.14); }
     .pill-pixelfed { --brand-color: #d2575d; --brand-tint: rgba(210, 87, 93, 0.14); }
+    .pill-threads { --brand-color: currentColor; --brand-tint: rgba(148, 163, 184, 0.14); }
 
     body.light-theme .pill-linkedin {
       --brand-color: #0a66c2;
@@ -1545,7 +1547,7 @@
   <main class="container">
     <div class="top-bar">
       <span class="shortcut-hint" aria-hidden="true">
-        Atajos: <span class="kbd">1</span>–<span class="kbd">6</span> perfiles · <span class="kbd">T</span> tema
+        Atajos: <span class="kbd">1</span>–<span class="kbd">7</span> perfiles · <span class="kbd">T</span> tema
       </span>
 
       <div class="top-actions">
@@ -1763,6 +1765,15 @@
           <span>Pixelfed</span>
           <span class="pill-key" aria-hidden="true">6</span>
         </a>
+
+        <!-- 7. Threads -->
+        <a class="profile-pill pill-threads" data-key="7" href="https://www.threads.net/@sfrutosr" rel="me noopener noreferrer" target="_blank" aria-label="Threads (atajo tecla 7)">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a14 14 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32l-1.757-1.18c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388q.163.07.321.142c1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69q-.362 0-.739.021c-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221"/>
+          </svg>
+          <span>Threads</span>
+          <span class="pill-key" aria-hidden="true">7</span>
+        </a>
       </div>
     </section>
 
@@ -1962,7 +1973,7 @@
       }
     });
 
-    // 2. Atajos de teclado (1-6 abren perfiles, T alterna tema)
+    // 2. Atajos de teclado (1-7 abren perfiles, T alterna tema)
     document.addEventListener('keydown', (e) => {
       if (isPaletteOpen()) return;
       if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
@@ -1976,7 +1987,7 @@
         return;
       }
 
-      if (/^[1-6]$/.test(key)) {
+      if (/^[1-7]$/.test(key)) {
         const profileLink = document.querySelector(`.profile-pill[data-key="${key}"]`);
         if (profileLink) {
           e.preventDefault();
@@ -2082,6 +2093,7 @@
       strava: '<svg viewBox="0 0 24 24"><path d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169"/></svg>',
       instagram: '<svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>',
       pixelfed: '<svg viewBox="0 0 24 24"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-.5 13.5H9.2v2.3H7.5V8.2h4.2c2.1 0 3.6 1.3 3.6 3.6 0 2.3-1.5 3.7-3.8 3.7zm.1-5.6H9.2v3.9h2.4c1.2 0 2-.7 2-1.9 0-1.3-.8-2-2-2z"/></svg>',
+      threads: '<svg viewBox="0 0 24 24"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a14 14 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32l-1.757-1.18c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388q.163.07.321.142c1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69q-.362 0-.739.021c-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221"/></svg>',
       github: '<svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>',
       theme: '<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>',
       copy: '<svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>',
@@ -2236,6 +2248,16 @@
         tag: '6',
         keywords: 'pixelfed fotografia fotos fediverso open source',
         action: () => window.open('https://pixelfed.social/@sergiofrutos', '_blank', 'noopener,noreferrer')
+      },
+      {
+        id: 'threads',
+        category: 'Perfiles Social / Tech',
+        title: 'Threads (@sfrutosr)',
+        subtitle: 'threads.net/@sfrutosr',
+        icon: cmdIcons.threads,
+        tag: '7',
+        keywords: 'threads meta microblogging social sfrutosr fediverso',
+        action: () => window.open('https://www.threads.net/@sfrutosr', '_blank', 'noopener,noreferrer')
       },
       {
         id: 'github',
@@ -2771,7 +2793,7 @@
       'background:#10b981;color:#111827;font-weight:bold;padding:4px 8px;border-radius:4px;font-family:monospace;'
     );
     console.log(
-      '%cStack: HTML5 + CSS3 + Vanilla JS · 0 trackers · 0 cookies.\nAtajos activos: [1-6] Perfiles sociales | [T] Cambiar tema | [Cmd/Ctrl+K] Paleta de comandos.',
+      '%cStack: HTML5 + CSS3 + Vanilla JS · 0 trackers · 0 cookies.\nAtajos activos: [1-7] Perfiles sociales | [T] Cambiar tema | [Cmd/Ctrl+K] Paleta de comandos.',
       'color:#9ca3af;font-family:monospace;font-size:12px;'
     );
   </script>
