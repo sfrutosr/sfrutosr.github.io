@@ -444,6 +444,50 @@
       color: var(--text-secondary);
     }
 
+    /* Principios operativos (Cómo trabajo) */
+    .principles-section {
+      margin-bottom: 26px;
+      animation: fadeSlideUp 0.7s ease both;
+    }
+
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .principle-card {
+      padding: 18px 20px;
+      border-radius: 18px;
+      background-color: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-top-color: var(--card-border-top);
+      box-shadow: var(--card-shadow);
+      transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .principle-card:hover {
+      transform: translateY(-2px);
+      background-color: var(--card-bg-hover);
+      border-color: var(--card-border-hover);
+      box-shadow: var(--card-shadow-hover);
+    }
+
+    .principle-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .principle-desc {
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
     /* Bloque de Formación y Contacto */
     .bottom-grid {
       display: grid;
@@ -652,6 +696,7 @@
     @media (hover: hover) {
       .metric-card,
       .pillar-card,
+      .principle-card,
       .info-card,
       .project-card {
         position: relative;
@@ -660,6 +705,7 @@
 
       .metric-card::before,
       .pillar-card::before,
+      .principle-card::before,
       .info-card::before,
       .project-card::before {
         content: "";
@@ -675,6 +721,7 @@
 
       .metric-card:hover::before,
       .pillar-card:hover::before,
+      .principle-card:hover::before,
       .info-card:hover::before,
       .project-card:hover::before {
         opacity: 1;
@@ -682,6 +729,7 @@
 
       .metric-card > *,
       .pillar-card > *,
+      .principle-card > *,
       .info-card > *,
       .project-card > * {
         position: relative;
@@ -1073,6 +1121,13 @@
       }
     }
 
+    @media (max-width: 640px) {
+      .principles-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+    }
+
     @media (max-width: 560px) {
       header {
         flex-direction: column-reverse;
@@ -1090,7 +1145,8 @@
         grid-template-columns: 1fr;
         gap: 12px;
       }
-      .metric-card {
+      .metric-card,
+      .principle-card {
         padding: 16px;
         border-radius: 16px;
       }
@@ -1140,6 +1196,7 @@
       }
       .metric-card,
       .pillar-card,
+      .principle-card,
       .info-card,
       .project-card {
         background: #ffffff !important;
@@ -1150,6 +1207,7 @@
       .intro p,
       .metric-label,
       .pillar-desc,
+      .principle-desc,
       .edu-detail,
       .project-desc,
       .tech-specs,
@@ -1159,6 +1217,7 @@
       .intro h1,
       .metric-value,
       .pillar-title,
+      .principle-title,
       .edu-title,
       .project-title {
         color: #0f172a !important;
@@ -1318,6 +1377,32 @@
           </div>
           <h2 class="pillar-title">Tecnología y Análisis Aplicado</h2>
           <p class="pillar-desc">Integración de herramientas digitales, automatización de tareas administrativas y explotación de datos para agilizar la toma de decisiones operativas.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Principios operativos -->
+    <section class="principles-section" aria-label="Cómo trabajo · Principios operativos">
+      <div class="section-label">Cómo trabajo · Principios operativos</div>
+      <div class="principles-grid">
+        <article class="principle-card">
+          <h2 class="principle-title">Seguridad y planificación operativa</h2>
+          <p class="principle-desc">Priorizar la seguridad en las operaciones y una programación y planificación de la producción rigurosa, garantizando la estabilidad de los turnos, el nivel de servicio y el cumplimiento GMP/GDP.</p>
+        </article>
+
+        <article class="principle-card">
+          <h2 class="principle-title">Decisión basada en datos</h2>
+          <p class="principle-desc">Medir cargas de trabajo, indicadores reales y cuellos de botella antes de ajustar procesos o dimensionar recursos.</p>
+        </article>
+
+        <article class="principle-card">
+          <h2 class="principle-title">Coordinación transversal</h2>
+          <p class="principle-desc">Alinear Operaciones con Dirección Técnica, Sistemas, Mantenimiento y RRHH para que la operativa diaria fluya sin fricciones.</p>
+        </article>
+
+        <article class="principle-card">
+          <h2 class="principle-title">Automatización práctica</h2>
+          <p class="principle-desc">Simplificar tareas repetitivas, trazabilidad y gestión documental con herramientas útiles que funcionen en el día a día.</p>
         </article>
       </div>
     </section>
@@ -1905,7 +1990,7 @@
 
     // Brillo direccional en el cursor (Spotlight Hover en tarjetas)
     if (window.matchMedia('(hover: hover)').matches) {
-      document.querySelectorAll('.metric-card, .pillar-card, .info-card, .project-card').forEach((card) => {
+      document.querySelectorAll('.metric-card, .pillar-card, .principle-card, .info-card, .project-card').forEach((card) => {
         card.addEventListener('mousemove', (e) => {
           const rect = card.getBoundingClientRect();
           card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
