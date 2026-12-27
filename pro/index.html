@@ -259,6 +259,66 @@
       fill: currentColor;
     }
 
+    /* Selector deslizable de idioma (ES | EN) */
+    .lang-toggle {
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      border-top-color: var(--card-border-top);
+      background-color: var(--toggle-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .lang-toggle:hover {
+      background-color: var(--toggle-hover);
+      border-color: var(--card-border-hover);
+      transform: translateY(-1px);
+    }
+
+    .lang-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: calc(50% - 3px);
+      height: calc(100% - 6px);
+      border-radius: 999px;
+      background-color: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, border-color 0.2s ease;
+      pointer-events: none;
+    }
+
+    .lang-toggle[data-lang="en"] .lang-thumb {
+      transform: translateX(100%);
+    }
+
+    .lang-opt {
+      position: relative;
+      z-index: 1;
+      padding: 4px 8px;
+      line-height: 1;
+      text-align: center;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .lang-toggle[data-lang="es"] .lang-opt[data-opt="es"],
+    .lang-toggle[data-lang="en"] .lang-opt[data-opt="en"] {
+      color: var(--accent-text);
+    }
+
     /* Cabecera ejecutiva */
     header {
       display: flex;
@@ -1475,10 +1535,30 @@
     }
 
     @media (max-width: 560px) {
+      .top-bar {
+        gap: 8px;
+      }
+      .back-link {
+        font-size: 0.7rem;
+      }
+      .top-actions {
+        gap: 6px;
+      }
       .cmd-trigger {
         width: 32px;
         height: 32px;
         padding: 0;
+      }
+      .lang-toggle {
+        font-size: 0.66rem;
+      }
+      .lang-opt {
+        padding: 4px 7px;
+      }
+      .theme-toggle {
+        padding: 6px 9px;
+        gap: 5px;
+        font-size: 0.72rem;
       }
     }
   </style>
@@ -1491,7 +1571,7 @@
 
       <div class="top-actions">
         <span class="shortcut-hint" aria-hidden="true">
-          Atajo: <span class="kbd">T</span> tema
+          <span data-i18n="shortcut_prefix">Atajo:</span> <span class="kbd">T</span> <span data-i18n="shortcut_suffix">tema</span>
         </span>
 
         <button class="cmd-trigger" id="cmdTrigger" type="button" aria-label="Buscar o abrir paleta de comandos" aria-haspopup="dialog" aria-controls="cmdModal">
@@ -1501,6 +1581,12 @@
           </svg>
           <kbd class="cmd-trigger-kbd" id="cmdTriggerLabel">Cmd + K</kbd>
           <span class="cmd-trigger-mobile">Buscar</span>
+        </button>
+
+        <button class="lang-toggle" id="langToggle" type="button" data-lang="es" aria-label="Cambiar idioma (ES / EN)">
+          <span class="lang-thumb" aria-hidden="true"></span>
+          <span class="lang-opt" data-opt="es">ES</span>
+          <span class="lang-opt" data-opt="en">EN</span>
         </button>
 
         <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">
@@ -1515,14 +1601,14 @@
     <header>
       <div class="intro">
         <h1>Sergio Frutos</h1>
-        <div class="role-subtitle">Responsable de Producción · Logística Farmacéutica y Operaciones</div>
-        <p>Graduado en Derecho con sólida trayectoria liderando operaciones industriales y logísticas en el sector farmacéutico. Especializado en planificación de producción, cumplimiento normativo (GMP/GDP), mejora continua y digitalización de procesos operativos.</p>
+        <div class="role-subtitle" data-i18n="role_subtitle">Responsable de Producción · Logística Farmacéutica y Operaciones</div>
+        <p data-i18n="bio">Graduado en Derecho con sólida trayectoria liderando operaciones industriales y logísticas en el sector farmacéutico. Especializado en planificación de producción, cumplimiento normativo (GMP/GDP), mejora continua y digitalización de procesos operativos.</p>
         <div class="competency-tags" aria-label="Competencias clave">
-          <span class="competency-tag">Logística Farmacéutica</span>
-          <span class="competency-tag">Normativa GMP / GDP</span>
-          <span class="competency-tag">Mejora Continua &amp; KPIs</span>
-          <span class="competency-tag">Gestión de Equipos</span>
-          <span class="competency-tag">Automatización &amp; Datos</span>
+          <span class="competency-tag" data-i18n="tag_1">Logística Farmacéutica</span>
+          <span class="competency-tag" data-i18n="tag_2">Normativa GMP / GDP</span>
+          <span class="competency-tag" data-i18n="tag_3">Mejora Continua &amp; KPIs</span>
+          <span class="competency-tag" data-i18n="tag_4">Gestión de Equipos</span>
+          <span class="competency-tag" data-i18n="tag_5">Automatización &amp; Datos</span>
         </div>
       </div>
       <img class="avatar" src="avatar-pro.jpg" alt="Sergio Frutos" width="112" height="112" decoding="async" fetchpriority="high">
@@ -1530,26 +1616,26 @@
 
     <!-- Trayectoria en perspectiva (métricas ejecutivas) -->
     <section class="metrics-section" aria-label="Trayectoria en perspectiva">
-      <div class="section-label">Trayectoria en perspectiva</div>
+      <div class="section-label" data-i18n="metrics_section">Trayectoria en perspectiva</div>
       <div class="metrics-grid">
         <div class="metric-card">
-          <div class="metric-value">+15 años</div>
-          <p class="metric-label">Operaciones y producción en sector farmacéutico</p>
+          <div class="metric-value" data-i18n="metric_1_val">+15 años</div>
+          <p class="metric-label" data-i18n="metric_1_label">Operaciones y producción en sector farmacéutico</p>
         </div>
         <div class="metric-card">
-          <div class="metric-value">GMP / GDP</div>
-          <p class="metric-label">Entornos regulados y cadena de suministro</p>
+          <div class="metric-value" data-i18n="metric_2_val">GMP / GDP</div>
+          <p class="metric-label" data-i18n="metric_2_label">Entornos regulados y cadena de suministro</p>
         </div>
         <div class="metric-card">
-          <div class="metric-value">Derecho + Lean</div>
-          <p class="metric-label">Enfoque analítico, normativo y mejora continua</p>
+          <div class="metric-value" data-i18n="metric_3_val">Derecho + Lean</div>
+          <p class="metric-label" data-i18n="metric_3_label">Enfoque analítico, normativo y mejora continua</p>
         </div>
       </div>
     </section>
 
     <!-- Pilares profesionales -->
     <section class="pillars-section" aria-label="Áreas de especialización">
-      <div class="section-label">Áreas de especialización</div>
+      <div class="section-label" data-i18n="pillars_section">Áreas de especialización</div>
       <div class="pillars-grid">
         <article class="pillar-card">
           <div class="pillar-icon" aria-hidden="true">
@@ -1557,12 +1643,12 @@
               <path d="M12 2L2 7l10 5 10-5-10-5zm0 7.5L4.5 6 12 2.5 19.5 6 12 9.5zm-10 3.5l10 5 10-5v2.2l-10 5-10-5V13zm0 4.5l10 5 10-5v2.2l-10 5-10-5v-2.2z"/>
             </svg>
           </div>
-          <h2 class="pillar-title">Dirección de Producción y Logística Farma</h2>
-          <p class="pillar-desc">Gestión integral de operativas de alta exigencia dentro de la cadena de suministro regulada.</p>
+          <h2 class="pillar-title" data-i18n="pillar_1_title">Dirección de Producción y Logística Farma</h2>
+          <p class="pillar-desc" data-i18n="pillar_1_desc">Gestión integral de operativas de alta exigencia dentro de la cadena de suministro regulada.</p>
           <ul class="pillar-list">
-            <li>Planificación de la producción, control de turnos y estabilidad del nivel de servicio.</li>
-            <li>Trazabilidad completa y rigor en entornos sensibles bajo normativas GMP/GDP.</li>
-            <li>Coordinación de flujos de entrada, preparación y expedición en escenarios cambiantes.</li>
+            <li data-i18n="pillar_1_li1">Planificación de la producción, control de turnos y estabilidad del nivel de servicio.</li>
+            <li data-i18n="pillar_1_li2">Trazabilidad completa y rigor en entornos sensibles bajo normativas GMP/GDP.</li>
+            <li data-i18n="pillar_1_li3">Coordinación de flujos de entrada, preparación y expedición en escenarios cambiantes.</li>
           </ul>
         </article>
 
@@ -1572,12 +1658,12 @@
               <path d="M3 17h4v-7H3v7zm6 0h4V7H9v10zm6 0h4v-4h-4v4zm-12 2h18v2H3v-2z"/>
             </svg>
           </div>
-          <h2 class="pillar-title">Mejora Continua y Lean Six Sigma</h2>
-          <p class="pillar-desc">Optimización basada en datos reales y metodología estructurada (Yellow Belt Lean Six Sigma).</p>
+          <h2 class="pillar-title" data-i18n="pillar_2_title">Mejora Continua y Lean Six Sigma</h2>
+          <p class="pillar-desc" data-i18n="pillar_2_desc">Optimización basada en datos reales y metodología estructurada (Yellow Belt Lean Six Sigma).</p>
           <ul class="pillar-list">
-            <li>Análisis empírico de indicadores (KPIs), cargas de trabajo y cuellos de botella.</li>
-            <li>Estandarización de procedimientos operativos y reducción de variabilidad y tiempos muertos.</li>
-            <li>Escalabilidad de procesos y adaptación de infraestructuras a nuevos volúmenes.</li>
+            <li data-i18n="pillar_2_li1">Análisis empírico de indicadores (KPIs), cargas de trabajo y cuellos de botella.</li>
+            <li data-i18n="pillar_2_li2">Estandarización de procedimientos operativos y reducción de variabilidad y tiempos muertos.</li>
+            <li data-i18n="pillar_2_li3">Escalabilidad de procesos y adaptación de infraestructuras a nuevos volúmenes.</li>
           </ul>
         </article>
 
@@ -1587,12 +1673,12 @@
               <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1.5 14.5l-3.5-3.5 1.41-1.41L10.5 12.67l5.09-5.09L17 9l-6.5 6.5z"/>
             </svg>
           </div>
-          <h2 class="pillar-title">Criterio Regulatorio y Gestión del Riesgo</h2>
-          <p class="pillar-desc">Integración de la base jurídica (Graduado en Derecho) y normativa sanitaria en la operativa diaria.</p>
+          <h2 class="pillar-title" data-i18n="pillar_3_title">Criterio Regulatorio y Gestión del Riesgo</h2>
+          <p class="pillar-desc" data-i18n="pillar_3_desc">Integración de la base jurídica (Graduado en Derecho) y normativa sanitaria en la operativa diaria.</p>
           <ul class="pillar-list">
-            <li>Visión preventiva que alinea requisitos regulatorios con agilidad y eficiencia en planta.</li>
-            <li>Solidez documental y trazabilidad de decisiones ante auditorías internas y externas.</li>
-            <li>Gestión estructurada del riesgo operativo y criterio en relaciones laborales.</li>
+            <li data-i18n="pillar_3_li1">Visión preventiva que alinea requisitos regulatorios con agilidad y eficiencia en planta.</li>
+            <li data-i18n="pillar_3_li2">Solidez documental y trazabilidad de decisiones ante auditorías internas y externas.</li>
+            <li data-i18n="pillar_3_li3">Gestión estructurada del riesgo operativo y criterio en relaciones laborales.</li>
           </ul>
         </article>
 
@@ -1602,12 +1688,12 @@
               <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/>
             </svg>
           </div>
-          <h2 class="pillar-title">Tecnología y Digitalización Operativa</h2>
-          <p class="pillar-desc">Aplicación práctica de herramientas tecnológicas para simplificar el día a día de planta.</p>
+          <h2 class="pillar-title" data-i18n="pillar_4_title">Tecnología y Digitalización Operativa</h2>
+          <p class="pillar-desc" data-i18n="pillar_4_desc">Aplicación práctica de herramientas tecnológicas para simplificar el día a día de planta.</p>
           <ul class="pillar-list">
-            <li>Integración y soporte operativo en entornos de automatización de almacenes.</li>
-            <li>Mejora del etiquetado industrial, la captura de datos y la gestión documental.</li>
-            <li>Automatización de tareas repetitivas para liberar foco hacia el control y el análisis.</li>
+            <li data-i18n="pillar_4_li1">Integración y soporte operativo en entornos de automatización de almacenes.</li>
+            <li data-i18n="pillar_4_li2">Mejora del etiquetado industrial, la captura de datos y la gestión documental.</li>
+            <li data-i18n="pillar_4_li3">Automatización de tareas repetitivas para liberar foco hacia el control y el análisis.</li>
           </ul>
         </article>
       </div>
@@ -1615,26 +1701,26 @@
 
     <!-- Principios operativos -->
     <section class="principles-section" aria-label="Cómo trabajo · Principios operativos">
-      <div class="section-label">Cómo trabajo · Principios operativos</div>
+      <div class="section-label" data-i18n="principles_section">Cómo trabajo · Principios operativos</div>
       <div class="principles-grid">
         <article class="principle-card">
-          <h2 class="principle-title">Seguridad y planificación operativa</h2>
-          <p class="principle-desc">Priorizar la seguridad en las operaciones y una programación y planificación de la producción rigurosa, garantizando la estabilidad de los turnos, el nivel de servicio y el cumplimiento GMP/GDP.</p>
+          <h2 class="principle-title" data-i18n="principle_1_title">Seguridad y planificación operativa</h2>
+          <p class="principle-desc" data-i18n="principle_1_desc">Priorizar la seguridad en las operaciones y una programación y planificación de la producción rigurosa, garantizando la estabilidad de los turnos, el nivel de servicio y el cumplimiento GMP/GDP.</p>
         </article>
 
         <article class="principle-card">
-          <h2 class="principle-title">Decisión basada en datos</h2>
-          <p class="principle-desc">Medir cargas de trabajo, indicadores reales y cuellos de botella antes de ajustar procesos o dimensionar recursos.</p>
+          <h2 class="principle-title" data-i18n="principle_2_title">Decisión basada en datos</h2>
+          <p class="principle-desc" data-i18n="principle_2_desc">Medir cargas de trabajo, indicadores reales y cuellos de botella antes de ajustar procesos o dimensionar recursos.</p>
         </article>
 
         <article class="principle-card">
-          <h2 class="principle-title">Coordinación transversal</h2>
-          <p class="principle-desc">Alinear Operaciones con Dirección Técnica, Sistemas, Mantenimiento y RRHH para que la operativa diaria fluya sin fricciones.</p>
+          <h2 class="principle-title" data-i18n="principle_3_title">Coordinación transversal</h2>
+          <p class="principle-desc" data-i18n="principle_3_desc">Alinear Operaciones con Dirección Técnica, Sistemas, Mantenimiento y RRHH para que la operativa diaria fluya sin fricciones.</p>
         </article>
 
         <article class="principle-card">
-          <h2 class="principle-title">Automatización práctica</h2>
-          <p class="principle-desc">Simplificar tareas repetitivas, trazabilidad y gestión documental con herramientas útiles que funcionen en el día a día.</p>
+          <h2 class="principle-title" data-i18n="principle_4_title">Automatización práctica</h2>
+          <p class="principle-desc" data-i18n="principle_4_desc">Simplificar tareas repetitivas, trazabilidad y gestión documental con herramientas útiles que funcionen en el día a día.</p>
         </article>
       </div>
     </section>
@@ -1643,30 +1729,30 @@
     <section class="bottom-grid" aria-label="Formación y contacto">
       <div class="info-card">
         <div>
-          <div class="section-label">Formación académica</div>
-          <div class="edu-title">Grado en Derecho</div>
-          <p class="edu-detail">Base jurídica aplicada al cumplimiento regulatorio, gestión contractual, prevención de riesgos y gobernanza operativa en entornos industriales.</p>
+          <div class="section-label" data-i18n="edu_section">Formación académica</div>
+          <div class="edu-title" data-i18n="edu_title">Grado en Derecho</div>
+          <p class="edu-detail" data-i18n="edu_detail">Base jurídica aplicada al cumplimiento regulatorio, gestión contractual, prevención de riesgos y gobernanza operativa en entornos industriales.</p>
         </div>
       </div>
 
       <div class="info-card">
         <div>
-          <div class="section-label">Contacto profesional</div>
-          <div class="edu-title">Conectemos en LinkedIn</div>
-          <p class="edu-detail">Disponible para intercambio profesional, proyectos en operaciones farmacéuticas y sinergias en gestión logística.</p>
+          <div class="section-label" data-i18n="contact_section">Contacto profesional</div>
+          <div class="edu-title" data-i18n="contact_title">Conectemos en LinkedIn</div>
+          <p class="edu-detail" data-i18n="contact_detail">Disponible para intercambio profesional, proyectos en operaciones farmacéuticas y sinergias en gestión logística.</p>
         </div>
         <div class="contact-actions">
           <a class="btn-primary" href="https://www.linkedin.com/in/sergiofrutos" rel="me noopener noreferrer" target="_blank">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
             </svg>
-            Ver perfil en LinkedIn
+            <span data-i18n="contact_linkedin">Ver perfil en LinkedIn</span>
           </a>
           <a class="btn-secondary" href="https://github.com/sfrutosr" rel="me noopener noreferrer" target="_blank">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
             </svg>
-            Ver GitHub
+            <span data-i18n="contact_github">Ver GitHub</span>
           </a>
         </div>
       </div>
@@ -1674,7 +1760,7 @@
 
     <!-- Proyecto destacado -->
     <section class="project-section" aria-label="Laboratorio · Automatización y normativa">
-      <div class="section-label">Laboratorio · Automatización y normativa</div>
+      <div class="section-label" data-i18n="project_section">Laboratorio · Automatización y normativa</div>
       <a class="project-card" href="https://sergiofrutos.es/cryptocom-fiscal-es/" rel="noopener noreferrer" target="_blank">
         <div class="project-left">
           <div class="project-icon" aria-hidden="true">
@@ -1683,12 +1769,12 @@
             </svg>
           </div>
           <div>
-            <div class="project-title">Crypto.com Fiscal ES · Motor FIFO para IRPF</div>
-            <p class="project-desc">Aplicación web open source que traduce normativa fiscal española (criterio FIFO de la AEAT) a código limpio, ejecutándose 100 % en local sin servidores ni rastreo.</p>
+            <div class="project-title" data-i18n="project_title">Crypto.com Fiscal ES · Motor FIFO para IRPF</div>
+            <p class="project-desc" data-i18n="project_desc">Aplicación web open source que traduce normativa fiscal española (criterio FIFO de la AEAT) a código limpio, ejecutándose 100 % en local sin servidores ni rastreo.</p>
           </div>
         </div>
         <div class="project-right">
-          <span class="project-badge">Open Source</span>
+          <span class="project-badge" data-i18n="project_badge">Open Source</span>
           <span class="project-arrow" aria-hidden="true">→</span>
         </div>
       </a>
@@ -1697,16 +1783,16 @@
     <!-- Últimos artículos del blog -->
     <section class="blog-section" aria-label="Últimos artículos del blog">
       <div class="blog-section-header">
-        <div class="section-label">Últimos artículos · Blog</div>
+        <div class="section-label" data-i18n="blog_section">Últimos artículos · Blog</div>
         <a class="blog-all-link" href="https://blog.sergiofrutos.es/" target="_blank" rel="noopener noreferrer">
-          Ver todos en el blog <span aria-hidden="true">→</span>
+          <span data-i18n="blog_all">Ver todos en el blog</span> <span aria-hidden="true">→</span>
         </a>
       </div>
       <div id="blogPostsContainer">
         <div class="blog-fallback-card">
-          <p class="blog-fallback-text">Publico notas y reflexiones sobre operaciones, liderazgo y tecnología en mi blog.</p>
+          <p class="blog-fallback-text" data-i18n="blog_fallback_text">Publico notas y reflexiones sobre operaciones, liderazgo y tecnología en mi blog.</p>
           <a class="btn-secondary blog-fallback-btn" href="https://blog.sergiofrutos.es/" target="_blank" rel="noopener noreferrer">
-            Ir a blog.sergiofrutos.es <span aria-hidden="true">→</span>
+            <span data-i18n="blog_fallback_btn">Ir a blog.sergiofrutos.es</span> <span aria-hidden="true">→</span>
           </a>
         </div>
       </div>
@@ -1714,12 +1800,12 @@
 
     <!-- Pie de página -->
     <footer class="tech-footer">
-      <span class="tech-specs">Sergio Frutos · Perfil Profesional · 0 cookies · 0 trackers</span>
+      <span class="tech-specs" data-i18n="footer_specs">Sergio Frutos · Perfil Profesional · 0 cookies · 0 trackers</span>
       <button class="copy-url-btn" id="copyUrlBtn" type="button">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
         </svg>
-        <span id="copyUrlText">Copiar enlace /pro</span>
+        <span id="copyUrlText" data-i18n="copy_url">Copiar enlace /pro</span>
       </button>
     </footer>
   </main>
@@ -1766,6 +1852,189 @@
   </div>
 
   <script>
+    // Sistema de idioma ligero ES | EN (persistido en localStorage bajo 'lang')
+    const translations = {
+      es: {
+        page_title: 'Sergio Frutos · Perfil Profesional',
+        shortcut_prefix: 'Atajo:',
+        shortcut_suffix: 'tema',
+        theme_to_light: 'Modo claro',
+        theme_to_dark: 'Modo oscuro',
+        toast_light: 'Modo claro activado',
+        toast_dark: 'Modo oscuro activado',
+        lang_aria: 'Cambiar idioma a inglés',
+        role_subtitle: 'Responsable de Producción · Logística Farmacéutica y Operaciones',
+        bio: 'Graduado en Derecho con sólida trayectoria liderando operaciones industriales y logísticas en el sector farmacéutico. Especializado en planificación de producción, cumplimiento normativo (GMP/GDP), mejora continua y digitalización de procesos operativos.',
+        tag_1: 'Logística Farmacéutica',
+        tag_2: 'Normativa GMP / GDP',
+        tag_3: 'Mejora Continua & KPIs',
+        tag_4: 'Gestión de Equipos',
+        tag_5: 'Automatización & Datos',
+        metrics_section: 'Trayectoria en perspectiva',
+        metric_1_val: '+15 años',
+        metric_1_label: 'Operaciones y producción en sector farmacéutico',
+        metric_2_val: 'GMP / GDP',
+        metric_2_label: 'Entornos regulados y cadena de suministro',
+        metric_3_val: 'Derecho + Lean',
+        metric_3_label: 'Enfoque analítico, normativo y mejora continua',
+        pillars_section: 'Áreas de especialización',
+        pillar_1_title: 'Dirección de Producción y Logística Farma',
+        pillar_1_desc: 'Gestión integral de operativas de alta exigencia dentro de la cadena de suministro regulada.',
+        pillar_1_li1: 'Planificación de la producción, control de turnos y estabilidad del nivel de servicio.',
+        pillar_1_li2: 'Trazabilidad completa y rigor en entornos sensibles bajo normativas GMP/GDP.',
+        pillar_1_li3: 'Coordinación de flujos de entrada, preparación y expedición en escenarios cambiantes.',
+        pillar_2_title: 'Mejora Continua y Lean Six Sigma',
+        pillar_2_desc: 'Optimización basada en datos reales y metodología estructurada (Yellow Belt Lean Six Sigma).',
+        pillar_2_li1: 'Análisis empírico de indicadores (KPIs), cargas de trabajo y cuellos de botella.',
+        pillar_2_li2: 'Estandarización de procedimientos operativos y reducción de variabilidad y tiempos muertos.',
+        pillar_2_li3: 'Escalabilidad de procesos y adaptación de infraestructuras a nuevos volúmenes.',
+        pillar_3_title: 'Criterio Regulatorio y Gestión del Riesgo',
+        pillar_3_desc: 'Integración de la base jurídica (Graduado en Derecho) y normativa sanitaria en la operativa diaria.',
+        pillar_3_li1: 'Visión preventiva que alinea requisitos regulatorios con agilidad y eficiencia en planta.',
+        pillar_3_li2: 'Solidez documental y trazabilidad de decisiones ante auditorías internas y externas.',
+        pillar_3_li3: 'Gestión estructurada del riesgo operativo y criterio en relaciones laborales.',
+        pillar_4_title: 'Tecnología y Digitalización Operativa',
+        pillar_4_desc: 'Aplicación práctica de herramientas tecnológicas para simplificar el día a día de planta.',
+        pillar_4_li1: 'Integración y soporte operativo en entornos de automatización de almacenes.',
+        pillar_4_li2: 'Mejora del etiquetado industrial, la captura de datos y la gestión documental.',
+        pillar_4_li3: 'Automatización de tareas repetitivas para liberar foco hacia el control y el análisis.',
+        principles_section: 'Cómo trabajo · Principios operativos',
+        principle_1_title: 'Seguridad y planificación operativa',
+        principle_1_desc: 'Priorizar la seguridad en las operaciones y una programación y planificación de la producción rigurosa, garantizando la estabilidad de los turnos, el nivel de servicio y el cumplimiento GMP/GDP.',
+        principle_2_title: 'Decisión basada en datos',
+        principle_2_desc: 'Medir cargas de trabajo, indicadores reales y cuellos de botella antes de ajustar procesos o dimensionar recursos.',
+        principle_3_title: 'Coordinación transversal',
+        principle_3_desc: 'Alinear Operaciones con Dirección Técnica, Sistemas, Mantenimiento y RRHH para que la operativa diaria fluya sin fricciones.',
+        principle_4_title: 'Automatización práctica',
+        principle_4_desc: 'Simplificar tareas repetitivas, trazabilidad y gestión documental con herramientas útiles que funcionen en el día a día.',
+        edu_section: 'Formación académica',
+        edu_title: 'Grado en Derecho',
+        edu_detail: 'Base jurídica aplicada al cumplimiento regulatorio, gestión contractual, prevención de riesgos y gobernanza operativa en entornos industriales.',
+        contact_section: 'Contacto profesional',
+        contact_title: 'Conectemos en LinkedIn',
+        contact_detail: 'Disponible para intercambio profesional, proyectos en operaciones farmacéuticas y sinergias en gestión logística.',
+        contact_linkedin: 'Ver perfil en LinkedIn',
+        contact_github: 'Ver GitHub',
+        project_section: 'Laboratorio · Automatización y normativa',
+        project_title: 'Crypto.com Fiscal ES · Motor FIFO para IRPF',
+        project_desc: 'Aplicación web open source que traduce normativa fiscal española (criterio FIFO de la AEAT) a código limpio, ejecutándose 100 % en local sin servidores ni rastreo.',
+        project_badge: 'Open Source',
+        blog_section: 'Últimos artículos · Blog',
+        blog_all: 'Ver todos en el blog',
+        blog_read_more: 'Leer artículo',
+        blog_fallback_text: 'Publico notas y reflexiones sobre operaciones, liderazgo y tecnología en mi blog.',
+        blog_fallback_btn: 'Ir a blog.sergiofrutos.es',
+        footer_specs: 'Sergio Frutos · Perfil Profesional · 0 cookies · 0 trackers',
+        copy_url: 'Copiar enlace /pro',
+        copy_url_done: '¡Enlace copiado!',
+        copy_url_toast: 'URL copiada: https://sergiofrutos.es/pro/',
+        copy_manual: 'Copia manual:'
+      },
+      en: {
+        page_title: 'Sergio Frutos · Professional Profile',
+        shortcut_prefix: 'Shortcut:',
+        shortcut_suffix: 'theme',
+        theme_to_light: 'Light mode',
+        theme_to_dark: 'Dark mode',
+        toast_light: 'Light mode enabled',
+        toast_dark: 'Dark mode enabled',
+        lang_aria: 'Switch language to Spanish',
+        role_subtitle: 'Production Manager · Pharmaceutical Logistics & Operations',
+        bio: 'Law graduate with a solid track record leading industrial and logistics operations in the pharmaceutical sector. Specialized in production planning, regulatory compliance (GMP/GDP), continuous improvement, and operational process digitalization.',
+        tag_1: 'Pharma Logistics',
+        tag_2: 'GMP / GDP Compliance',
+        tag_3: 'Continuous Improvement & KPIs',
+        tag_4: 'Team Leadership',
+        tag_5: 'Automation & Data',
+        metrics_section: 'Career at a Glance',
+        metric_1_val: '15+ years',
+        metric_1_label: 'Operations and production in the pharmaceutical sector',
+        metric_2_val: 'GMP / GDP',
+        metric_2_label: 'Regulated environments and supply chain',
+        metric_3_val: 'Law + Lean',
+        metric_3_label: 'Analytical, regulatory, and continuous improvement mindset',
+        pillars_section: 'Areas of Expertise',
+        pillar_1_title: 'Pharmaceutical Production & Logistics Management',
+        pillar_1_desc: 'End-to-end management of high-demand operations within the regulated supply chain.',
+        pillar_1_li1: 'Production planning, shift control, and service-level stability.',
+        pillar_1_li2: 'Full traceability and operational rigor in sensitive GMP/GDP environments.',
+        pillar_1_li3: 'Coordination of inbound, picking, and dispatch flows under shifting demand.',
+        pillar_2_title: 'Continuous Improvement & Lean Six Sigma',
+        pillar_2_desc: 'Data-driven optimization backed by structured methodology (Lean Six Sigma Yellow Belt).',
+        pillar_2_li1: 'Empirical analysis of operational KPIs, workloads, and bottlenecks.',
+        pillar_2_li2: 'Standardization of operating procedures and reduction of variability and downtime.',
+        pillar_2_li3: 'Process scalability and infrastructure adaptation to new demand volumes.',
+        pillar_3_title: 'Regulatory Judgment & Risk Management',
+        pillar_3_desc: 'Integrating legal foundations (Law Degree) and healthcare regulations into daily operations.',
+        pillar_3_li1: 'Preventive mindset aligning regulatory requirements with shop-floor agility and efficiency.',
+        pillar_3_li2: 'Documentary rigor and decision traceability for internal and external audits.',
+        pillar_3_li3: 'Structured operational risk management and sound judgment in labor relations.',
+        pillar_4_title: 'Technology & Operational Digitalization',
+        pillar_4_desc: 'Practical application of technology to simplify day-to-day plant operations.',
+        pillar_4_li1: 'Operational integration and support in automated warehouse environments.',
+        pillar_4_li2: 'Improvements in industrial labeling, data capture, and document management.',
+        pillar_4_li3: 'Automation of repetitive tasks to shift focus toward control and analysis.',
+        principles_section: 'How I Work · Operating Principles',
+        principle_1_title: 'Safety & operational planning',
+        principle_1_desc: 'Prioritizing operational safety alongside rigorous production scheduling and planning to ensure shift stability, service levels, and GMP/GDP compliance.',
+        principle_2_title: 'Data-driven decisions',
+        principle_2_desc: 'Measuring workloads, real performance indicators, and bottlenecks before adjusting processes or sizing resources.',
+        principle_3_title: 'Cross-functional alignment',
+        principle_3_desc: 'Aligning Operations with Technical Direction, IT Systems, Maintenance, and HR so daily execution runs without friction.',
+        principle_4_title: 'Practical automation',
+        principle_4_desc: 'Simplifying repetitive tasks, traceability, and documentation with pragmatic tools that work on the floor.',
+        edu_section: 'Academic Background',
+        edu_title: 'Bachelor of Laws (LL.B.)',
+        edu_detail: 'Legal foundation applied to regulatory compliance, contract management, risk prevention, and operational governance in industrial environments.',
+        contact_section: 'Professional Contact',
+        contact_title: 'Connect on LinkedIn',
+        contact_detail: 'Open to professional exchange, pharmaceutical operations initiatives, and logistics management synergies.',
+        contact_linkedin: 'View LinkedIn profile',
+        contact_github: 'View GitHub',
+        project_section: 'Lab · Automation & Compliance',
+        project_title: 'Crypto.com Fiscal ES · FIFO Tax Engine',
+        project_desc: 'Open-source web application translating Spanish tax rules (AEAT FIFO method) into clean code, running 100% locally with zero servers or tracking.',
+        project_badge: 'Open Source',
+        blog_section: 'Latest Articles · Blog',
+        blog_all: 'View all on the blog',
+        blog_read_more: 'Read article',
+        blog_fallback_text: 'I publish notes and reflections on operations, leadership, and technology on my blog.',
+        blog_fallback_btn: 'Go to blog.sergiofrutos.es',
+        footer_specs: 'Sergio Frutos · Professional Profile · 0 cookies · 0 trackers',
+        copy_url: 'Copy /pro link',
+        copy_url_done: 'Link copied!',
+        copy_url_toast: 'URL copied: https://sergiofrutos.es/pro/',
+        copy_manual: 'Copy manually:'
+      }
+    };
+
+    const langToggleBtn = document.getElementById('langToggle');
+    let currentLang = 'es';
+    try {
+      const storedLang = localStorage.getItem('lang');
+      if (storedLang === 'en' || storedLang === 'es') {
+        currentLang = storedLang;
+      }
+    } catch {
+      currentLang = 'es';
+    }
+
+    function t(key) {
+      const dict = translations[currentLang] || translations.es;
+      return dict[key] ?? translations.es[key] ?? '';
+    }
+
+    function formatLocalizedDate(rawDate, lang = currentLang) {
+      const parsed = new Date(rawDate);
+      if (Number.isNaN(parsed.getTime())) return '';
+      const locale = lang === 'en' ? 'en-GB' : 'es-ES';
+      return new Intl.DateTimeFormat(locale, {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+      }).format(parsed).replace(/\./g, '');
+    }
+
     // Selector de tema Oscuro / Claro (sincronizado con la web principal)
     const mainEl = document.querySelector('main');
     const toggleBtn = document.getElementById('themeToggle');
@@ -1779,17 +2048,43 @@
     function applyTheme(theme) {
       if (theme === 'light') {
         document.body.classList.add('light-theme');
-        themeText.textContent = 'Modo oscuro';
+        themeText.textContent = t('theme_to_dark');
         toggleBtn.setAttribute('aria-pressed', 'true');
         themeIcon.innerHTML = `<path d="${moonPath}"/>`;
         if (themeColorMeta) themeColorMeta.content = '#e9ecf1';
       } else {
         document.body.classList.remove('light-theme');
-        themeText.textContent = 'Modo claro';
+        themeText.textContent = t('theme_to_light');
         toggleBtn.setAttribute('aria-pressed', 'false');
         themeIcon.innerHTML = `<path d="${sunPath}"/>`;
         if (themeColorMeta) themeColorMeta.content = '#0b0c0e';
       }
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'es';
+      document.documentElement.lang = currentLang;
+      document.title = t('page_title');
+
+      if (langToggleBtn) {
+        langToggleBtn.dataset.lang = currentLang;
+        langToggleBtn.setAttribute('aria-label', t('lang_aria'));
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        const value = t(key);
+        if (value) el.textContent = value;
+      });
+
+      document.querySelectorAll('.blog-date[data-pubdate]').forEach((el) => {
+        const formatted = formatLocalizedDate(el.dataset.pubdate, currentLang);
+        if (formatted) el.textContent = formatted;
+      });
+
+      themeText.textContent = document.body.classList.contains('light-theme')
+        ? t('theme_to_dark')
+        : t('theme_to_light');
     }
 
     let savedTheme = 'dark';
@@ -1800,6 +2095,19 @@
       savedTheme = document.body.classList.contains('light-theme') ? 'light' : 'dark';
     }
     applyTheme(savedTheme);
+    applyLanguage(currentLang);
+
+    if (langToggleBtn) {
+      langToggleBtn.addEventListener('click', () => {
+        const nextLang = currentLang === 'es' ? 'en' : 'es';
+        try {
+          localStorage.setItem('lang', nextLang);
+        } catch {
+          // Ignorar restricciones de almacenamiento
+        }
+        applyLanguage(nextLang);
+      });
+    }
 
     function toggleTheme(notify = false) {
       const nextTheme = document.body.classList.contains('light-theme') ? 'dark' : 'light';
@@ -1810,7 +2118,7 @@
       }
       applyTheme(nextTheme);
       if (notify) {
-        showToast(nextTheme === 'light' ? 'Modo claro activado' : 'Modo oscuro activado');
+        showToast(nextTheme === 'light' ? t('toast_light') : t('toast_dark'));
       }
     }
 
@@ -1819,6 +2127,8 @@
     window.addEventListener('storage', (e) => {
       if (e.key === 'theme') {
         applyTheme(e.newValue || 'dark');
+      } else if (e.key === 'lang' && (e.newValue === 'es' || e.newValue === 'en')) {
+        applyLanguage(e.newValue);
       }
     });
 
@@ -1882,7 +2192,7 @@
         }
       }
 
-      showToast(copied ? label : `Copia manual: ${text}`);
+      showToast(copied ? label : `${t('copy_manual')} ${text}`);
       return copied;
     }
 
@@ -2228,12 +2538,12 @@
     let copyUrlTimer = null;
 
     copyUrlBtn.addEventListener('click', async () => {
-      const ok = await copyTextWithFeedback('https://sergiofrutos.es/pro/', 'URL copiada: https://sergiofrutos.es/pro/');
+      const ok = await copyTextWithFeedback('https://sergiofrutos.es/pro/', t('copy_url_toast'));
       if (ok) {
-        copyUrlText.textContent = '¡Enlace copiado!';
+        copyUrlText.textContent = t('copy_url_done');
         clearTimeout(copyUrlTimer);
         copyUrlTimer = setTimeout(() => {
-          copyUrlText.textContent = 'Copiar enlace /pro';
+          copyUrlText.textContent = t('copy_url');
         }, 2000);
       }
     });
@@ -2258,18 +2568,6 @@
     (async function loadLatestBlogPosts() {
       const container = document.getElementById('blogPostsContainer');
       if (!container || typeof fetch !== 'function' || typeof DOMParser !== 'function') return;
-
-      const dateFormatter = new Intl.DateTimeFormat('es-ES', {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric'
-      });
-
-      function formatSpanishDate(rawDate) {
-        const parsed = new Date(rawDate);
-        if (Number.isNaN(parsed.getTime())) return '';
-        return dateFormatter.format(parsed).replace(/\./g, '');
-      }
 
       function stripHtmlText(raw) {
         if (!raw) return '';
@@ -2309,7 +2607,8 @@
         items.forEach((item) => {
           const title = (item.querySelector('title')?.textContent || '').trim();
           const link = safePostUrl((item.querySelector('link')?.textContent || '').trim());
-          const pubDate = formatSpanishDate((item.querySelector('pubDate')?.textContent || '').trim());
+          const rawPubDate = (item.querySelector('pubDate')?.textContent || '').trim();
+          const pubDate = formatLocalizedDate(rawPubDate, currentLang);
           const summary = stripHtmlText(item.querySelector('description')?.textContent || '');
           if (!title) return;
 
@@ -2325,6 +2624,7 @@
           if (pubDate) {
             const dateEl = document.createElement('time');
             dateEl.className = 'blog-date';
+            dateEl.dataset.pubdate = rawPubDate;
             dateEl.textContent = pubDate;
             body.appendChild(dateEl);
           }
@@ -2343,7 +2643,11 @@
 
           const cta = document.createElement('span');
           cta.className = 'blog-read-more';
-          cta.textContent = 'Leer artículo ';
+          const ctaText = document.createElement('span');
+          ctaText.setAttribute('data-i18n', 'blog_read_more');
+          ctaText.textContent = t('blog_read_more');
+          cta.appendChild(ctaText);
+          cta.appendChild(document.createTextNode(' '));
           const arrow = document.createElement('span');
           arrow.setAttribute('aria-hidden', 'true');
           arrow.textContent = '→';
