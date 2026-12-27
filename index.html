@@ -582,7 +582,7 @@
 
     .icon-blog {
       background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
-      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.26);
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.28);
     }
 
     .icon-pace {
@@ -633,28 +633,122 @@
 
     .highlight-card-featured {
       grid-column: 1 / -1;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      background-image: radial-gradient(circle at top right, rgba(14, 165, 233, 0.12), transparent 60%);
+      border-color: rgba(14, 165, 233, 0.25);
+      border-top-color: rgba(56, 189, 248, 0.34);
+    }
+
+    .highlight-card-featured:hover {
+      background-image: radial-gradient(circle at top right, rgba(14, 165, 233, 0.19), transparent 62%);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    body.light-theme .highlight-card-featured {
+      background-image: radial-gradient(circle at top right, rgba(14, 165, 233, 0.08), transparent 60%);
+      border-color: rgba(14, 165, 233, 0.22);
+      border-top-color: rgba(14, 165, 233, 0.28);
+    }
+
+    body.light-theme .highlight-card-featured:hover {
+      background-image: radial-gradient(circle at top right, rgba(14, 165, 233, 0.14), transparent 62%);
+      border-color: rgba(2, 132, 199, 0.38);
+    }
+
+    .featured-main {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      width: 100%;
     }
 
     .highlight-cta {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background-color: transparent;
       font-family: var(--font-mono);
       font-size: 0.76rem;
       font-weight: 500;
       color: var(--text-muted);
       white-space: nowrap;
       flex-shrink: 0;
-      transition: color 0.2s ease;
+      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
     }
 
-    .highlight-card:hover .highlight-cta {
-      color: var(--text-primary);
+    .highlight-card-featured:hover .highlight-cta {
+      background-color: rgba(14, 165, 233, 0.12);
+      border-color: rgba(14, 165, 233, 0.28);
+      color: #38bdf8;
+    }
+
+    body.light-theme .highlight-card-featured:hover .highlight-cta {
+      background-color: rgba(14, 165, 233, 0.12);
+      border-color: rgba(2, 132, 199, 0.26);
+      color: #0369a1;
     }
 
     .highlight-cta .referral-arrow {
       font-size: 0.95rem;
       line-height: 1;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .highlight-card-featured:hover .highlight-cta .referral-arrow {
+      transform: translateX(3px);
+      color: currentColor;
+    }
+
+    .featured-latest {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--card-border);
+      min-width: 0;
+    }
+
+    .featured-latest[hidden] {
+      display: none;
+    }
+
+    .featured-latest-tag {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #0ea5e9;
+      flex-shrink: 0;
+    }
+
+    body.light-theme .featured-latest-tag {
+      color: #0284c7;
+    }
+
+    .featured-latest-title {
+      flex: 1;
+      min-width: 0;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .featured-latest-date {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
     }
 
     .highlight-title {
@@ -673,9 +767,28 @@
     }
 
     .badge-blog {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       background-color: var(--blog-badge-bg);
       color: var(--blog-badge-text);
       border: 1px solid var(--blog-badge-border);
+    }
+
+    .blog-live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: #0ea5e9;
+      box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.55);
+      animation: blogPulse 2.4s ease-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes blogPulse {
+      0% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.55); }
+      70% { box-shadow: 0 0 0 5px rgba(14, 165, 233, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0); }
     }
 
     .badge-pace {
@@ -1747,13 +1860,15 @@
         grid-template-columns: 1fr;
         gap: 14px;
       }
-      .highlight-card-featured {
+      .featured-main {
         flex-wrap: wrap;
       }
       .highlight-card-featured .highlight-cta {
-        width: 100%;
-        padding-left: 57px;
-        margin-top: -4px;
+        margin-left: 46px;
+        margin-top: -6px;
+      }
+      .featured-latest {
+        gap: 8px;
       }
     }
 
@@ -1953,19 +2068,26 @@
       <div class="projects-grid">
         <!-- Blog (blog.sergiofrutos.es) -->
         <a class="highlight-card highlight-card-featured" href="https://blog.sergiofrutos.es/" rel="noopener noreferrer" target="_blank">
-          <div class="highlight-icon icon-blog" aria-hidden="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
-            </svg>
-          </div>
-          <div class="highlight-info">
-            <div class="highlight-header highlight-header-inline">
-              <div class="highlight-title">Blog</div>
-              <span class="highlight-badge badge-blog">Hugo · RSS</span>
+          <div class="featured-main">
+            <div class="highlight-icon icon-blog" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+              </svg>
             </div>
-            <p class="highlight-desc">Apuntes sobre operaciones, tecnología cotidiana, privacidad, running y movilidad eléctrica.</p>
+            <div class="highlight-info">
+              <div class="highlight-header highlight-header-inline">
+                <div class="highlight-title">Blog</div>
+                <span class="highlight-badge badge-blog"><span class="blog-live-dot" aria-hidden="true"></span>Hugo · RSS</span>
+              </div>
+              <p class="highlight-desc">Apuntes sobre operaciones, tecnología cotidiana, privacidad, running y movilidad eléctrica.</p>
+            </div>
+            <span class="highlight-cta" aria-hidden="true">blog.sergiofrutos.es <span class="referral-arrow">→</span></span>
           </div>
-          <span class="highlight-cta" aria-hidden="true">blog.sergiofrutos.es <span class="referral-arrow">→</span></span>
+          <div class="featured-latest" id="blogFeaturedLatest" hidden>
+            <span class="featured-latest-tag">ÚLTIMO</span>
+            <span class="featured-latest-title" id="blogFeaturedTitle"></span>
+            <time class="featured-latest-date" id="blogFeaturedDate"></time>
+          </div>
         </a>
 
         <!-- Calculadora de Maratón -->
@@ -3201,6 +3323,21 @@
 
         const items = Array.from(xmlDoc.querySelectorAll('channel > item')).slice(0, 3);
         if (items.length === 0) return;
+
+        // Actualizar pie en vivo «ÚLTIMO» dentro de la tarjeta destacada del Blog
+        const latestBox = document.getElementById('blogFeaturedLatest');
+        const latestTitleEl = document.getElementById('blogFeaturedTitle');
+        const latestDateEl = document.getElementById('blogFeaturedDate');
+        if (latestBox && latestTitleEl && latestDateEl) {
+          const firstTitle = (items[0].querySelector('title')?.textContent || '').trim();
+          const firstDate = formatSpanishDate((items[0].querySelector('pubDate')?.textContent || '').trim());
+          if (firstTitle) {
+            latestTitleEl.textContent = firstTitle;
+            latestDateEl.textContent = firstDate;
+            latestDateEl.hidden = !firstDate;
+            latestBox.hidden = false;
+          }
+        }
 
         const grid = document.createElement('div');
         grid.className = 'blog-grid';
