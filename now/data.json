@@ -115,27 +115,33 @@
   },
   "projects": [
     {
-      "name": "Blog personal",
-      "desc": "Apuntes sobre operaciones, tecnología cotidiana, privacidad, running y movilidad eléctrica. Estático con Hugo + PaperMod, 0 cookies y 0 trackers.",
-      "url": "https://blog.sergiofrutos.es/",
-      "status": "Activo"
-    },
-    {
-      "name": "Calculadora de Maratón (/pace/)",
-      "desc": "Ingeniería de carrera, altimetría SVG, ritmos GAP, nutrición y simulador de El Muro para Madrid 2027.",
-      "url": "/pace/",
-      "status": "Activo"
-    },
-    {
       "name": "sergiofrutos.es",
       "desc": "Web personal minimalista en HTML/CSS/JS puro, 0 cookies, 0 trackers y paleta Cmd + K.",
       "url": "/",
       "status": "Activo"
     },
     {
+      "name": "Blog personal",
+      "desc": "Apuntes sobre operaciones, tecnología cotidiana, privacidad, running y movilidad eléctrica. Estático con Hugo + PaperMod, 0 cookies y 0 trackers.",
+      "url": "https://blog.sergiofrutos.es/",
+      "status": "Activo"
+    },
+    {
       "name": "Crypto.com Fiscal ES",
       "desc": "Herramienta open source 100 % client-side para el IRPF en España (FIFO, permutas, staking y casillas AEAT).",
-      "url": "https://sergiofrutos.es/cryptocom-fiscal-es/",
+      "url": "/cryptocom-fiscal-es/",
+      "status": "Activo"
+    },
+    {
+      "name": "dieticia.com",
+      "desc": "Web de nutrición clínica y dietética con información de servicios, blog y contacto.",
+      "url": "https://dieticia.com/",
+      "status": "Activo"
+    },
+    {
+      "name": "Calculadora de Maratón (/pace/)",
+      "desc": "Ingeniería de carrera, altimetría SVG, ritmos GAP, nutrición y simulador de El Muro para Madrid 2027.",
+      "url": "/pace/",
       "status": "Activo"
     },
     {
