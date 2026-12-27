@@ -2002,6 +2002,34 @@
         padding: 0;
       }
     }
+    /* Fix temporal móvil: evitar desbordamiento horizontal y reubicar botón home */
+html, body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  .project-card,
+  .project-card *,
+  .referral-card,
+  .referral-card * {
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .project-card,
+  .referral-card {
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .home-fab {
+    top: auto !important;
+    bottom: calc(20px + env(safe-area-inset-bottom)) !important;
+    right: 16px !important;
+    left: auto !important;
+  }
+}
   </style>
 </head>
 <body>
