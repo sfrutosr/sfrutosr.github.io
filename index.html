@@ -2002,25 +2002,34 @@
         padding: 0;
       }
     }
-    /* Fix temporal móvil: evitar desbordamiento horizontal y reubicar botón home */
+    /* Fix móvil: evitar desbordamiento horizontal y reubicar botón home */
 html, body {
   overflow-x: clip;
   max-width: 100%;
 }
 
-@media (max-width: 640px) {
-  .project-card,
-  .project-card *,
-  .referral-card,
-  .referral-card * {
-    min-width: 0;
-    box-sizing: border-box;
-  }
+.projects-grid,
+.referral-grid,
+.mid-columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
 
-  .project-card,
-  .referral-card {
-    max-width: 100%;
-    overflow: hidden;
+.blog-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.highlight-card,
+.referral-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  .projects-grid,
+  .referral-grid,
+  .blog-grid,
+  .mid-columns {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .home-fab {
