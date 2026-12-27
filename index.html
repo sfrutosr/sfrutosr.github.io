@@ -77,6 +77,8 @@
       --palette-shadow: 0 24px 64px rgba(0, 0, 0, 0.60);
       --spotlight-color: rgba(255, 255, 255, 0.07);
       --avatar-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+      --nav-glass-bg: rgba(18, 20, 26, 0.72);
+      --nav-glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.34);
       --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
     }
 
@@ -121,6 +123,8 @@
       --palette-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
       --spotlight-color: rgba(59, 130, 246, 0.06);
       --avatar-shadow: 0 12px 26px rgba(15, 23, 42, 0.14);
+      --nav-glass-bg: rgba(255, 255, 255, 0.78);
+      --nav-glass-shadow: 0 8px 26px rgba(15, 23, 42, 0.11);
     }
 
     * {
@@ -199,15 +203,146 @@
     .container {
       width: 100%;
       max-width: 960px;
+      padding-top: 60px;
     }
 
-    /* Barra superior con pista de atajos y selector de tema */
+    /* Barra flotante translúcida estilo iOS */
+    .floating-nav {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      max-width: calc(100vw - 24px);
+      padding: 5px 7px;
+      border-radius: 999px;
+      background-color: var(--nav-glass-bg);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid var(--card-border);
+      border-top-color: var(--card-border-top);
+      box-shadow: var(--nav-glass-shadow);
+      transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .floating-nav.is-scrolled {
+      opacity: 0;
+      transform: translate(-50%, -12px) scale(0.94);
+      pointer-events: none;
+    }
+
+    .floating-nav-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .floating-nav-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .floating-nav-link:hover {
+      background-color: var(--toggle-hover);
+      color: var(--text-primary);
+    }
+
+    .floating-nav-divider {
+      width: 1px;
+      height: 18px;
+      background-color: var(--card-border);
+      margin: 0 4px;
+      flex-shrink: 0;
+    }
+
+    .floating-nav-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .floating-nav .cmd-trigger,
+    .floating-nav .theme-toggle {
+      padding: 6px 11px;
+      background-color: transparent;
+      border-color: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    .floating-nav .cmd-trigger:hover,
+    .floating-nav .theme-toggle:hover {
+      background-color: var(--toggle-hover);
+      border-color: var(--card-border);
+      transform: none;
+    }
+
+    /* Botón circular flotante «Casa» al hacer scroll */
+    .home-fab {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.84);
+      z-index: 101;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--nav-glass-bg);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid var(--card-border);
+      border-top-color: var(--card-border-top);
+      box-shadow: var(--nav-glass-shadow);
+      color: var(--text-primary);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.26s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .home-fab.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+      pointer-events: auto;
+    }
+
+    .home-fab.is-visible:hover {
+      transform: translateX(-50%) scale(1.06);
+      border-color: var(--card-border-hover);
+    }
+
+    .home-fab svg {
+      width: 19px;
+      height: 19px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Barra superior con pista de atajos */
     .top-bar {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       animation: fadeSlideUp 0.45s ease both;
     }
 
@@ -1566,12 +1701,7 @@
     }
 
     @media (max-width: 820px) {
-      .top-actions {
-        width: 100%;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
+      .top-bar,
       .shortcut-hint,
       .pill-key {
         display: none;
@@ -1680,9 +1810,28 @@
     }
 
     @media (max-width: 640px), (hover: none) {
-      .cmd-trigger {
-        width: 34px;
-        height: 34px;
+      .container {
+        padding-top: 56px;
+      }
+      .floating-nav {
+        padding: 4px 6px;
+        gap: 2px;
+      }
+      .floating-nav-link {
+        padding: 5px 8px;
+        font-size: 0.72rem;
+      }
+      .floating-nav-divider {
+        height: 16px;
+        margin: 0 3px;
+      }
+      .floating-nav-actions {
+        gap: 2px;
+      }
+      .floating-nav .cmd-trigger,
+      .floating-nav .theme-toggle {
+        width: 32px;
+        height: 32px;
         padding: 0;
         gap: 0;
         justify-content: center;
@@ -1690,6 +1839,13 @@
       .cmd-trigger svg {
         width: 15px;
         height: 15px;
+      }
+      .floating-nav .theme-toggle svg {
+        width: 15px;
+        height: 15px;
+      }
+      .floating-nav #themeText {
+        display: none;
       }
       .cmd-trigger-kbd,
       .cmd-trigger-mobile {
@@ -1705,9 +1861,14 @@
     }
 
     @media (max-width: 560px) {
-      .cmd-trigger {
-        width: 32px;
-        height: 32px;
+      .floating-nav-link {
+        padding: 5px 7px;
+        font-size: 0.7rem;
+      }
+      .floating-nav .cmd-trigger,
+      .floating-nav .theme-toggle {
+        width: 30px;
+        height: 30px;
         padding: 0;
       }
     }
@@ -1715,29 +1876,45 @@
 </head>
 <body>
   <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)){document.body.classList.add('light-theme');}}catch(e){}})();</script>
+  <nav class="floating-nav" id="floatingNav" aria-label="Navegación principal">
+    <div class="floating-nav-links">
+      <a class="floating-nav-link" href="/now/">Ahora</a>
+      <a class="floating-nav-link" href="/uses/">Uses</a>
+      <a class="floating-nav-link" href="/sys/">Sys</a>
+      <a class="floating-nav-link" href="https://blog.sergiofrutos.es/" target="_blank" rel="noopener noreferrer">Blog</a>
+    </div>
+    <span class="floating-nav-divider" aria-hidden="true"></span>
+    <div class="floating-nav-actions">
+      <button class="cmd-trigger" id="cmdTrigger" type="button" aria-label="Buscar o abrir paleta de comandos" aria-haspopup="dialog" aria-controls="cmdModal">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="M20 20l-3.5-3.5"/>
+        </svg>
+        <kbd class="cmd-trigger-kbd" id="cmdTriggerLabel">Cmd + K</kbd>
+        <span class="cmd-trigger-mobile">Buscar</span>
+      </button>
+
+      <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Cambiar tema oscuro o claro">
+        <svg id="themeIcon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1zm0 15a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1zm9-6a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zM5 12a1 1 0 0 1-1 1H3a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zm13.364-6.364a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zM7.757 16.243a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zm10.607 1.414a1 1 0 0 1-1.414 0l-.707-.707a1 1 0 1 1 1.414-1.414l.707.707a1 1 0 0 1 0 1.414zM7.757 7.757a1 1 0 0 1-1.414 0l-.707-.707A1 1 0 0 1 7.05 5.636l.707.707a1 1 0 0 1 0 1.414zM12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/>
+        </svg>
+        <span id="themeText">Modo claro</span>
+      </button>
+    </div>
+  </nav>
+
+  <button class="home-fab" id="homeFab" type="button" aria-label="Volver arriba" title="Volver arriba" tabindex="-1">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 10.5L12 3l9 7.5"/>
+      <path d="M5.5 9.5V20a1 1 0 0 0 1 1h4v-6h3v6h4a1 1 0 0 0 1-1V9.5"/>
+    </svg>
+  </button>
+
   <main class="container">
     <div class="top-bar">
       <span class="shortcut-hint" aria-hidden="true">
         Atajos: <span class="kbd">1</span>–<span class="kbd">7</span> perfiles · <span class="kbd">T</span> tema
       </span>
-
-      <div class="top-actions">
-        <button class="cmd-trigger" id="cmdTrigger" type="button" aria-label="Buscar o abrir paleta de comandos" aria-haspopup="dialog" aria-controls="cmdModal">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="11" cy="11" r="7"/>
-            <path d="M20 20l-3.5-3.5"/>
-          </svg>
-          <kbd class="cmd-trigger-kbd" id="cmdTriggerLabel">Cmd + K</kbd>
-          <span class="cmd-trigger-mobile">Buscar</span>
-        </button>
-
-        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">
-          <svg id="themeIcon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 3a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1zm0 15a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1zm9-6a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zM5 12a1 1 0 0 1-1 1H3a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zm13.364-6.364a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zM7.757 16.243a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zm10.607 1.414a1 1 0 0 1-1.414 0l-.707-.707a1 1 0 1 1 1.414-1.414l.707.707a1 1 0 0 1 0 1.414zM7.757 7.757a1 1 0 0 1-1.414 0l-.707-.707A1 1 0 0 1 7.05 5.636l.707.707a1 1 0 0 1 0 1.414zM12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/>
-          </svg>
-          <span id="themeText">Modo claro</span>
-        </button>
-      </div>
     </div>
 
     <header>
@@ -3077,7 +3254,40 @@
       }
     })();
 
-    // 11. Easter egg en consola para curiosos (F12)
+    // 11. Barra flotante translúcida y repliegue a botón circular «Casa» al hacer scroll
+    (function initFloatingNav() {
+      const floatingNav = document.getElementById('floatingNav');
+      const homeFab = document.getElementById('homeFab');
+      if (!floatingNav || !homeFab) return;
+
+      let ticking = false;
+      const SCROLL_THRESHOLD = 100;
+
+      function updateNavState() {
+        const scrolled = window.scrollY > SCROLL_THRESHOLD;
+        floatingNav.classList.toggle('is-scrolled', scrolled);
+        floatingNav.setAttribute('aria-hidden', scrolled ? 'true' : 'false');
+        homeFab.classList.toggle('is-visible', scrolled);
+        homeFab.tabIndex = scrolled ? 0 : -1;
+        ticking = false;
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateNavState);
+        }
+      }, { passive: true });
+
+      homeFab.addEventListener('click', () => {
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      });
+
+      updateNavState();
+    })();
+
+    // 12. Easter egg en consola para curiosos (F12)
     console.log(
       '%c > Sergio Frutos // sergiofrutos.es ',
       'background:#10b981;color:#111827;font-weight:bold;padding:4px 8px;border-radius:4px;font-family:monospace;'
