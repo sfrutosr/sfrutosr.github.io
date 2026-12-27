@@ -2032,6 +2032,19 @@ html, body {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .featured-main {
+    flex-wrap: wrap;
+  }
+
+  .featured-main .highlight-info {
+    flex: 1 1 calc(100% - 57px);
+  }
+
+  .highlight-card-featured .highlight-cta {
+    margin-left: 57px;
+    margin-top: 2px;
+  }
+
   .home-fab {
     top: auto !important;
     bottom: calc(20px + env(safe-area-inset-bottom)) !important;
