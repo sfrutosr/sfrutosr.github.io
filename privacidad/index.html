@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests;">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" id="themeColorMeta" content="#0b0c0e">
+  <title>Privacidad (/privacidad) · Sergio Frutos</title>
+  <meta name="description" content="Política de privacidad de sergiofrutos.es, blog.sergiofrutos.es y mi aplicación privada de Google Cloud para uso estrictamente personal.">
+  <link rel="canonical" href="https://sergiofrutos.es/privacidad/">
+  <link rel="icon" type="image/jpeg" href="../avatar.jpeg">
+  <link rel="apple-touch-icon" href="../avatar.jpeg">
+  <link rel="alternate" type="text/plain" href="https://sergiofrutos.es/llms.txt" title="LLMs.txt">
+
+  <!-- Open Graph / WhatsApp / Mastodon / LinkedIn -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sergiofrutos.es/privacidad/">
+  <meta property="og:title" content="Privacidad · Sergio Frutos">
+  <meta property="og:description" content="Política de privacidad de sergiofrutos.es, blog.sergiofrutos.es y mi aplicación privada de Google Cloud para uso estrictamente personal.">
+  <meta property="og:image" content="https://sergiofrutos.es/og-image.jpeg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- X (Twitter) -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@sfrutosr">
+  <meta name="twitter:title" content="Privacidad · Sergio Frutos">
+  <meta name="twitter:description" content="Política de privacidad de sergiofrutos.es, blog.sergiofrutos.es y mi aplicación privada de Google Cloud para uso estrictamente personal.">
+  <meta name="twitter:image" content="https://sergiofrutos.es/og-image.jpeg">
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-color: #0b0c0e;
+      --mesh-1: rgba(37, 99, 235, 0.14);
+      --mesh-2: rgba(99, 102, 241, 0.10);
+      --mesh-3: rgba(16, 185, 129, 0.06);
+      --mesh-4: rgba(56, 189, 248, 0.045);
+      --text-primary: #ffffff;
+      --text-secondary: rgba(255, 255, 255, 0.86);
+      --text-muted: rgba(255, 255, 255, 0.55);
+      --card-bg: rgba(255, 255, 255, 0.045);
+      --card-bg-hover: rgba(255, 255, 255, 0.075);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-border-top: rgba(255, 255, 255, 0.14);
+      --card-border-hover: rgba(255, 255, 255, 0.18);
+      --card-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      --card-shadow-hover: 0 16px 32px rgba(0, 0, 0, 0.36);
+      --toggle-bg: rgba(255, 255, 255, 0.06);
+      --toggle-hover: rgba(255, 255, 255, 0.12);
+      --chip-bg: rgba(255, 255, 255, 0.055);
+      --chip-border: rgba(255, 255, 255, 0.11);
+      --kbd-bg: rgba(255, 255, 255, 0.11);
+      --kbd-border: rgba(255, 255, 255, 0.22);
+      --accent-link: #7dd3fc;
+      --accent-link-hover: #bae6fd;
+      --badge-bg: rgba(16, 185, 129, 0.14);
+      --badge-text: #34d399;
+      --badge-border: rgba(52, 211, 153, 0.28);
+      --spotlight-color: rgba(255, 255, 255, 0.065);
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    }
+
+    body.light-theme {
+      color-scheme: light;
+      --bg-color: #f8fafc;
+      --mesh-1: rgba(59, 130, 246, 0.10);
+      --mesh-2: rgba(99, 102, 241, 0.08);
+      --mesh-3: rgba(16, 185, 129, 0.05);
+      --mesh-4: rgba(14, 165, 233, 0.04);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --card-bg: rgba(255, 255, 255, 0.78);
+      --card-bg-hover: rgba(255, 255, 255, 0.94);
+      --card-border: rgba(15, 23, 42, 0.09);
+      --card-border-top: rgba(255, 255, 255, 0.96);
+      --card-border-hover: rgba(15, 23, 42, 0.18);
+      --card-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+      --card-shadow-hover: 0 14px 28px rgba(15, 23, 42, 0.10);
+      --toggle-bg: rgba(15, 23, 42, 0.05);
+      --toggle-hover: rgba(15, 23, 42, 0.10);
+      --chip-bg: rgba(15, 23, 42, 0.045);
+      --chip-border: rgba(15, 23, 42, 0.10);
+      --kbd-bg: rgba(15, 23, 42, 0.07);
+      --kbd-border: rgba(15, 23, 42, 0.16);
+      --accent-link: #0284c7;
+      --accent-link-hover: #0369a1;
+      --badge-bg: #ecfdf5;
+      --badge-text: #065f46;
+      --badge-border: #a7f3d0;
+      --spotlight-color: rgba(59, 130, 246, 0.055);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      max-width: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 24px;
+      overflow-x: clip;
+      max-width: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-primary);
+      background-color: var(--bg-color);
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        radial-gradient(80% 60% at 15% 10%, var(--mesh-1) 0%, transparent 65%),
+        radial-gradient(70% 50% at 88% 12%, var(--mesh-2) 0%, transparent 65%),
+        radial-gradient(75% 55% at 52% 88%, var(--mesh-3) 0%, transparent 68%),
+        radial-gradient(55% 45% at 8% 68%, var(--mesh-4) 0%, transparent 65%);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+      opacity: 0.032;
+      transition: opacity 0.35s ease;
+    }
+
+    body.light-theme::after {
+      opacity: 0.025;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid #6366f1;
+      outline-offset: 2px;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 780px;
+    }
+
+    /* Barra superior */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      animation: fadeSlideUp 0.45s ease both;
+    }
+
+    .top-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      border-top-color: var(--card-border-top);
+      background-color: var(--toggle-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+    }
+
+    .back-link:hover {
+      background-color: var(--toggle-hover);
+      color: var(--text-primary);
+      transform: translateY(-1px);
+    }
+
+    .shortcut-hint {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      background-color: var(--kbd-bg);
+      border: 1px solid var(--kbd-border);
+      color: var(--text-secondary);
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      border-top-color: var(--card-border-top);
+      background-color: var(--toggle-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      background-color: var(--toggle-hover);
+      color: var(--text-primary);
+      transform: translateY(-1px);
+    }
+
+    .theme-toggle svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    /* Cabecera */
+    header {
+      margin-bottom: 26px;
+      animation: fadeSlideUp 0.55s ease both;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 4.4vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+    }
+
+    .title-slug {
+      font-family: var(--font-mono);
+      font-size: 0.65em;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .updated-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background-color: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    header p {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 640px;
+    }
+
+    /* Tarjetas de contenido */
+    .policy-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .policy-card {
+      position: relative;
+      overflow: hidden;
+      padding: 22px 24px;
+      border-radius: 20px;
+      background-color: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-top-color: var(--card-border-top);
+      box-shadow: var(--card-shadow);
+      transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .policy-card:nth-child(1) { animation: fadeSlideUp 0.62s ease both; }
+    .policy-card:nth-child(2) { animation: fadeSlideUp 0.70s ease both; }
+    .policy-card:nth-child(3) { animation: fadeSlideUp 0.78s ease both; }
+
+    .policy-card:hover {
+      transform: translateY(-2px);
+      background-color: var(--card-bg-hover);
+      border-color: var(--card-border-hover);
+      box-shadow: var(--card-shadow-hover);
+    }
+
+    @media (hover: hover) {
+      .policy-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        opacity: 0;
+        background: radial-gradient(
+          280px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+          var(--spotlight-color),
+          transparent 70%
+        );
+        transition: opacity 0.28s ease;
+      }
+
+      .policy-card:hover::before {
+        opacity: 1;
+      }
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--card-border);
+      background-color: var(--chip-bg);
+    }
+
+    .card-icon svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .icon-web { color: #34d399; }
+    .icon-cloud { color: #60a5fa; }
+    .icon-contact { color: #a78bfa; }
+
+    body.light-theme .icon-web { color: #059669; }
+    body.light-theme .icon-cloud { color: #2563eb; }
+    body.light-theme .icon-contact { color: #7c3aed; }
+
+    .policy-card h2 {
+      font-size: 1.08rem;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .policy-card p {
+      font-size: 0.94rem;
+      line-height: 1.66;
+      color: var(--text-secondary);
+    }
+
+    .policy-card p + p {
+      margin-top: 12px;
+    }
+
+    .policy-card code {
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background-color: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+      color: var(--text-primary);
+    }
+
+    .policy-link {
+      color: var(--accent-link);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+      transition: color 0.18s ease, text-decoration-color 0.18s ease;
+    }
+
+    .policy-link:hover {
+      color: var(--accent-link-hover);
+      text-decoration-color: currentColor;
+    }
+
+    .pillars-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .pillar-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid var(--badge-border);
+    }
+
+    /* Pie de página técnico */
+    .tech-footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      animation: fadeSlideUp 0.85s ease both;
+    }
+
+    .tech-specs {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .footer-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer-link:hover {
+      color: var(--text-primary);
+    }
+
+    .copy-url-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+      background-color: var(--toggle-bg);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .copy-url-btn:hover {
+      background-color: var(--toggle-hover);
+      color: var(--text-primary);
+      border-color: var(--card-border-hover);
+    }
+
+    .copy-url-btn svg {
+      width: 13px;
+      height: 13px;
+      fill: currentColor;
+    }
+
+    @media (max-width: 720px) {
+      .shortcut-hint {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 20px 16px 28px;
+      }
+      .policy-card {
+        padding: 18px;
+        border-radius: 18px;
+      }
+      .tech-footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)){document.body.classList.add('light-theme');}}catch(e){}})();</script>
+
+  <main class="container">
+    <nav class="top-bar" aria-label="Navegación superior">
+      <div class="top-left">
+        <a class="back-link" href="../" aria-label="Volver a la página principal">← Volver a inicio</a>
+        <span class="shortcut-hint" aria-hidden="true">
+          <span class="kbd">Esc</span> / <span class="kbd">B</span> inicio · <span class="kbd">T</span> tema
+        </span>
+      </div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar tema de color" aria-pressed="false">
+        <svg id="themeIcon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1zm0 15a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1zm9-6a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zM5 12a1 1 0 0 1-1 1H3a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zm13.364-6.364a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zM7.757 16.243a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zm10.607 1.414a1 1 0 0 1-1.414 0l-.707-.707a1 1 0 1 1 1.414-1.414l.707.707a1 1 0 0 1 0 1.414zM7.757 7.757a1 1 0 0 1-1.414 0l-.707-.707A1 1 0 0 1 7.05 5.636l.707.707a1 1 0 0 1 0 1.414zM12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/>
+        </svg>
+        <span id="themeText">Modo claro</span>
+      </button>
+    </nav>
+
+    <header>
+      <div class="header-row">
+        <h1>Privacidad <span class="title-slug">(/privacidad)</span></h1>
+        <span class="updated-badge">Última actualización: 29 de diciembre de 2026</span>
+      </div>
+      <p>Información clara sobre el funcionamiento de esta web personal y de mi aplicación privada en Google Cloud.</p>
+    </header>
+
+    <div class="policy-stack">
+      <section class="policy-card" aria-labelledby="sec-web">
+        <div class="card-head">
+          <div class="card-icon icon-web" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </div>
+          <h2 id="sec-web">Esta web</h2>
+        </div>
+        <p><strong>sergiofrutos.es</strong> y <strong>blog.sergiofrutos.es</strong> son mi web y mi blog personales. No usan cookies, rastreadores, analítica, formularios ni cuentas de usuario, y no recojo datos personales de quienes los visitan. Algunas páginas pueden guardar en tu propio navegador una preferencia local de tema claro u oscuro (o idioma en <code>/pro/</code>); esa preferencia no sale de tu dispositivo.</p>
+        <p>La web está alojada en GitHub Pages. Como cualquier alojamiento, GitHub puede tratar datos técnicos de la conexión, como la dirección IP, en sus registros de servidor, conforme a su propia <a class="policy-link" href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">política de privacidad</a>.</p>
+        <div class="pillars-strip" aria-label="Resumen técnico de privacidad">
+          <span class="pillar-pill">0 cookies</span>
+          <span class="pillar-pill">0 rastreadores</span>
+          <span class="pillar-pill">0 analítica</span>
+          <span class="pillar-pill">0 formularios</span>
+        </div>
+      </section>
+
+      <section class="policy-card" aria-labelledby="sec-google">
+        <div class="card-head">
+          <div class="card-icon icon-cloud" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </div>
+          <h2 id="sec-google">Mi aplicación privada de Google</h2>
+        </div>
+        <p>Uso una aplicación privada en Google Cloud, solo con mi propia cuenta de Google, para que <code>rclone</code>, ejecutándose en mi Mac, copie mi carpeta personal de facturas a mi propio Google Drive y pueda consultarla después con mis herramientas personales.</p>
+        <p>Es una herramienta de uso exclusivamente personal: no ofrezco ningún servicio a terceros, no accedo a datos de otras personas y no vendo ni comparto datos con nadie. Las credenciales de acceso quedan guardadas localmente en mi Mac; no tengo ningún servidor propio que reciba o almacene esos datos. En cualquier momento puedo revocar el acceso desde la configuración de seguridad de mi cuenta de Google y eliminar los archivos directamente en Google Drive.</p>
+      </section>
+
+      <section class="policy-card" aria-labelledby="sec-contacto">
+        <div class="card-head">
+          <div class="card-icon icon-contact" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <h2 id="sec-contacto">Contacto</h2>
+        </div>
+        <p>Puedes contactar conmigo a través de los perfiles enlazados en la <a class="policy-link" href="https://sergiofrutos.es/">página principal</a>.</p>
+      </section>
+    </div>
+
+    <footer class="tech-footer">
+      <span class="tech-specs">HTML/CSS puro · 0 cookies · 0 trackers · <a class="footer-link" href="../">sergiofrutos.es</a> · <a class="footer-link" href="../now/">/now</a> · <a class="footer-link" href="../uses/">/uses</a> · <a class="footer-link" href="../sys/">/sys</a></span>
+      <button class="copy-url-btn" id="copyUrlBtn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+        </svg>
+        <span id="copyUrlText">Copiar URL</span>
+      </button>
+    </footer>
+  </main>
+
+  <script>
+    // 1. Tema oscuro / claro sincronizado con localStorage
+    const toggleBtn = document.getElementById('themeToggle');
+    const themeText = document.getElementById('themeText');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeColorMeta = document.getElementById('themeColorMeta');
+
+    const sunPath = 'M12 3a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1zm0 15a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1zm9-6a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zM5 12a1 1 0 0 1-1 1H3a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zm13.364-6.364a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zM7.757 16.243a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zm10.607 1.414a1 1 0 0 1-1.414 0l-.707-.707a1 1 0 1 1 1.414-1.414l.707.707a1 1 0 0 1 0 1.414zM7.757 7.757a1 1 0 0 1-1.414 0l-.707-.707A1 1 0 0 1 7.05 5.636l.707.707a1 1 0 0 1 0 1.414zM12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z';
+    const moonPath = 'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z';
+
+    function applyTheme(theme) {
+      if (theme === 'light') {
+        document.body.classList.add('light-theme');
+        themeText.textContent = 'Modo oscuro';
+        toggleBtn.setAttribute('aria-pressed', 'true');
+        themeIcon.innerHTML = `<path d="${moonPath}"/>`;
+        if (themeColorMeta) themeColorMeta.content = '#f8fafc';
+      } else {
+        document.body.classList.remove('light-theme');
+        themeText.textContent = 'Modo claro';
+        toggleBtn.setAttribute('aria-pressed', 'false');
+        themeIcon.innerHTML = `<path d="${sunPath}"/>`;
+        if (themeColorMeta) themeColorMeta.content = '#0b0c0e';
+      }
+    }
+
+    let savedTheme = 'dark';
+    try {
+      const stored = localStorage.getItem('theme');
+      savedTheme = stored || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    } catch {
+      savedTheme = document.body.classList.contains('light-theme') ? 'light' : 'dark';
+    }
+    applyTheme(savedTheme);
+
+    function toggleTheme() {
+      const nextTheme = document.body.classList.contains('light-theme') ? 'dark' : 'light';
+      try { localStorage.setItem('theme', nextTheme); } catch {}
+      applyTheme(nextTheme);
+    }
+
+    toggleBtn.addEventListener('click', toggleTheme);
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'theme') {
+        applyTheme(e.newValue || 'dark');
+      }
+    });
+
+    // 2. Atajos de teclado (T tema, Esc / B volver a inicio)
+    document.addEventListener('keydown', (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || document.activeElement?.isContentEditable) return;
+      const key = (e.key || '').toLowerCase();
+      if (key === 't') {
+        e.preventDefault();
+        toggleTheme();
+      } else if (key === 'escape' || key === 'b') {
+        e.preventDefault();
+        window.location.href = '../';
+      }
+    });
+
+    // 3. Copiar URL
+    const copyUrlBtn = document.getElementById('copyUrlBtn');
+    const copyUrlText = document.getElementById('copyUrlText');
+    let copyTimer = null;
+
+    copyUrlBtn.addEventListener('click', async () => {
+      const url = 'https://sergiofrutos.es/privacidad/';
+      let ok = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(url);
+          ok = true;
+        }
+      } catch {}
+      if (!ok) {
+        const helper = document.createElement('textarea');
+        helper.value = url;
+        helper.setAttribute('readonly', '');
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        document.body.appendChild(helper);
+        helper.select();
+        try { ok = document.execCommand('copy'); } catch {}
+        document.body.removeChild(helper);
+      }
+      if (ok) {
+        copyUrlText.textContent = '¡URL copiada!';
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => { copyUrlText.textContent = 'Copiar URL'; }, 2000);
+      }
+    });
+
+    // 4. Spotlight direccional en tarjetas
+    if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+      document.querySelectorAll('.policy-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
