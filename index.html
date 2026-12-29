@@ -139,6 +139,8 @@
 
     html {
       scroll-behavior: smooth;
+      overflow-x: clip;
+      max-width: 100%;
     }
 
     body {
@@ -147,6 +149,8 @@
       align-items: center;
       justify-content: center;
       padding: 32px 24px;
+      overflow-x: clip;
+      max-width: 100%;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: var(--text-primary);
       background-color: var(--bg-color);
@@ -281,6 +285,8 @@
       border-color: transparent;
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .floating-nav .cmd-trigger:hover,
@@ -528,12 +534,14 @@
 
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
     }
 
     .highlight-card {
       flex: 1;
+      min-width: 0;
+      max-width: 100%;
       display: flex;
       align-items: center;
       gap: 15px;
@@ -866,7 +874,7 @@
     .mid-columns {
       margin-top: 26px;
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
       animation: fadeSlideUp 0.72s ease both;
     }
@@ -874,10 +882,13 @@
     .mid-col {
       display: flex;
       flex-direction: column;
+      min-width: 0;
     }
 
     .now-card {
       flex: 1;
+      min-width: 0;
+      max-width: 100%;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -1107,11 +1118,13 @@
 
     .referral-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
     }
 
     .referral-card {
+      min-width: 0;
+      max-width: 100%;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -1252,11 +1265,13 @@
 
     .blog-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
     }
 
     .blog-card {
+      min-width: 0;
+      max-width: 100%;
       display: flex;
       flex-direction: column;
       gap: 7px;
@@ -1841,14 +1856,14 @@
         right: 16px;
       }
       .mid-columns {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 14px;
       }
     }
 
     @media (max-width: 720px) {
       .blog-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 12px;
       }
     }
@@ -1856,18 +1871,27 @@
     @media (max-width: 640px) {
       .projects-grid,
       .referral-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 14px;
       }
       .featured-main {
         flex-wrap: wrap;
       }
+      .featured-main .highlight-info {
+        flex: 1 1 calc(100% - 57px);
+      }
       .highlight-card-featured .highlight-cta {
-        margin-left: 46px;
-        margin-top: -6px;
+        margin-left: 57px;
+        margin-top: 2px;
       }
       .featured-latest {
         gap: 8px;
+      }
+      .home-fab {
+        top: auto;
+        bottom: calc(20px + env(safe-area-inset-bottom));
+        right: 16px;
+        left: auto;
       }
     }
 
@@ -2002,56 +2026,6 @@
         padding: 0;
       }
     }
-    /* Fix móvil: evitar desbordamiento horizontal y reubicar botón home */
-html, body {
-  overflow-x: clip;
-  max-width: 100%;
-}
-
-.projects-grid,
-.referral-grid,
-.mid-columns {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.blog-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.highlight-card,
-.referral-card {
-  min-width: 0;
-  max-width: 100%;
-}
-
-@media (max-width: 640px) {
-  .projects-grid,
-  .referral-grid,
-  .blog-grid,
-  .mid-columns {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .featured-main {
-    flex-wrap: wrap;
-  }
-
-  .featured-main .highlight-info {
-    flex: 1 1 calc(100% - 57px);
-  }
-
-  .highlight-card-featured .highlight-cta {
-    margin-left: 57px;
-    margin-top: 2px;
-  }
-
-  .home-fab {
-    top: auto !important;
-    bottom: calc(20px + env(safe-area-inset-bottom)) !important;
-    right: 16px !important;
-    left: auto !important;
-  }
-}
   </style>
 </head>
 <body>
