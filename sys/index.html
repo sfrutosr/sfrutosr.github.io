@@ -338,6 +338,48 @@
       fill: currentColor;
     }
 
+    .crt-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      border-top-color: var(--card-border-top);
+      background-color: var(--toggle-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .crt-toggle:hover {
+      background-color: var(--toggle-hover);
+      color: var(--text-primary);
+      transform: translateY(-1px);
+    }
+
+    .crt-toggle.is-active {
+      background-color: var(--badge-bg);
+      border-color: var(--badge-border);
+      color: var(--badge-text);
+    }
+
+    .crt-toggle svg {
+      width: 13px;
+      height: 13px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .crt-label-short {
+      display: none;
+    }
+
     /* Cabecera HUD */
     header {
       margin-bottom: 24px;
@@ -407,11 +449,15 @@
       max-width: 700px;
     }
 
-    /* Cuadrícula de telemetría (2x2) */
+    /* Cuadrícula de telemetría (2x2 + módulo ancho 05) */
     .sys-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 18px;
+    }
+
+    .sys-card-wide {
+      grid-column: 1 / -1;
     }
 
     .sys-card {
@@ -439,6 +485,7 @@
     .sys-card:nth-child(2) { animation: fadeSlideUp 0.68s ease both; }
     .sys-card:nth-child(3) { animation: fadeSlideUp 0.76s ease both; }
     .sys-card:nth-child(4) { animation: fadeSlideUp 0.84s ease both; }
+    .sys-card:nth-child(5) { animation: fadeSlideUp 0.90s ease both; }
 
     .sys-card:hover {
       transform: translateY(-2px);
@@ -526,6 +573,11 @@
     .icon-privacy {
       background: linear-gradient(135deg, #10b981 0%, #059669 100%);
       box-shadow: 0 4px 12px rgba(16, 185, 129, 0.24);
+    }
+
+    .icon-fingerprint {
+      background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+      box-shadow: 0 4px 12px rgba(139, 92, 246, 0.26);
     }
 
     .sys-card-title {
@@ -708,41 +760,486 @@
       white-space: nowrap;
     }
 
-    /* Visualizador en vivo de FPS / Hz */
-    .fps-hud {
+    /* Osciloscopio de frame time / FPS en tiempo real */
+    .fps-scope-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .fps-scope-box {
+      position: relative;
+      width: 100%;
+      border-radius: 10px;
+      background-color: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+      padding: 4px 6px;
+      overflow: hidden;
+    }
+
+    .fps-scope {
+      display: block;
+      width: 100%;
+      height: 46px;
+    }
+
+    .fps-scope-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+    }
+
+    /* Botones compactos en tarjetas (Benchmark CPU y Huella SHA-256) */
+    .mini-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+      border-top-color: var(--card-border-top);
+      background-color: var(--toggle-bg);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .mini-action-btn:hover:not(:disabled) {
+      background-color: var(--toggle-hover);
+      color: var(--text-primary);
+      border-color: var(--card-border-hover);
+      transform: translateY(-1px);
+    }
+
+    .mini-action-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .mini-action-btn svg {
+      width: 12px;
+      height: 12px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .bench-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .bench-result {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .bench-result[hidden] {
+      display: none;
+    }
+
+    .bench-score-strong {
+      color: var(--badge-text);
+      font-weight: 700;
+    }
+
+    /* Módulo 05 · Huella Digital Educativa (SHA-256) */
+    .fp-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .fp-hash-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background-color: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+    }
+
+    .fp-hash-code {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      word-break: break-all;
+      flex: 1;
+      min-width: 0;
+      letter-spacing: 0.01em;
+    }
+
+    .fp-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .fp-note-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .fps-meter {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 3px;
-      height: 22px;
-      padding: 3px 6px;
-      border-radius: 8px;
+    .fp-note {
+      font-size: 0.81rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .fp-params-panel {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--card-border);
+    }
+
+    .fp-params-panel[hidden] {
+      display: none;
+    }
+
+    .fp-param-item {
+      padding: 8px 10px;
+      border-radius: 10px;
       background-color: var(--chip-bg);
       border: 1px solid var(--chip-border);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .fp-param-k {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .fp-param-v {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      overflow-wrap: anywhere;
+    }
+
+    /* Consola interactiva discreta al final de /sys/ */
+    .term-shell {
+      margin-top: 18px;
+      border-radius: 18px;
+      background-color: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-top-color: var(--card-border-top);
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      animation: fadeSlideUp 0.92s ease both;
+      transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .term-shell:focus-within {
+      border-color: var(--card-border-hover);
+      box-shadow: var(--card-shadow-hover);
+    }
+
+    .term-output {
+      padding: 14px 18px 8px;
+      border-bottom: 1px dashed var(--card-border);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      max-height: 310px;
+      overflow-y: auto;
+      overflow-x: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .term-output[hidden] {
+      display: none;
+    }
+
+    .term-entry {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .term-cmd-echo {
+      color: var(--text-muted);
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .term-cmd-echo span {
+      color: var(--badge-text);
+    }
+
+    .term-pre {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      line-height: 1.48;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--text-secondary);
+    }
+
+    .term-neofetch {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .term-ascii {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      line-height: 1.3;
+      color: var(--badge-text);
+      white-space: pre;
       flex-shrink: 0;
     }
 
-    .fps-bar {
-      width: 3px;
-      height: 20%;
-      border-radius: 2px;
-      background-color: #10b981;
-      opacity: 0.85;
-      transition: height 0.2s ease, background-color 0.2s ease;
+    .term-neo-info {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      color: var(--text-secondary);
+      min-width: 0;
+      flex: 1;
     }
 
-    .fps-bar.is-mid {
-      background-color: #f59e0b;
+    .term-prompt-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      min-width: 0;
     }
 
-    .fps-bar.is-low {
-      background-color: #ef4444;
+    .term-prompt-label {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--badge-text);
+      white-space: nowrap;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .term-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.4;
+      caret-color: var(--badge-text);
+    }
+
+    .term-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .term-submit {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background-color: var(--kbd-bg);
+      border: 1px solid var(--kbd-border);
+      color: var(--text-secondary);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .term-submit:hover {
+      background-color: var(--toggle-hover);
+      color: var(--text-primary);
+      border-color: var(--card-border-hover);
+    }
+
+    /* ============================================================
+       Modo Terminal / CRT retro (.crt-mode)
+       ============================================================ */
+    body.crt-mode {
+      color-scheme: dark;
+      --bg-color: #030905;
+      --mesh-1: rgba(16, 185, 129, 0.08);
+      --mesh-2: rgba(51, 255, 102, 0.04);
+      --mesh-3: rgba(245, 158, 11, 0.04);
+      --mesh-4: rgba(16, 185, 129, 0.03);
+      --text-primary: #39ff75;
+      --text-secondary: rgba(57, 255, 117, 0.84);
+      --text-muted: rgba(57, 255, 117, 0.56);
+      --card-bg: rgba(4, 15, 8, 0.88);
+      --card-bg-hover: rgba(7, 24, 13, 0.94);
+      --card-border: rgba(57, 255, 117, 0.28);
+      --card-border-top: rgba(57, 255, 117, 0.48);
+      --card-border-hover: rgba(57, 255, 117, 0.62);
+      --card-shadow: 0 0 18px rgba(16, 185, 129, 0.10), inset 0 0 16px rgba(57, 255, 117, 0.03);
+      --card-shadow-hover: 0 0 24px rgba(57, 255, 117, 0.16), inset 0 0 18px rgba(57, 255, 117, 0.05);
+      --badge-bg: rgba(57, 255, 117, 0.12);
+      --badge-text: #4dff88;
+      --badge-border: rgba(57, 255, 117, 0.42);
+      --project-badge-bg: rgba(255, 176, 0, 0.12);
+      --project-badge-text: #ffb000;
+      --project-badge-border: rgba(255, 176, 0, 0.40);
+      --amber-bg: rgba(255, 176, 0, 0.14);
+      --amber-text: #ffb000;
+      --amber-border: rgba(255, 176, 0, 0.44);
+      --sky-bg: rgba(57, 255, 117, 0.10);
+      --sky-text: #39ff75;
+      --sky-border: rgba(57, 255, 117, 0.34);
+      --bar-track: rgba(57, 255, 117, 0.12);
+      --bar-empty: rgba(57, 255, 117, 0.12);
+      --toggle-bg: rgba(4, 18, 9, 0.85);
+      --toggle-hover: rgba(12, 38, 20, 0.92);
+      --chip-bg: rgba(57, 255, 117, 0.06);
+      --chip-border: rgba(57, 255, 117, 0.26);
+      --kbd-bg: rgba(57, 255, 117, 0.10);
+      --kbd-border: rgba(57, 255, 117, 0.36);
+      --palette-backdrop: rgba(1, 5, 2, 0.78);
+      --palette-surface: rgba(4, 15, 8, 0.96);
+      --palette-item-active: rgba(57, 255, 117, 0.12);
+      --palette-shadow: 0 0 36px rgba(57, 255, 117, 0.18);
+      --spotlight-color: rgba(57, 255, 117, 0.08);
+      font-family: var(--font-mono);
+    }
+
+    body.crt-mode::before {
+      background-image: radial-gradient(ellipse at 50% 45%, rgba(16, 185, 129, 0.09) 0%, rgba(0, 0, 0, 0.65) 100%);
+    }
+
+    body.crt-mode::after {
+      z-index: 900;
+      opacity: 1;
+      background-image: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.22) 0px,
+        rgba(0, 0, 0, 0.22) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      background-size: auto;
+    }
+
+    body.crt-mode .sys-card,
+    body.crt-mode .term-shell,
+    body.crt-mode .cmd-modal,
+    body.crt-mode .timing-box,
+    body.crt-mode .fp-hash-bar,
+    body.crt-mode .fp-param-item,
+    body.crt-mode .fps-scope-box {
+      border-radius: 6px;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    body.crt-mode .back-link,
+    body.crt-mode .cmd-trigger,
+    body.crt-mode .crt-toggle,
+    body.crt-mode .theme-toggle,
+    body.crt-mode .copy-report-btn,
+    body.crt-mode .mini-action-btn,
+    body.crt-mode .status-pill,
+    body.crt-mode .live-badge {
+      border-radius: 5px;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    body.crt-mode header h1,
+    body.crt-mode .metric-value,
+    body.crt-mode .timing-val,
+    body.crt-mode .fp-hash-code {
+      text-shadow: 0 0 8px rgba(57, 255, 117, 0.35);
+    }
+
+    body.crt-mode .sys-icon {
+      background: rgba(57, 255, 117, 0.12);
+      border: 1px solid rgba(57, 255, 117, 0.42);
+      box-shadow: 0 0 10px rgba(57, 255, 117, 0.14);
+      border-radius: 5px;
+    }
+
+    body.crt-mode .sys-icon svg {
+      fill: #39ff75;
+    }
+
+    body.crt-mode .htop-fill,
+    body.crt-mode .htop-core-seg.is-active,
+    body.crt-mode .wf-load {
+      background: #39ff75;
+    }
+
+    body.crt-mode .wf-ttfb,
+    body.crt-mode .dot-ttfb {
+      background-color: #ffb000;
+    }
+
+    body.crt-mode .wf-dom,
+    body.crt-mode .dot-dom {
+      background-color: #7dff9f;
+    }
+
+    body.crt-mode .live-dot,
+    body.crt-mode .toast-dot,
+    body.crt-mode .dot-load {
+      background-color: #39ff75;
+    }
+
+    body.crt-mode .sys-card-num,
+    body.crt-mode .title-slug,
+    body.crt-mode .term-cmd-echo span,
+    body.crt-mode .bench-score-strong {
+      color: #ffb000;
     }
 
     /* Chips compactos de capacidades */
@@ -1206,7 +1703,10 @@
 
     @media (max-width: 820px) {
       .sys-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .fp-params-panel {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .shortcut-hint {
         display: none;
@@ -1214,22 +1714,64 @@
     }
 
     @media (max-width: 560px) {
+      body {
+        padding: 20px 14px;
+      }
       .top-bar {
         flex-wrap: wrap;
         gap: 8px;
       }
+      .top-actions {
+        gap: 6px;
+        flex-wrap: wrap;
+      }
       .back-link,
       .cmd-trigger,
+      .crt-toggle,
       .theme-toggle {
-        padding: 6px 10px;
-        font-size: 0.72rem;
+        padding: 6px 9px;
+        font-size: 0.7rem;
+      }
+      .crt-label-full {
+        display: none;
+      }
+      .crt-label-short {
+        display: inline;
       }
       .sys-card {
-        padding: 18px;
+        padding: 16px;
         border-radius: 18px;
       }
       .timing-grid {
         grid-template-columns: 1fr;
+      }
+      .fp-params-panel {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .fp-hash-bar {
+        padding: 10px 12px;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .fp-actions {
+        justify-content: flex-end;
+      }
+      .fp-hash-code {
+        font-size: 0.74rem;
+      }
+      .term-prompt-form {
+        padding: 10px 12px;
+        gap: 6px;
+      }
+      .term-prompt-label {
+        font-size: 0.7rem;
+      }
+      .term-input {
+        font-size: 16px;
+      }
+      .term-neofetch {
+        flex-direction: column;
+        gap: 10px;
       }
       .cmd-backdrop {
         padding: 16px 12px 20px;
@@ -1320,6 +1862,14 @@
           <span class="cmd-trigger-mobile">Buscar</span>
         </button>
 
+        <button class="crt-toggle" id="crtToggle" type="button" aria-pressed="false" title="Alternar modo Terminal / CRT retro">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v12h16V6H4zm2.7 3.3l3.3 2.7-3.3 2.7-1.2-1.5L7 12l-1.5-1.2 1.2-1.5zM11 14h6v2h-6v-2z"/>
+          </svg>
+          <span class="crt-label-full" id="crtTextFull">Modo Terminal</span>
+          <span class="crt-label-short" id="crtTextShort">CRT</span>
+        </button>
+
         <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">
           <svg id="themeIcon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 3a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1zm0 15a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1zm9-6a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zM5 12a1 1 0 0 1-1 1H3a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zm13.364-6.364a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zM7.757 16.243a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zm10.607 1.414a1 1 0 0 1-1.414 0l-.707-.707a1 1 0 1 1 1.414-1.414l.707.707a1 1 0 0 1 0 1.414zM7.757 7.757a1 1 0 0 1-1.414 0l-.707-.707A1 1 0 0 1 7.05 5.636l.707.707a1 1 0 0 1 0 1.414zM12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/>
@@ -1403,6 +1953,28 @@
               <span class="htop-tag" id="batteryTag"></span>
             </div>
           </div>
+
+          <div class="metric-row">
+            <div class="bench-head">
+              <span class="metric-label">Mini-Benchmark CPU (local)</span>
+              <button class="mini-action-btn" id="cpuBenchBtn" type="button" aria-label="Ejecutar test de rendimiento CPU durante 1 segundo">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+                <span id="cpuBenchBtnText">Ejecutar test CPU (1 s)</span>
+              </button>
+            </div>
+            <div class="htop-bar-wrap" id="cpuBenchBarWrap" hidden>
+              <div class="htop-bar" aria-hidden="true">
+                <div class="htop-fill is-sky" id="cpuBenchFill" style="width: 0%;"></div>
+              </div>
+              <span class="htop-tag" id="cpuBenchPct">0 %</span>
+            </div>
+            <div class="bench-result" id="cpuBenchResult" hidden>
+              <span class="bench-score-strong" id="cpuBenchScore">--</span>
+              <span class="htop-tag" id="cpuBenchMeta">--</span>
+            </div>
+          </div>
         </div>
       </article>
 
@@ -1429,9 +2001,25 @@
               <span class="metric-label">Tasa de refresco real (rAF)</span>
               <span class="metric-value" id="fpsValue">Midiendo...</span>
             </div>
-            <div class="fps-hud">
-              <span class="htop-tag" id="fpsTierSub">Ventana móvil de 1 s en vivo</span>
-              <div class="fps-meter" id="fpsMeter" aria-hidden="true"></div>
+            <div class="fps-scope-wrap">
+              <div class="fps-scope-box">
+                <canvas class="fps-scope" id="fpsScope" width="380" height="46" aria-hidden="true"></canvas>
+              </div>
+              <div class="fps-scope-meta">
+                <span id="fpsTierSub">Osciloscopio frame time (60 frames)</span>
+                <span id="fpsDeltaStats">-- ms</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="metric-row">
+            <div class="metric-top">
+              <span class="metric-label">GPU / WebGL</span>
+              <span class="metric-value" id="gpuValue">Detectando...</span>
+            </div>
+            <div class="metric-sub">
+              <span id="gpuVendorSub">Vendor: --</span>
+              <span id="webglVersionSub">WebGL --</span>
             </div>
           </div>
 
@@ -1584,6 +2172,67 @@
           </div>
         </div>
       </article>
+
+      <!-- 05 · Huella Digital Educativa (Local) -->
+      <article class="sys-card sys-card-wide">
+        <div class="sys-card-head">
+          <div class="sys-card-title-wrap">
+            <div class="sys-icon icon-fingerprint" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2a9 9 0 0 0-8.48 6h2.14A7 7 0 0 1 19 11v2a5 5 0 0 1-5 5h-1v2h1a7 7 0 0 0 7-7v-2a9 9 0 0 0-9-9zm0 4a5 5 0 0 0-5 5v2c0 2.76 1.79 5.1 4.28 5.93l.64-1.89A4.24 4.24 0 0 1 9 13v-2a3 3 0 0 1 6 0v2a1 1 0 0 1-2 0v-2h-2v2a3 3 0 0 0 6 0v-2a5 5 0 0 0-5-5zm-8.95 5A9.04 9.04 0 0 0 3 13a8.99 8.99 0 0 0 5.5 8.29l.77-1.85A7 7 0 0 1 5 13c0-.69.1-1.36.28-2H3.05z"/>
+              </svg>
+            </div>
+            <h2 class="sys-card-title"><span class="sys-card-num">05 ·</span>Huella Digital Educativa (Local)</h2>
+          </div>
+          <span class="status-pill">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span id="fpPill">SHA-256</span>
+          </span>
+        </div>
+
+        <div class="fp-layout">
+          <div class="fp-hash-bar">
+            <code class="fp-hash-code" id="fpHashText">Calculando SHA-256 en RAM...</code>
+            <div class="fp-actions">
+              <button class="mini-action-btn" id="fpExpandBtn" type="button" aria-expanded="false">Ver completo</button>
+              <button class="mini-action-btn" id="fpCopyBtn" type="button" aria-label="Copiar hash SHA-256 completo">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+                </svg>
+                <span>Copiar</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="fp-note-row">
+            <p class="fp-note">Calculado en tu RAM para demostrar cómo funciona el fingerprinting sin cookies. No se envía ni se guarda en ningún sitio.</p>
+            <button class="mini-action-btn" id="fpParamsBtn" type="button" aria-expanded="false" aria-controls="fpParamsPanel">
+              Ver parámetros del hash
+            </button>
+          </div>
+
+          <div class="fp-params-panel" id="fpParamsPanel" hidden></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Consola interactiva local (Easter egg) -->
+    <section class="term-shell" aria-label="Consola interactiva local">
+      <div class="term-output" id="termOutput" role="log" aria-live="polite" hidden></div>
+      <form class="term-prompt-form" id="termForm" autocomplete="off">
+        <label class="term-prompt-label" for="termInput">guest@sergiofrutos:~$</label>
+        <input
+          class="term-input"
+          id="termInput"
+          type="text"
+          spellcheck="false"
+          autocapitalize="none"
+          autocomplete="off"
+          placeholder="help · neofetch · whoami · clear"
+          aria-label="Comando de terminal local"
+        >
+        <button class="term-submit" type="submit" aria-label="Ejecutar comando">↵</button>
+      </form>
     </section>
 
     <!-- Pie de página técnico -->
@@ -1649,8 +2298,13 @@
       platform: 'Desconocida',
       engine: 'Desconocido',
       battery: 'API restringida por navegador',
+      cpuBenchmark: null,
       fps: null,
       fpsLabel: 'Midiendo...',
+      gpuRenderer: 'Detectando...',
+      gpuVendor: 'No expuesto',
+      webglVersion: 'No disponible',
+      gpuSummary: 'Detectando...',
       viewport: '--',
       physical: '--',
       dprLabel: '--',
@@ -1667,18 +2321,35 @@
       localStorageText: '0 keys',
       sessionStorageText: '0 keys',
       trackers: '0 trackers externos',
-      secureContext: '--'
+      secureContext: '--',
+      fingerprintHash: null,
+      fingerprintShort: null,
+      fingerprintParams: null
     };
 
-    // 1. Selector de tema Oscuro / Claro (sincronizado mediante clave 'theme')
+    // 1. Selector de tema Oscuro / Claro (sincronizado mediante clave 'theme') + Modo Terminal / CRT
     const mainEl = document.querySelector('main');
     const toggleBtn = document.getElementById('themeToggle');
     const themeText = document.getElementById('themeText');
     const themeIcon = document.getElementById('themeIcon');
+    const crtToggleBtn = document.getElementById('crtToggle');
+    const crtTextFull = document.getElementById('crtTextFull');
+    const crtTextShort = document.getElementById('crtTextShort');
     const themeColorMeta = document.getElementById('themeColorMeta');
 
     const sunPath = 'M12 3a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1zm0 15a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1zm9-6a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zM5 12a1 1 0 0 1-1 1H3a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1zm13.364-6.364a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zM7.757 16.243a1 1 0 0 1 0 1.414l-.707.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zm10.607 1.414a1 1 0 0 1-1.414 0l-.707-.707a1 1 0 1 1 1.414-1.414l.707.707a1 1 0 0 1 0 1.414zM7.757 7.757a1 1 0 0 1-1.414 0l-.707-.707A1 1 0 0 1 7.05 5.636l.707.707a1 1 0 0 1 0 1.414zM12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z';
     const moonPath = 'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z';
+
+    function syncThemeColorMeta() {
+      if (!themeColorMeta) return;
+      if (document.body.classList.contains('crt-mode')) {
+        themeColorMeta.content = '#030905';
+      } else if (document.body.classList.contains('light-theme')) {
+        themeColorMeta.content = '#f8fafc';
+      } else {
+        themeColorMeta.content = '#0b0c0e';
+      }
+    }
 
     function applyTheme(theme) {
       if (theme === 'light') {
@@ -1686,14 +2357,32 @@
         themeText.textContent = 'Modo oscuro';
         toggleBtn.setAttribute('aria-pressed', 'true');
         themeIcon.innerHTML = `<path d="${moonPath}"/>`;
-        if (themeColorMeta) themeColorMeta.content = '#f8fafc';
       } else {
         document.body.classList.remove('light-theme');
         themeText.textContent = 'Modo claro';
         toggleBtn.setAttribute('aria-pressed', 'false');
         themeIcon.innerHTML = `<path d="${sunPath}"/>`;
-        if (themeColorMeta) themeColorMeta.content = '#0b0c0e';
       }
+      syncThemeColorMeta();
+    }
+
+    function setCrtMode(enabled, notify = false) {
+      document.body.classList.toggle('crt-mode', enabled);
+      crtToggleBtn.classList.toggle('is-active', enabled);
+      crtToggleBtn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+      crtTextFull.textContent = enabled ? 'Salir CRT' : 'Modo Terminal';
+      crtTextShort.textContent = enabled ? 'Salir' : 'CRT';
+      syncThemeColorMeta();
+      if (typeof window.__redrawFpsScope === 'function') {
+        window.__redrawFpsScope();
+      }
+      if (notify) {
+        showToast(enabled ? 'Modo Terminal / CRT activado' : 'Modo Terminal / CRT desactivado');
+      }
+    }
+
+    function toggleCrtMode(notify = false) {
+      setCrtMode(!document.body.classList.contains('crt-mode'), notify);
     }
 
     let savedTheme = 'dark';
@@ -1706,6 +2395,9 @@
     applyTheme(savedTheme);
 
     function toggleTheme(notify = false) {
+      if (document.body.classList.contains('crt-mode')) {
+        setCrtMode(false, false);
+      }
       const nextTheme = document.body.classList.contains('light-theme') ? 'dark' : 'light';
       try {
         localStorage.setItem('theme', nextTheme);
@@ -1714,12 +2406,16 @@
       }
       applyTheme(nextTheme);
       auditPrivacy();
+      if (typeof window.__redrawFpsScope === 'function') {
+        window.__redrawFpsScope();
+      }
       if (notify) {
         showToast(nextTheme === 'light' ? 'Modo claro activado' : 'Modo oscuro activado');
       }
     }
 
     toggleBtn.addEventListener('click', () => toggleTheme(false));
+    crtToggleBtn.addEventListener('click', () => toggleCrtMode(true));
 
     // 2. Toast y copia al portapapeles
     const toastEl = document.getElementById('toast');
@@ -1906,28 +2602,324 @@
       }
     }
 
-    // 4. Módulo 02 · Pantalla & Gráficos (En vivo)
+    // 3b. Mini-Benchmark de CPU bajo demanda (~700 ms en bloques sin bloquear la UI)
+    const cpuBenchBtn = document.getElementById('cpuBenchBtn');
+    const cpuBenchBtnText = document.getElementById('cpuBenchBtnText');
+    const cpuBenchBarWrap = document.getElementById('cpuBenchBarWrap');
+    const cpuBenchFill = document.getElementById('cpuBenchFill');
+    const cpuBenchPct = document.getElementById('cpuBenchPct');
+    const cpuBenchResult = document.getElementById('cpuBenchResult');
+    const cpuBenchScore = document.getElementById('cpuBenchScore');
+    const cpuBenchMeta = document.getElementById('cpuBenchMeta');
+    let benchRunning = false;
+
+    function runCpuBenchmark() {
+      if (benchRunning) return;
+      benchRunning = true;
+
+      cpuBenchBtn.disabled = true;
+      cpuBenchBtnText.textContent = 'Ejecutando...';
+      cpuBenchBarWrap.hidden = false;
+      cpuBenchResult.hidden = true;
+      cpuBenchFill.style.width = '0%';
+      cpuBenchPct.textContent = '0 %';
+
+      const TARGET_COMPUTE_MS = 700;
+      const SLICE_MS = 45;
+      let totalComputeMs = 0;
+      let totalOps = 0;
+      let primesFound = 0;
+      let candidate = 3;
+      let sink = 0;
+
+      function isPrime(n) {
+        const limit = Math.sqrt(n) | 0;
+        for (let d = 3; d <= limit; d += 2) {
+          if (n % d === 0) return false;
+        }
+        return true;
+      }
+
+      function runSlice() {
+        const sliceStart = performance.now();
+        while (performance.now() - sliceStart < SLICE_MS && totalComputeMs + (performance.now() - sliceStart) < TARGET_COMPUTE_MS) {
+          for (let i = 0; i < 600; i++) {
+            if (isPrime(candidate)) primesFound++;
+            candidate += 2;
+            // Operación aritmética adicional para evitar optimización muerta
+            sink += Math.imul(candidate, 2654435761) >>> 16;
+            totalOps += 10;
+          }
+        }
+        totalComputeMs += performance.now() - sliceStart;
+
+        const progress = Math.min(100, Math.round((totalComputeMs / TARGET_COMPUTE_MS) * 100));
+        cpuBenchFill.style.width = `${progress}%`;
+        cpuBenchPct.textContent = `${progress} %`;
+
+        if (totalComputeMs < TARGET_COMPUTE_MS) {
+          setTimeout(runSlice, 0);
+        } else {
+          // Evitar que el motor descarte el acumulador
+          if (sink === -1) console.log(sink);
+
+          const opsPerMs = Math.round(totalOps / Math.max(1, totalComputeMs));
+          const score = Math.round(opsPerMs / 10);
+          const formattedOps = opsPerMs.toLocaleString('es-ES');
+          const formattedScore = score.toLocaleString('es-ES');
+          const formattedPrimes = primesFound.toLocaleString('es-ES');
+          const msRounded = Math.round(totalComputeMs);
+
+          telemetry.cpuBenchmark = `${formattedScore} pts (${formattedOps} ops/ms · ${formattedPrimes} primos en ${msRounded} ms)`;
+
+          cpuBenchScore.textContent = `Score: ${formattedScore} pts · ${formattedOps} ops/ms`;
+          cpuBenchMeta.textContent = `${formattedPrimes} primos · ${msRounded} ms`;
+          cpuBenchResult.hidden = false;
+
+          const scalePct = Math.min(100, Math.max(15, Math.round((opsPerMs / 65000) * 100)));
+          cpuBenchFill.style.width = `${scalePct}%`;
+          cpuBenchPct.textContent = `${formattedScore} pts`;
+
+          cpuBenchBtn.disabled = false;
+          cpuBenchBtnText.textContent = 'Repetir test (1 s)';
+          benchRunning = false;
+          showToast(`Benchmark CPU completado: ${formattedScore} pts (${formattedOps} ops/ms)`);
+        }
+      }
+
+      setTimeout(runSlice, 20);
+    }
+
+    cpuBenchBtn.addEventListener('click', runCpuBenchmark);
+
+    // 4. Módulo 02 · Pantalla & Gráficos (En vivo: Osciloscopio <canvas> + GPU WebGL)
+    function detectWebGLGpu() {
+      const gpuValue = document.getElementById('gpuValue');
+      const gpuVendorSub = document.getElementById('gpuVendorSub');
+      const webglVersionSub = document.getElementById('webglVersionSub');
+
+      let canvas = null;
+      let gl = null;
+      let version = 'No disponible';
+
+      try {
+        canvas = document.createElement('canvas');
+        gl = canvas.getContext('webgl2');
+        if (gl) {
+          version = 'WebGL 2.0';
+        } else {
+          gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+          if (gl) version = 'WebGL 1.0';
+        }
+
+        if (!gl) {
+          telemetry.gpuRenderer = 'WebGL no disponible';
+          telemetry.gpuVendor = 'No expuesto';
+          telemetry.webglVersion = version;
+          telemetry.gpuSummary = 'WebGL no disponible';
+          gpuValue.textContent = telemetry.gpuRenderer;
+          gpuValue.classList.add('is-muted');
+          gpuVendorSub.textContent = 'Vendor: no disponible';
+          webglVersionSub.textContent = version;
+          return;
+        }
+
+        let renderer = '';
+        let vendor = '';
+        let unmasked = false;
+        const debugExt = gl.getExtension('WEBGL_debug_renderer_info');
+
+        if (debugExt) {
+          renderer = gl.getParameter(debugExt.UNMASKED_RENDERER_WEBGL) || '';
+          vendor = gl.getParameter(debugExt.UNMASKED_VENDOR_WEBGL) || '';
+          if (renderer) unmasked = true;
+        }
+
+        if (!renderer) {
+          renderer = gl.getParameter(gl.RENDERER) || '';
+        }
+        if (!vendor) {
+          vendor = gl.getParameter(gl.VENDOR) || '';
+        }
+
+        const isGeneric = !unmasked && (!renderer || /^(webkit webgl|mozilla|webgl)$/i.test(renderer.trim()));
+        const cleanRenderer = isGeneric ? 'Enmascarada por privacidad' : renderer.trim();
+        const cleanVendor = vendor ? vendor.trim() : 'Enmascarado por privacidad';
+
+        telemetry.gpuRenderer = cleanRenderer;
+        telemetry.gpuVendor = cleanVendor;
+        telemetry.webglVersion = version;
+        telemetry.gpuSummary = `${cleanRenderer} · ${cleanVendor} (${version})`;
+
+        gpuValue.textContent = cleanRenderer;
+        if (isGeneric) gpuValue.classList.add('is-muted');
+        gpuVendorSub.textContent = `Vendor: ${cleanVendor}`;
+        webglVersionSub.textContent = version;
+
+        const loseCtx = gl.getExtension('WEBGL_lose_context');
+        if (loseCtx) loseCtx.loseContext();
+      } catch {
+        telemetry.gpuRenderer = 'Restringida por navegador';
+        telemetry.gpuVendor = 'No expuesto';
+        telemetry.webglVersion = 'Restringido';
+        telemetry.gpuSummary = 'WebGL restringido por navegador';
+        gpuValue.textContent = telemetry.gpuRenderer;
+        gpuValue.classList.add('is-muted');
+        gpuVendorSub.textContent = 'Vendor: restringido';
+        webglVersionSub.textContent = 'WebGL restringido';
+      }
+    }
+
     function initDisplayModule() {
       const fpsValue = document.getElementById('fpsValue');
       const fpsPill = document.getElementById('fpsPill');
       const fpsTierSub = document.getElementById('fpsTierSub');
-      const fpsMeter = document.getElementById('fpsMeter');
+      const fpsDeltaStats = document.getElementById('fpsDeltaStats');
+      const fpsScope = document.getElementById('fpsScope');
       const viewportValue = document.getElementById('viewportValue');
       const physicalValue = document.getElementById('physicalValue');
       const dprBadge = document.getElementById('dprBadge');
       const gamutValue = document.getElementById('gamutValue');
       const displayChips = document.getElementById('displayChips');
 
-      // Crear barras del visualizador vivo de FPS
-      const BAR_COUNT = 16;
-      const fpsBars = [];
-      const fpsHistory = [];
-      for (let i = 0; i < BAR_COUNT; i++) {
-        const bar = document.createElement('span');
-        bar.className = 'fps-bar';
-        fpsMeter.appendChild(bar);
-        fpsBars.push(bar);
+      // Gama de color, HDR y preferencia de movimiento reducido (declarado antes del arranque del loop)
+      const mqRec2020 = window.matchMedia('(color-gamut: rec2020)');
+      const mqP3 = window.matchMedia('(color-gamut: p3)');
+      const mqHdr = window.matchMedia('(dynamic-range: high)');
+      const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      const MAX_DELTAS = 60;
+      const frameDeltas = [];
+      let scopeCtx = fpsScope && fpsScope.getContext ? fpsScope.getContext('2d') : null;
+      let scopeWidth = 380;
+      let scopeHeight = 46;
+
+      function resizeScopeCanvas() {
+        if (!fpsScope || !scopeCtx) return;
+        const rect = fpsScope.getBoundingClientRect();
+        const cssW = Math.max(120, Math.round(rect.width || 320));
+        const cssH = 46;
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        scopeWidth = cssW;
+        scopeHeight = cssH;
+        if (fpsScope.width !== Math.round(cssW * dpr) || fpsScope.height !== Math.round(cssH * dpr)) {
+          fpsScope.width = Math.round(cssW * dpr);
+          fpsScope.height = Math.round(cssH * dpr);
+        }
+        scopeCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawFpsScope();
       }
+
+      function drawFpsScope() {
+        if (!scopeCtx) return;
+        const w = scopeWidth;
+        const h = scopeHeight;
+        scopeCtx.clearRect(0, 0, w, h);
+
+        const isCrt = document.body.classList.contains('crt-mode');
+        const isLight = document.body.classList.contains('light-theme') && !isCrt;
+
+        const gridColor = isCrt
+          ? 'rgba(57, 255, 117, 0.22)'
+          : (isLight ? 'rgba(15, 23, 42, 0.12)' : 'rgba(255, 255, 255, 0.11)');
+        const strokeColor = isCrt
+          ? '#39ff75'
+          : (isLight ? '#059669' : '#34d399');
+        const fillTop = isCrt
+          ? 'rgba(57, 255, 117, 0.24)'
+          : (isLight ? 'rgba(16, 185, 129, 0.18)' : 'rgba(52, 211, 153, 0.22)');
+        const fillBottom = 'rgba(16, 185, 129, 0)';
+        const labelColor = isCrt
+          ? 'rgba(57, 255, 117, 0.65)'
+          : (isLight ? 'rgba(51, 65, 85, 0.65)' : 'rgba(255, 255, 255, 0.45)');
+
+        const maxMs = 36;
+        const mapY = (ms) => {
+          const clamped = Math.min(maxMs, Math.max(0, ms));
+          return h - 4 - ((clamped / maxMs) * (h - 8));
+        };
+
+        // Líneas de referencia (16.7 ms = 60 Hz, 8.3 ms = 120 Hz)
+        scopeCtx.save();
+        scopeCtx.setLineDash([3, 3]);
+        scopeCtx.lineWidth = 1;
+        scopeCtx.strokeStyle = gridColor;
+
+        const y60 = Math.round(mapY(16.67)) + 0.5;
+        scopeCtx.beginPath();
+        scopeCtx.moveTo(0, y60);
+        scopeCtx.lineTo(w, y60);
+        scopeCtx.stroke();
+
+        const y120 = Math.round(mapY(8.33)) + 0.5;
+        scopeCtx.beginPath();
+        scopeCtx.moveTo(0, y120);
+        scopeCtx.lineTo(w, y120);
+        scopeCtx.stroke();
+        scopeCtx.restore();
+
+        scopeCtx.font = '600 9px ui-monospace, SFMono-Regular, Menlo, monospace';
+        scopeCtx.fillStyle = labelColor;
+        scopeCtx.fillText('16.7ms', 3, Math.max(10, y60 - 2));
+
+        if (mqReduced.matches) {
+          scopeCtx.fillStyle = labelColor;
+          scopeCtx.textAlign = 'right';
+          scopeCtx.fillText('Trazo en pausa (movimiento reducido)', w - 4, h - 6);
+          scopeCtx.textAlign = 'left';
+          return;
+        }
+
+        if (frameDeltas.length < 2) return;
+
+        const stepX = w / (MAX_DELTAS - 1);
+        const startX = w - (frameDeltas.length - 1) * stepX;
+
+        // Relleno degradado bajo la onda
+        const grad = scopeCtx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, fillTop);
+        grad.addColorStop(1, fillBottom);
+
+        scopeCtx.beginPath();
+        frameDeltas.forEach((dt, idx) => {
+          const x = startX + idx * stepX;
+          const y = mapY(dt);
+          if (idx === 0) scopeCtx.moveTo(x, y);
+          else scopeCtx.lineTo(x, y);
+        });
+        scopeCtx.lineTo(w, h);
+        scopeCtx.lineTo(startX, h);
+        scopeCtx.closePath();
+        scopeCtx.fillStyle = grad;
+        scopeCtx.fill();
+
+        // Trazo principal
+        scopeCtx.beginPath();
+        frameDeltas.forEach((dt, idx) => {
+          const x = startX + idx * stepX;
+          const y = mapY(dt);
+          if (idx === 0) scopeCtx.moveTo(x, y);
+          else scopeCtx.lineTo(x, y);
+        });
+        scopeCtx.lineWidth = 1.6;
+        scopeCtx.lineJoin = 'round';
+        scopeCtx.strokeStyle = strokeColor;
+        scopeCtx.stroke();
+
+        // Resaltar picos de latencia (> 24 ms)
+        frameDeltas.forEach((dt, idx) => {
+          if (dt > 24) {
+            const x = startX + idx * stepX;
+            const y = mapY(dt);
+            scopeCtx.beginPath();
+            scopeCtx.arc(x, y, 2.2, 0, Math.PI * 2);
+            scopeCtx.fillStyle = dt > 33 ? '#ef4444' : '#f59e0b';
+            scopeCtx.fill();
+          }
+        });
+      }
+
+      window.__redrawFpsScope = drawFpsScope;
 
       function classifyRefreshRate(fps) {
         if (fps >= 112 && fps <= 128) return '120 Hz ProMotion';
@@ -1938,7 +2930,7 @@
         return `${fps} FPS · Ahorro / Limitado`;
       }
 
-      // Medición de FPS en ventana móvil de 1 segundo con requestAnimationFrame
+      // Medición de FPS y deltas de 60 frames con requestAnimationFrame
       let frameTimestamps = [];
       let windowOrigin = performance.now();
       let lastFrameTime = windowOrigin;
@@ -1952,23 +2944,25 @@
 
         fpsValue.textContent = `${fps} Hz · ${tier.replace(/^\d+\s*(?:Hz|FPS)\s*(?:·\s*)?/, '') || 'Activo'}`;
         fpsPill.textContent = `${fps} Hz`;
-        fpsTierSub.textContent = `Ventana móvil 1 s · ~${(1000 / Math.max(1, fps)).toFixed(1)} ms/frame`;
 
-        fpsHistory.push(fps);
-        if (fpsHistory.length > BAR_COUNT) fpsHistory.shift();
-
-        const maxScale = Math.max(60, ...fpsHistory);
-        for (let i = 0; i < BAR_COUNT; i++) {
-          const sample = fpsHistory[fpsHistory.length - BAR_COUNT + i];
-          const bar = fpsBars[i];
-          if (sample === undefined) {
-            bar.style.height = '18%';
-            bar.className = 'fps-bar';
-          } else {
-            const h = Math.max(20, Math.min(100, Math.round((sample / maxScale) * 100)));
-            bar.style.height = `${h}%`;
-            bar.className = sample < 42 ? 'fps-bar is-low' : (sample < 55 ? 'fps-bar is-mid' : 'fps-bar');
+        if (frameDeltas.length > 0) {
+          let minDt = Infinity;
+          let maxDt = 0;
+          let sumDt = 0;
+          for (let i = 0; i < frameDeltas.length; i++) {
+            const v = frameDeltas[i];
+            if (v < minDt) minDt = v;
+            if (v > maxDt) maxDt = v;
+            sumDt += v;
           }
+          const avgDt = sumDt / frameDeltas.length;
+          fpsTierSub.textContent = mqReduced.matches
+            ? 'Movimiento reducido · trazo pausado'
+            : `Osciloscopio (60f) · media ${avgDt.toFixed(1)} ms`;
+          fpsDeltaStats.textContent = `${minDt.toFixed(1)}–${maxDt.toFixed(1)} ms`;
+        } else {
+          fpsTierSub.textContent = `Ventana móvil 1 s · ~${(1000 / Math.max(1, fps)).toFixed(1)} ms/frame`;
+          fpsDeltaStats.textContent = `${(1000 / Math.max(1, fps)).toFixed(1)} ms`;
         }
       }
 
@@ -1978,11 +2972,16 @@
           return;
         }
 
-        // Reiniciar ventana si hubo pausa/oclusión prolongada sin disparar visibilitychange
-        if (now - lastFrameTime > 500) {
+        const dt = now - lastFrameTime;
+        // Reiniciar ventana si hubo pausa/oclusión prolongada
+        if (dt > 500) {
           frameTimestamps = [];
+          frameDeltas.length = 0;
           windowOrigin = now;
           lastPaintUpdate = 0;
+        } else if (dt > 1) {
+          frameDeltas.push(dt);
+          if (frameDeltas.length > MAX_DELTAS) frameDeltas.shift();
         }
         lastFrameTime = now;
 
@@ -1990,6 +2989,10 @@
         const cutoff = now - 1000;
         while (frameTimestamps.length > 0 && frameTimestamps[0] <= cutoff) {
           frameTimestamps.shift();
+        }
+
+        if (!mqReduced.matches) {
+          drawFpsScope();
         }
 
         const updateInterval = mqReduced.matches ? 1000 : 250;
@@ -2002,6 +3005,17 @@
             lastPaintUpdate = now;
           }
         }
+
+        if (mqReduced.matches && frameTimestamps.length >= 20 && now - windowOrigin >= 500) {
+          // Con movimiento reducido, obtenemos una lectura limpia inicial y pausamos el bucle continuo
+          const effectiveWindow = Math.min(1000, now - windowOrigin);
+          const measuredFps = Math.round((frameTimestamps.length * 1000) / effectiveWindow);
+          updateFpsVisual(Math.min(360, Math.max(1, measuredFps)));
+          drawFpsScope();
+          fpsRafId = null;
+          return;
+        }
+
         fpsRafId = requestAnimationFrame(measureFrame);
       }
 
@@ -2029,12 +3043,8 @@
         }
       });
 
-      // Gama de color, HDR y preferencia de movimiento reducido (declarado antes del arranque del loop)
-      const mqRec2020 = window.matchMedia('(color-gamut: rec2020)');
-      const mqP3 = window.matchMedia('(color-gamut: p3)');
-      const mqHdr = window.matchMedia('(dynamic-range: high)');
-      const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-
+      detectWebGLGpu();
+      resizeScopeCanvas();
       startFpsLoop();
 
       // Viewport, resolución física y DPR
@@ -2056,9 +3066,10 @@
         viewportValue.textContent = telemetry.viewport;
         physicalValue.textContent = telemetry.physical;
         dprBadge.textContent = telemetry.dprLabel;
+        resizeScopeCanvas();
       }
 
-      function updateColorCapabilities() {
+      function updateColorCapabilities(fromMediaChange = false) {
         const gamut = mqRec2020.matches ? 'Rec.2020' : (mqP3.matches ? 'Display P3' : 'sRGB');
         const hasHdr = mqHdr.matches;
         const reduced = mqReduced.matches;
@@ -2086,15 +3097,24 @@
           span.textContent = chip.text;
           displayChips.appendChild(span);
         });
+
+        if (fromMediaChange) {
+          if (reduced) {
+            stopFpsLoop();
+            drawFpsScope();
+          } else {
+            startFpsLoop();
+          }
+        }
       }
 
       updateResolution();
-      updateColorCapabilities();
+      updateColorCapabilities(false);
 
       window.addEventListener('resize', updateResolution);
       [mqRec2020, mqP3, mqHdr, mqReduced].forEach((mq) => {
         if (typeof mq.addEventListener === 'function') {
-          mq.addEventListener('change', updateColorCapabilities);
+          mq.addEventListener('change', () => updateColorCapabilities(true));
         }
       });
     }
@@ -2371,6 +3391,284 @@
       secPillText.textContent = allClean ? 'VERIFICADO' : 'AVISO';
     }
 
+    // 6b. Módulo 05 · Huella Digital Educativa en Local (SHA-256)
+    function sha256Fallback(ascii) {
+      const rightRotate = (v, a) => (v >>> a) | (v << (32 - a));
+      const maxWord = Math.pow(2, 32);
+      const words = [];
+      const bytes = new TextEncoder().encode(ascii);
+      const bitLen = bytes.length * 8;
+      const hash = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+      const k = [
+        0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+        0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+        0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+        0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+        0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+        0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+        0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+        0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+      ];
+      for (let i = 0; i < bytes.length; i++) words[i >> 2] |= bytes[i] << ((3 - (i % 4)) * 8);
+      words[bytes.length >> 2] |= 0x80 << ((3 - (bytes.length % 4)) * 8);
+      while ((words.length % 16) !== 14) words.push(0);
+      words.push((bitLen / maxWord) | 0, bitLen >>> 0);
+
+      for (let j = 0; j < words.length; j += 16) {
+        const w = words.slice(j, j + 16);
+        for (let i = 16; i < 64; i++) {
+          const s0 = rightRotate(w[i - 15], 7) ^ rightRotate(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+          const s1 = rightRotate(w[i - 2], 17) ^ rightRotate(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+          w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+        }
+        let [a, b, c, d, e, f, g, h] = hash;
+        for (let i = 0; i < 64; i++) {
+          const S1 = rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25);
+          const ch = (e & f) ^ (~e & g);
+          const t1 = (h + S1 + ch + k[i] + w[i]) | 0;
+          const S0 = rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22);
+          const maj = (a & b) ^ (a & c) ^ (b & c);
+          const t2 = (S0 + maj) | 0;
+          h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+        }
+        hash[0] = (hash[0] + a) | 0; hash[1] = (hash[1] + b) | 0;
+        hash[2] = (hash[2] + c) | 0; hash[3] = (hash[3] + d) | 0;
+        hash[4] = (hash[4] + e) | 0; hash[5] = (hash[5] + f) | 0;
+        hash[6] = (hash[6] + g) | 0; hash[7] = (hash[7] + h) | 0;
+      }
+      return hash.map((v) => (v >>> 0).toString(16).padStart(8, '0')).join('');
+    }
+
+    async function computeSha256Hex(text) {
+      if (window.crypto && window.crypto.subtle && typeof window.crypto.subtle.digest === 'function') {
+        const data = new TextEncoder().encode(text);
+        const buf = await window.crypto.subtle.digest('SHA-256', data);
+        return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+      }
+      return sha256Fallback(text);
+    }
+
+    async function initFingerprintModule() {
+      const fpHashText = document.getElementById('fpHashText');
+      const fpExpandBtn = document.getElementById('fpExpandBtn');
+      const fpCopyBtn = document.getElementById('fpCopyBtn');
+      const fpParamsBtn = document.getElementById('fpParamsBtn');
+      const fpParamsPanel = document.getElementById('fpParamsPanel');
+
+      let tz = 'UTC';
+      try {
+        tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+      } catch {
+        tz = 'No expuesta';
+      }
+
+      const params = [
+        { key: 'Resolución', value: `${window.screen.width}×${window.screen.height} (${window.screen.colorDepth || '?'}b)` },
+        { key: 'Pixel Ratio', value: `${Number(window.devicePixelRatio || 1).toFixed(2)}x` },
+        { key: 'Zona horaria', value: tz },
+        { key: 'Idioma', value: navigator.language || 'No expuesto' },
+        { key: 'CPU', value: telemetry.cpu },
+        { key: 'RAM', value: telemetry.ram },
+        { key: 'GPU WebGL', value: `${telemetry.gpuRenderer} (${telemetry.webglVersion})` },
+        { key: 'Plataforma / Motor', value: `${telemetry.platform} · ${telemetry.engine}` }
+      ];
+
+      telemetry.fingerprintParams = params;
+
+      // Renderizar parámetros exactos en el panel desplegable
+      fpParamsPanel.innerHTML = '';
+      params.forEach((p) => {
+        const item = document.createElement('div');
+        item.className = 'fp-param-item';
+        const kEl = document.createElement('span');
+        kEl.className = 'fp-param-k';
+        kEl.textContent = p.key;
+        const vEl = document.createElement('span');
+        vEl.className = 'fp-param-v';
+        vEl.textContent = p.value;
+        item.appendChild(kEl);
+        item.appendChild(vEl);
+        fpParamsPanel.appendChild(item);
+      });
+
+      const canonicalPayload = params.map((p) => `${p.key}=${p.value}`).join('|');
+      let fullHash = '';
+      try {
+        fullHash = await computeSha256Hex(canonicalPayload);
+      } catch {
+        fullHash = sha256Fallback(canonicalPayload);
+      }
+
+      const shortHash = `${fullHash.slice(0, 14)}…${fullHash.slice(-12)}`;
+      telemetry.fingerprintHash = fullHash;
+      telemetry.fingerprintShort = shortHash;
+
+      let expanded = false;
+      fpHashText.textContent = shortHash;
+      fpHashText.title = fullHash;
+
+      fpExpandBtn.addEventListener('click', () => {
+        expanded = !expanded;
+        fpHashText.textContent = expanded ? fullHash : shortHash;
+        fpExpandBtn.textContent = expanded ? 'Contraer' : 'Ver completo';
+        fpExpandBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      });
+
+      fpCopyBtn.addEventListener('click', () => {
+        if (telemetry.fingerprintHash) {
+          copyTextWithFeedback(telemetry.fingerprintHash, 'Hash SHA-256 copiado al portapapeles');
+        }
+      });
+
+      fpParamsBtn.addEventListener('click', () => {
+        const isHidden = fpParamsPanel.hidden;
+        fpParamsPanel.hidden = !isHidden;
+        fpParamsBtn.textContent = isHidden ? 'Ocultar parámetros' : 'Ver parámetros del hash';
+        fpParamsBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+      });
+    }
+
+    // 6c. Consola interactiva local (help, neofetch, whoami, clear)
+    function initInteractiveTerminal() {
+      const termForm = document.getElementById('termForm');
+      const termInput = document.getElementById('termInput');
+      const termOutput = document.getElementById('termOutput');
+
+      const cmdHistory = [];
+      let historyIdx = -1;
+
+      function appendEntry(rawCmd, contentNode) {
+        termOutput.hidden = false;
+        const entry = document.createElement('div');
+        entry.className = 'term-entry';
+
+        const echo = document.createElement('div');
+        echo.className = 'term-cmd-echo';
+        const promptSpan = document.createElement('span');
+        promptSpan.textContent = 'guest@sergiofrutos:~$ ';
+        echo.appendChild(promptSpan);
+        echo.appendChild(document.createTextNode(rawCmd));
+        entry.appendChild(echo);
+
+        if (contentNode) {
+          entry.appendChild(contentNode);
+        }
+
+        termOutput.appendChild(entry);
+        termOutput.scrollTop = termOutput.scrollHeight;
+      }
+
+      function makePre(text) {
+        const pre = document.createElement('pre');
+        pre.className = 'term-pre';
+        pre.textContent = text;
+        return pre;
+      }
+
+      function makeNeofetchNode() {
+        const wrap = document.createElement('div');
+        wrap.className = 'term-neofetch';
+
+        const ascii = document.createElement('pre');
+        ascii.className = 'term-ascii';
+        ascii.textContent = [
+          '  _____ _____ ',
+          ' / ____|  ___|',
+          '| (___ | |__  ',
+          ' \\___ \\|  __| ',
+          ' ____) | |    ',
+          '|_____/|_|    '
+        ].join('\n');
+
+        const info = document.createElement('pre');
+        info.className = 'term-neo-info';
+        info.textContent = [
+          'sergiofrutos.es // /sys/',
+          '--------------------------------',
+          'Stack:      HTML5 · CSS3 · Vanilla JS',
+          'Hosting:    GitHub Pages (estático)',
+          'Privacidad: 0 cookies · 0 trackers · 0 APIs',
+          'Tema:       Oscuro / Claro / CRT',
+          'Rutas:      / · /now · /uses · /pro · /pace · /sys'
+        ].join('\n');
+
+        wrap.appendChild(ascii);
+        wrap.appendChild(info);
+        return wrap;
+      }
+
+      function runCommand(raw) {
+        const trimmed = raw.trim();
+        if (!trimmed) return;
+
+        cmdHistory.push(trimmed);
+        historyIdx = cmdHistory.length;
+
+        const cmd = trimmed.toLowerCase().split(/\s+/)[0];
+
+        if (cmd === 'clear' || cmd === 'cls') {
+          termOutput.innerHTML = '';
+          termOutput.hidden = true;
+          return;
+        }
+
+        if (cmd === 'help' || cmd === '?') {
+          appendEntry(trimmed, makePre([
+            'Comandos disponibles (100 % en local):',
+            '  help      — Muestra esta lista de comandos',
+            '  neofetch  — Ficha técnica ASCII de sergiofrutos.es',
+            '  whoami    — Resumen de tu dispositivo y huella SHA-256 local',
+            '  clear     — Limpia la salida de la consola'
+          ].join('\n')));
+          return;
+        }
+
+        if (cmd === 'neofetch') {
+          appendEntry(trimmed, makeNeofetchNode());
+          return;
+        }
+
+        if (cmd === 'whoami') {
+          const lines = [
+            `Dispositivo: ${telemetry.platform} · ${telemetry.engine}`,
+            `Hardware:    ${telemetry.cpu} · RAM ${telemetry.ram}`,
+            `GPU WebGL:   ${telemetry.gpuSummary}`,
+            `Pantalla:    ${telemetry.viewport} (${telemetry.dprLabel}) · ${telemetry.fpsLabel}`,
+            `Huella RAM:  ${telemetry.fingerprintShort || 'calculando...'} (SHA-256 local, no almacenada)`,
+            `Privacidad:  ${telemetry.cookies} · ${telemetry.trackers} · ${telemetry.secureContext}`
+          ];
+          if (telemetry.cpuBenchmark) {
+            lines.push(`Benchmark:   ${telemetry.cpuBenchmark}`);
+          }
+          appendEntry(trimmed, makePre(lines.join('\n')));
+          return;
+        }
+
+        appendEntry(trimmed, makePre(`bash: ${cmd}: comando no encontrado. Escribe 'help' para ver los disponibles.`));
+      }
+
+      termForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = termInput.value;
+        termInput.value = '';
+        runCommand(val);
+      });
+
+      termInput.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowUp') {
+          if (cmdHistory.length === 0) return;
+          e.preventDefault();
+          historyIdx = Math.max(0, historyIdx - 1);
+          termInput.value = cmdHistory[historyIdx] || '';
+        } else if (e.key === 'ArrowDown') {
+          if (cmdHistory.length === 0) return;
+          e.preventDefault();
+          historyIdx = Math.min(cmdHistory.length, historyIdx + 1);
+          termInput.value = cmdHistory[historyIdx] || '';
+        }
+      });
+    }
+
     // 7. Generación y copia del informe diagnóstico en texto plano
     function buildDiagnosticReport() {
       const nowStr = new Date().toLocaleString('es-ES', {
@@ -2378,7 +3676,7 @@
         timeStyle: 'medium'
       });
 
-      return [
+      const lines = [
         '=== INFORME DIAGNÓSTICO · sergiofrutos.es/sys/ ===',
         `Fecha local: ${nowStr}`,
         '',
@@ -2386,10 +3684,18 @@
         `- CPU (núcleos lógicos): ${telemetry.cpu}`,
         `- Memoria (RAM): ${telemetry.ram}`,
         `- Plataforma / Motor: ${telemetry.platform} · ${telemetry.engine}`,
-        `- Energía / Batería: ${telemetry.battery}`,
+        `- Energía / Batería: ${telemetry.battery}`
+      ];
+
+      if (telemetry.cpuBenchmark) {
+        lines.push(`- Benchmark CPU (1 s): ${telemetry.cpuBenchmark}`);
+      }
+
+      lines.push(
         '',
         '[02 · PANTALLA & GRÁFICOS]',
         `- Tasa de refresco real: ${telemetry.fpsLabel}`,
+        `- GPU / WebGL: ${telemetry.gpuSummary}`,
         `- Viewport: ${telemetry.viewport}`,
         `- Resolución física: ${telemetry.physical} (${telemetry.dprLabel})`,
         `- Gama de color / Rango: ${telemetry.gamut} · ${telemetry.hdr}`,
@@ -2407,7 +3713,17 @@
         `- Almacenamiento local: localStorage (${telemetry.localStorageText}) · sessionStorage (${telemetry.sessionStorageText})`,
         `- Scripts externos / Trackers: ${telemetry.trackers}`,
         `- Contexto seguro: ${telemetry.secureContext}`
-      ].join('\n');
+      );
+
+      if (telemetry.fingerprintHash) {
+        lines.push(
+          '',
+          '[05 · HUELLA DIGITAL EDUCATIVA (LOCAL)]',
+          `- Hash SHA-256 (RAM): ${telemetry.fingerprintHash}`
+        );
+      }
+
+      return lines.join('\n');
     }
 
     const copyReportBtn = document.getElementById('copyReportBtn');
@@ -2539,8 +3855,28 @@
         subtitle: 'Copia en texto plano todas las métricas detectadas',
         icon: cmdIcons.sys,
         tag: 'Informe',
-        keywords: 'sys hud telemetria hardware fps ping informe diagnostico copiar resumen cpu ram pantalla red privacidad',
+        keywords: 'sys hud telemetria hardware fps ping informe diagnostico copiar resumen cpu ram pantalla red privacidad gpu sha256',
         action: () => copyDiagnosticReport()
+      },
+      {
+        id: 'cpu-bench',
+        category: 'Acciones Rápidas',
+        title: 'Ejecutar test CPU (1 s)',
+        subtitle: 'Mini-benchmark local de cálculo matemático sin bloquear',
+        icon: cmdIcons.pace,
+        tag: 'Bench',
+        keywords: 'cpu benchmark test rendimiento primos velocidad ops score hardware',
+        action: () => runCpuBenchmark()
+      },
+      {
+        id: 'crt-mode',
+        category: 'Acciones Rápidas',
+        title: 'Alternar Modo Terminal / CRT',
+        subtitle: 'Estética retro fósforo verde con líneas de escaneo',
+        icon: cmdIcons.sys,
+        tag: 'CRT',
+        keywords: 'terminal crt retro verde fosforo consola neofetch hacker matriz modo',
+        action: () => toggleCrtMode(true)
       },
       {
         id: 'theme',
@@ -2550,11 +3886,7 @@
         icon: cmdIcons.theme,
         tag: 'T',
         keywords: 'tema oscuro claro dark light apariencia colores sol luna modo',
-        action: () => {
-          toggleTheme();
-          const isLight = document.body.classList.contains('light-theme');
-          showToast(isLight ? 'Modo claro activado' : 'Modo oscuro activado');
-        }
+        action: () => toggleTheme(true)
       },
       {
         id: 'copy-sys-url',
@@ -2882,11 +4214,13 @@
       auditPrivacy();
     });
 
-    // Inicializar los 4 módulos de telemetría
+    // Inicializar los módulos de telemetría y consola interactiva
     initHardwareModule();
     initDisplayModule();
     initNetworkModule();
     auditPrivacy();
+    initFingerprintModule();
+    initInteractiveTerminal();
   </script>
 </body>
 </html>
