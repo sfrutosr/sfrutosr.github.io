@@ -133,6 +133,12 @@
       "status": "Activo"
     },
     {
+      "name": "TR Portfolio",
+      "desc": "App nativa de macOS (SwiftUI) 100 % local y Open Source para analizar carteras de Trade Republic.",
+      "url": "https://github.com/sfrutosr/tr-portfolio",
+      "status": "Activo"
+    },
+    {
       "name": "dieticia.com",
       "desc": "Web de nutrición clínica y dietética con información de servicios, blog y contacto.",
       "url": "https://dieticia.com/",
